@@ -1,0 +1,211 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "20"
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: gold-trading-backend/requirements/*.txt
+
+      - name: Install Python dependencies
+        run: pip install ruff mypy
+        working-directory: gold-trading-backend
+
+      - name: Run Ruff lint
+        run: ruff check .
+        working-directory: gold-trading-backend
+
+      - name: Run Ruff format check
+        run: ruff format --check .
+        working-directory: gold-trading-backend
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: gold-trading-frontend/package-lock.json
+
+      - name: Install Node.js dependencies
+        run: npm ci
+        working-directory: gold-trading-frontend
+
+      - name: Run ESLint
+        run: npm run lint
+        working-directory: gold-trading-frontend
+
+      - name: Run TypeScript check
+        run: npx tsc --noEmit
+        working-directory: gold-trading-frontend
+
+  test-backend:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    needs: lint-and-typecheck
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: gold_trading_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd="pg_isready -U postgres -d gold_trading_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+        ports:
+          - 6379:6379
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: gold-trading-backend/requirements/*.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements/development.txt pytest pytest-django pytest-cov
+        working-directory: gold-trading-backend
+
+      - name: Run migrations
+        run: python manage.py migrate
+        working-directory: gold-trading-backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.testing
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_NAME: gold_trading_test
+          REDIS_URL: redis://localhost:6379/0
+          RABBITMQ_URL: amqp://guest:guest@localhost:5672//
+
+      - name: Run tests
+        run: pytest --tb=short --cov=. --cov-report=xml --cov-report=term-missing -q
+        working-directory: gold-trading-backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.testing
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_NAME: gold_trading_test
+          REDIS_URL: redis://localhost:6379/0
+          RABBITMQ_URL: amqp://guest:guest@localhost:5672//
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: gold-trading-backend/coverage.xml
+          retention-days: 7
+
+  test-frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    needs: lint-and-typecheck
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: gold-trading-frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: gold-trading-frontend
+
+      - name: Build
+        run: npm run build
+        working-directory: gold-trading-frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+
+  build-docker:
+    name: Build Docker Images
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./gold-trading-backend
+          file: ./gold-trading-backend/Dockerfile
+          target: production
+          push: false
+          tags: gold-trading/backend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build websocket image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./gold-trading-backend
+          file: ./gold-trading-backend/Dockerfile
+          target: websocket
+          push: false
+          tags: gold-trading/websocket:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./gold-trading-frontend
+          file: ./gold-trading-frontend/Dockerfile
+          push: false
+          tags: gold-trading/frontend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build nginx image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./nginx
+          file: ./nginx/Dockerfile
+          push: false
+          tags: gold-trading/nginx:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

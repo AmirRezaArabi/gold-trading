@@ -1,0 +1,289 @@
+from rest_framework import viewsets, status
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.response import Response
+
+from core.exceptions import ApplicationError
+from core.pagination import StandardResultsPagination
+from core.permissions import IsAdmin, IsSeller, IsSellerOrAdmin
+
+from apps.gold.api.serializers import (
+    BuyGoldGramSerializer,
+    GoldGramOrderSerializer,
+    GoldInventorySerializer,
+    GoldPriceCreateSerializer,
+    GoldPriceSerializer,
+    GoldWalletSerializer,
+    GoldWalletTransactionSerializer,
+    SellGoldGramSerializer,
+)
+from apps.gold.models import (
+    GoldGramOrder,
+    GoldInventory,
+    GoldPrice,
+    GoldWallet,
+    GoldWalletTransaction,
+)
+from apps.gold.services.gold_service import GoldService
+
+
+class GoldPriceViewSet(viewsets.ModelViewSet):
+    pagination_class = StandardResultsPagination
+
+    def get_serializer_class(self):
+        if self.action in ("create", "update", "partial_update"):
+            return GoldPriceCreateSerializer
+        return GoldPriceSerializer
+
+    def get_permissions(self):
+        if self.action in ("list", "retrieve", "current_price"):
+            return [AllowAny()]
+        return [IsAuthenticated(), IsAdmin()]
+
+    def get_queryset(self):
+        if self.request.user.is_authenticated and self.request.user.role in (
+            "admin",
+            "super_admin",
+        ):
+            return GoldPrice.objects.all()
+        return GoldPrice.objects.filter(is_active=True)
+
+    @action(detail=False, methods=["get"], url_path="current", permission_classes=[AllowAny])
+    def current_price(self, request):
+        price = GoldService.get_current_price()
+        serializer = GoldPriceSerializer(price)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        price = GoldService.update_price(
+            price_per_gram=serializer.validated_data["price_per_gram"],
+            currency=serializer.validated_data.get("currency", "USD"),
+            source=serializer.validated_data.get("source", "admin"),
+            user=request.user,
+        )
+        output = GoldPriceSerializer(price)
+        return Response(
+            {"success": True, "data": output.data},
+            status=status.HTTP_201_CREATED,
+        )
+
+    def update(self, request, *args, **kwargs):
+        partial = kwargs.pop("partial", False)
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data=request.data, partial=partial)
+        serializer.is_valid(raise_exception=True)
+        price = GoldService.update_price(
+            price_per_gram=serializer.validated_data.get(
+                "price_per_gram", instance.price_per_gram
+            ),
+            currency=serializer.validated_data.get("currency", instance.currency),
+            source=serializer.validated_data.get("source", instance.source),
+            user=request.user,
+        )
+        output = GoldPriceSerializer(price)
+        return Response(
+            {"success": True, "data": output.data},
+            status=status.HTTP_200_OK,
+        )
+
+
+class GoldInventoryViewSet(viewsets.ModelViewSet):
+    serializer_class = GoldInventorySerializer
+    permission_classes = [IsAuthenticated, IsSellerOrAdmin]
+    pagination_class = StandardResultsPagination
+
+    def get_queryset(self):
+        if self.request.user.role in ("admin", "super_admin"):
+            return GoldInventory.objects.select_related("seller").all()
+        return GoldInventory.objects.filter(seller=self.request.user)
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        seller = request.user
+        if request.user.role in ("admin", "super_admin"):
+            seller_id = serializer.validated_data.get("seller")
+            if seller_id:
+                from apps.authentication.models import User
+                seller = User.objects.get(pk=seller_id)
+        inventory = GoldService.update_inventory(
+            seller=seller,
+            total_grams=serializer.validated_data["total_grams"],
+        )
+        output = GoldInventorySerializer(inventory)
+        return Response(
+            {"success": True, "data": output.data},
+            status=status.HTTP_201_CREATED,
+        )
+
+    def update(self, request, *args, **kwargs):
+        partial = kwargs.pop("partial", False)
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data=request.data, partial=partial)
+        serializer.is_valid(raise_exception=True)
+        total_grams = serializer.validated_data.get(
+            "total_grams", instance.total_grams
+        )
+        inventory = GoldService.update_inventory(
+            seller=instance.seller,
+            total_grams=total_grams,
+        )
+        output = GoldInventorySerializer(inventory)
+        return Response(
+            {"success": True, "data": output.data},
+            status=status.HTTP_200_OK,
+        )
+
+
+class GoldWalletViewSet(viewsets.GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    pagination_class = StandardResultsPagination
+
+    def get_serializer_class(self):
+        if self.action == "buy_grams":
+            return BuyGoldGramSerializer
+        if self.action == "sell_grams":
+            return SellGoldGramSerializer
+        if self.action == "history":
+            return GoldWalletTransactionSerializer
+        return GoldWalletSerializer
+
+    @action(detail=False, methods=["get"], url_path="balance")
+    def balance(self, request):
+        wallet = GoldService.get_wallet_balance(request.user)
+        serializer = GoldWalletSerializer(wallet)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    @action(detail=False, methods=["post"], url_path="buy-grams")
+    def buy_grams(self, request):
+        serializer = BuyGoldGramSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        from apps.authentication.models import User
+        seller = User.objects.get(pk=serializer.validated_data["seller_id"])
+        transaction = GoldService.buy_gold_grams(
+            buyer=request.user,
+            seller=seller,
+            quantity_grams=serializer.validated_data["quantity_grams"],
+        )
+        output = GoldWalletTransactionSerializer(transaction)
+        return Response(
+            {"success": True, "data": output.data},
+            status=status.HTTP_201_CREATED,
+        )
+
+    @action(detail=False, methods=["post"], url_path="sell-grams")
+    def sell_grams(self, request):
+        serializer = SellGoldGramSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        from apps.authentication.models import User
+        seller = User.objects.get(pk=serializer.validated_data["seller_id"])
+        transaction = GoldService.sell_gold_grams(
+            buyer=request.user,
+            seller=seller,
+            quantity_grams=serializer.validated_data["quantity_grams"],
+        )
+        output = GoldWalletTransactionSerializer(transaction)
+        return Response(
+            {"success": True, "data": output.data},
+            status=status.HTTP_201_CREATED,
+        )
+
+    @action(detail=False, methods=["get"], url_path="history")
+    def history(self, request):
+        transactions = GoldService.get_transaction_history(request.user)
+        page = self.paginate_queryset(transactions)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = self.get_serializer(transactions, many=True)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+
+class GoldGramOrderViewSet(viewsets.ModelViewSet):
+    serializer_class = GoldGramOrderSerializer
+    permission_classes = [IsAuthenticated]
+    pagination_class = StandardResultsPagination
+
+    def get_queryset(self):
+        if self.request.user.role in ("admin", "super_admin"):
+            return GoldGramOrder.objects.select_related(
+                "user", "store", "product"
+            ).all()
+        if self.request.user.role == "seller":
+            return GoldGramOrder.objects.filter(
+                store__seller=self.request.user
+            ).select_related("user", "store", "product")
+        return GoldGramOrder.objects.filter(
+            user=self.request.user
+        ).select_related("user", "store", "product")
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance)
+        return Response(
+            {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
