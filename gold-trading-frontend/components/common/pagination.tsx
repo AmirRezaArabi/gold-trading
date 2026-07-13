@@ -44,13 +44,14 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
   const pages = getPageNumbers(currentPage, totalPages);
 
   return (
-    <nav className="flex items-center justify-center gap-1" aria-label="Pagination">
+    <nav className="flex items-center justify-center gap-1" aria-label="صفحه‌بندی">
       <Button
         variant="outline"
         size="icon"
         className="h-9 w-9"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
+        aria-label="صفحه قبلی"
       >
         <ChevronLeft className="h-4 w-4" />
       </Button>
@@ -89,6 +90,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         className="h-9 w-9"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
+        aria-label="صفحه بعدی"
       >
         <ChevronRight className="h-4 w-4" />
       </Button>

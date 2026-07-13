@@ -17,7 +17,7 @@ interface SearchBarProps {
 
 const recentSearches = ["gold ring", "necklace", "earrings", "bracelet"];
 
-export function SearchBar({ className, placeholder = "Search products..." }: SearchBarProps) {
+export function SearchBar({ className, placeholder = "جستجوی محصولات..." }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
@@ -77,7 +77,7 @@ export function SearchBar({ className, placeholder = "Search products..." }: Sea
           {query.length < 2 ? (
             <div className="space-y-2">
               <p className="px-2 text-xs font-medium text-muted-foreground">
-                Recent Searches
+                جستجوهای اخیر
               </p>
               {recentSearches.map((term) => (
                 <button
@@ -109,7 +109,7 @@ export function SearchBar({ className, placeholder = "Search products..." }: Sea
           ) : hasProducts ? (
             <div className="space-y-2">
               <p className="px-2 text-xs font-medium text-muted-foreground">
-                Products
+                محصولات
               </p>
               {searchProducts.slice(0, 5).map((product: any) => (
                 <Link
@@ -139,12 +139,12 @@ export function SearchBar({ className, placeholder = "Search products..." }: Sea
                 className="flex items-center justify-center rounded-md px-2 py-2 text-sm font-medium text-primary hover:bg-accent"
                 onClick={() => setIsOpen(false)}
               >
-                View all results
+                مشاهده همه نتایج
               </Link>
             </div>
           ) : (
             <p className="px-2 py-4 text-center text-sm text-muted-foreground">
-              No results found
+              نتیجه‌ای یافت نشد
             </p>
           )}
         </div>

@@ -51,10 +51,10 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">
-          Welcome back, {firstName}
+          خوش آمدید، {firstName}
         </h1>
         <p className="text-muted-foreground">
-          Here&apos;s an overview of your account.
+          خلاصه حساب شما.
         </p>
       </div>
 
@@ -64,7 +64,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Wallet Balance
+                  موجودی کیف پول
                 </p>
                 {walletLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -86,7 +86,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Gold Balance
+                  موجودی طلا
                 </p>
                 {goldWalletLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -108,7 +108,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Total Orders
+                  تعداد سفارشات
                 </p>
                 {ordersLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -130,7 +130,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Gold Value
+                  ارزش طلا
                 </p>
                 {goldWalletLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -151,10 +151,10 @@ export default function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Recent Orders</h2>
+            <h2 className="text-lg font-semibold">سفارشات اخیر</h2>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/dashboard/orders">
-                View all <ArrowRight className="ml-1 h-4 w-4" />
+                مشاهده همه <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -179,10 +179,10 @@ export default function DashboardPage() {
               <CardContent className="flex flex-col items-center py-12">
                 <Package className="h-10 w-10 text-muted-foreground mb-3" />
                 <p className="text-sm text-muted-foreground">
-                  No orders yet. Start shopping to see your orders here.
+                  هنوز سفارشی ثبت نشده. خرید کنید تا سفارشات شما اینجا نمایش داده شود.
                 </p>
                 <Button asChild className="mt-4" size="sm">
-                  <Link href="/">Browse Products</Link>
+                  <Link href="/">مشاهده محصولات</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -200,10 +200,10 @@ export default function DashboardPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="truncate text-sm font-medium">
-                        Order #{order.orderNumber}
+                        سفارش #{order.orderNumber}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(order.createdAt).toLocaleDateString("en-US", {
+                        {new Date(order.createdAt).toLocaleDateString("fa-IR", {
                           month: "short",
                           day: "numeric",
                           year: "numeric",
@@ -230,7 +230,7 @@ export default function DashboardPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Gold Price</CardTitle>
+              <CardTitle className="text-base">قیمت طلا</CardTitle>
             </CardHeader>
             <CardContent>
               {goldPriceLoading ? (
@@ -265,13 +265,13 @@ export default function DashboardPage() {
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <p className="text-muted-foreground">High</p>
+                      <p className="text-muted-foreground">بالاترین</p>
                       <p className="font-medium">
                         {formatPrice(goldPrice.high24h, goldPrice.currency)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-muted-foreground">Low</p>
+                      <p className="text-muted-foreground">پایین‌ترین</p>
                       <p className="font-medium">
                         {formatPrice(goldPrice.low24h, goldPrice.currency)}
                       </p>
@@ -284,25 +284,25 @@ export default function DashboardPage() {
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Quick Actions</CardTitle>
+              <CardTitle className="text-base">عملیات سریع</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/dashboard/gold-wallet">
                   <Coins className="mr-2 h-4 w-4" />
-                  Buy Gold
+                  خرید طلا
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/">
                   <Search className="mr-2 h-4 w-4" />
-                  Browse Products
+                  مشاهده محصولات
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/dashboard/wallet">
                   <CreditCard className="mr-2 h-4 w-4" />
-                  Top Up Wallet
+                  شارژ کیف پول
                 </Link>
               </Button>
             </CardContent>

@@ -109,7 +109,7 @@ export default function EditProductPage() {
         });
         setImages(product.images || []);
       } catch {
-        toast({ title: "Failed to load product", variant: "destructive" });
+        toast({ title: "خطا در بارگذاری محصول", variant: "destructive" });
         router.push("/seller/products");
       } finally {
         setLoading(false);
@@ -146,10 +146,10 @@ export default function EditProductPage() {
         price: calculatedPrice,
       };
       await updateProduct.mutateAsync({ id: productId, data: productData as never });
-      toast({ title: "Product updated successfully" });
+      toast({ title: "محصول با موفقیت بروزرسانی شد" });
       router.push("/seller/products");
     } catch {
-      toast({ title: "Failed to update product", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی محصول", variant: "destructive" });
     }
   };
 
@@ -175,47 +175,47 @@ export default function EditProductPage() {
     <div className="space-y-6">
       <Breadcrumb
         items={[
-          { label: "Seller", href: "/seller" },
-          { label: "Products", href: "/seller/products" },
-          { label: "Edit Product" },
+          { label: "فروشنده", href: "/seller" },
+          { label: "محصولات", href: "/seller/products" },
+          { label: "ویرایش محصول" },
         ]}
       />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Edit Product</h1>
-        <p className="text-muted-foreground">Update your product details.</p>
+        <h1 className="text-2xl font-bold tracking-tight">ویرایش محصول</h1>
+        <p className="text-muted-foreground">بروزرسانی اطلاعات محصول.</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Basic Information</CardTitle>
+            <CardTitle>اطلاعات پایه</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Product Name *</Label>
+              <Label htmlFor="name">نام محصول *</Label>
               <Input
                 id="name"
-                placeholder="e.g. 24K Gold Ring"
+                placeholder="مثلاً: انگشتر طلای ۲۴ عیار"
                 error={errors.name?.message}
                 {...register("name")}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="description">Description *</Label>
+              <Label htmlFor="description">توضیحات *</Label>
               <Textarea
                 id="description"
-                placeholder="Describe your product..."
+                placeholder="محصول خود را توضیح دهید..."
                 rows={4}
                 error={errors.description?.message}
                 {...register("description")}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="shortDescription">Short Description</Label>
+              <Label htmlFor="shortDescription">توضیح کوتاه</Label>
               <Textarea
                 id="shortDescription"
-                placeholder="Brief description"
+                placeholder="توضیح مختصر"
                 rows={2}
                 error={errors.shortDescription?.message}
                 {...register("shortDescription")}
@@ -223,10 +223,10 @@ export default function EditProductPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label>Category *</Label>
+                <Label>دسته‌بندی *</Label>
                 <Select value={formValues.categoryId} onValueChange={(v) => setValue("categoryId", v)}>
                   <SelectTrigger error={errors.categoryId?.message}>
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder="انتخاب دسته‌بندی" />
                   </SelectTrigger>
                   <SelectContent>
                     {categories.map((cat) => (
@@ -236,10 +236,10 @@ export default function EditProductPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Brand *</Label>
+                <Label>برند *</Label>
                 <Select value={formValues.brandId} onValueChange={(v) => setValue("brandId", v)}>
                   <SelectTrigger error={errors.brandId?.message}>
-                    <SelectValue placeholder="Select brand" />
+                    <SelectValue placeholder="انتخاب برند" />
                   </SelectTrigger>
                   <SelectContent>
                     {brands.map((brand) => (
@@ -251,31 +251,31 @@ export default function EditProductPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
-                <Label>Product Type *</Label>
+                <Label>نوع محصول *</Label>
                 <Select value={formValues.type} onValueChange={(v: "gold_bar" | "gold_coin" | "jewelry" | "custom") => setValue("type", v)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="gold_bar">Gold Bar</SelectItem>
-                    <SelectItem value="gold_coin">Gold Coin</SelectItem>
-                    <SelectItem value="jewelry">Jewelry</SelectItem>
-                    <SelectItem value="custom">Custom</SelectItem>
+                    <SelectItem value="gold_bar">شمش طلا</SelectItem>
+                    <SelectItem value="gold_coin">سکه طلا</SelectItem>
+                    <SelectItem value="jewelry">زیورآلات</SelectItem>
+                    <SelectItem value="custom">سفارشی</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="sku">SKU *</Label>
-                <Input id="sku" placeholder="SKU" error={errors.sku?.message} {...register("sku")} />
+                <Label htmlFor="sku">کد کالا *</Label>
+                <Input id="sku" placeholder="کد کالا" error={errors.sku?.message} {...register("sku")} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="stock">Stock *</Label>
+                <Label htmlFor="stock">موجودی *</Label>
                 <Input id="stock" type="number" min={0} error={errors.stock?.message} {...register("stock", { valueAsNumber: true })} />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="tags">Tags (comma separated)</Label>
-              <Input id="tags" placeholder="e.g. gold, ring, 24k" {...register("tags")} />
+              <Label htmlFor="tags">برچسب‌ها (با کاما جدا کنید)</Label>
+              <Input id="tags" placeholder="مثلاً: طلا، انگشتر، ۲۴ عیار" {...register("tags")} />
             </div>
           </CardContent>
         </Card>
@@ -284,23 +284,23 @@ export default function EditProductPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Coins className="h-5 w-5 text-gold-dark" />
-              Gold Details
+              مشخصات طلا
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="goldWeight">Gold Weight (grams) *</Label>
+                <Label htmlFor="goldWeight">وزن طلا (گرم) *</Label>
                 <Input id="goldWeight" type="number" step="0.01" min={0.01} error={errors.goldWeight?.message} {...register("goldWeight", { valueAsNumber: true })} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="goldPurity">Gold Purity (%) *</Label>
+                <Label htmlFor="goldPurity">خلوص طلا (%) *</Label>
                 <Input id="goldPurity" type="number" step="0.1" min={1} max={100} error={errors.goldPurity?.message} {...register("goldPurity", { valueAsNumber: true })} />
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
-                <Label>Karat *</Label>
+                <Label>عیار *</Label>
                 <Select value={formValues.karat} onValueChange={(v) => setValue("karat", v)}>
                   <SelectTrigger error={errors.karat?.message}>
                     <SelectValue />
@@ -316,32 +316,32 @@ export default function EditProductPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="makingFee">Making Fee ($)</Label>
+                <Label htmlFor="makingFee">اجرت ساخت ($)</Label>
                 <Input id="makingFee" type="number" step="0.01" min={0} error={errors.makingFee?.message} {...register("makingFee", { valueAsNumber: true })} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="profitPercent">Profit Margin (%)</Label>
+                <Label htmlFor="profitPercent">حاشیه سود (%)</Label>
                 <Input id="profitPercent" type="number" step="0.1" min={0} max={100} error={errors.profitPercent?.message} {...register("profitPercent", { valueAsNumber: true })} />
               </div>
             </div>
             <div className="rounded-lg border bg-muted/50 p-4">
-              <p className="text-sm text-muted-foreground">Price Calculation</p>
+              <p className="text-sm text-muted-foreground">محاسبه قیمت</p>
               <div className="mt-2 space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <span>Gold base price:</span>
+                  <span>قیمت پایه طلا:</span>
                   <span>{formatPrice((goldPrice?.buyPrice || 0) * (formValues.goldWeight || 0))}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Making fee:</span>
+                  <span>اجرت ساخت:</span>
                   <span>{formatPrice(formValues.makingFee || 0)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Profit ({formValues.profitPercent || 0}%):</span>
+                  <span>سود ({formValues.profitPercent || 0}%):</span>
                   <span>{formatPrice(((goldPrice?.buyPrice || 0) * (formValues.goldWeight || 0) + (formValues.makingFee || 0)) * ((formValues.profitPercent || 0) / 100))}</span>
                 </div>
                 <Separator className="my-2" />
                 <div className="flex justify-between text-base font-bold">
-                  <span>Final Price:</span>
+                  <span>قیمت نهایی:</span>
                   <span>{formatPrice(calculatedPrice)}</span>
                 </div>
               </div>
@@ -351,18 +351,18 @@ export default function EditProductPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Product Images</CardTitle>
+            <CardTitle>تصاویر محصول</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex gap-2">
               <Input
-                placeholder="Paste image URL and press Add"
+                placeholder="آدرس تصویر را وارد کرده و افزودن را بزنید"
                 value={imageInput}
                 onChange={(e) => setImageInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addImage())}
               />
               <Button type="button" onClick={addImage} variant="outline">
-                <Upload className="mr-2 h-4 w-4" /> Add
+                <Upload className="mr-2 h-4 w-4" /> افزودن
               </Button>
             </div>
             {images.length > 0 ? (
@@ -388,7 +388,7 @@ export default function EditProductPage() {
             ) : (
               <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-12">
                 <Upload className="h-10 w-10 text-muted-foreground" />
-                <p className="mt-2 text-sm text-muted-foreground">No images</p>
+                <p className="mt-2 text-sm text-muted-foreground">بدون تصویر</p>
               </div>
             )}
           </CardContent>
@@ -396,32 +396,32 @@ export default function EditProductPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>SEO Settings</CardTitle>
+            <CardTitle>تنظیمات سئو</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="metaTitle">Meta Title</Label>
-              <Input id="metaTitle" placeholder="SEO title (max 60 chars)" maxLength={60} {...register("metaTitle")} />
+              <Label htmlFor="metaTitle">عنوان متا</Label>
+              <Input id="metaTitle" placeholder="عنوان سئو (حداکثر ۶۰ کاراکتر)" maxLength={60} {...register("metaTitle")} />
               <p className="text-xs text-muted-foreground">{(formValues.metaTitle || "").length}/60</p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="metaDescription">Meta Description</Label>
-              <Textarea id="metaDescription" placeholder="SEO description (max 160 chars)" maxLength={160} rows={3} {...register("metaDescription")} />
+              <Label htmlFor="metaDescription">توضیحات متا</Label>
+              <Textarea id="metaDescription" placeholder="توضیحات سئو (حداکثر ۱۶۰ کاراکتر)" maxLength={160} rows={3} {...register("metaDescription")} />
               <p className="text-xs text-muted-foreground">{(formValues.metaDescription || "").length}/160</p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="metaKeywords">Keywords (comma separated)</Label>
-              <Input id="metaKeywords" placeholder="e.g. gold ring, 24k gold" {...register("metaKeywords")} />
+              <Label htmlFor="metaKeywords">کلمات کلیدی (با کاما جدا کنید)</Label>
+              <Input id="metaKeywords" placeholder="مثلاً: انگشتر طلا، طلای ۲۴ عیار" {...register("metaKeywords")} />
             </div>
           </CardContent>
         </Card>
 
         <div className="flex justify-end gap-3">
           <Button type="button" variant="outline" onClick={() => router.push("/seller/products")}>
-            Cancel
+            لغو
           </Button>
           <Button type="submit" disabled={updateProduct.isPending}>
-            {updateProduct.isPending ? "Saving..." : "Save Changes"}
+            {updateProduct.isPending ? "در حال ذخیره..." : "ذخیره تغییرات"}
           </Button>
         </div>
       </form>

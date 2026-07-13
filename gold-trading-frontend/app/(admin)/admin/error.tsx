@@ -29,13 +29,13 @@ export default function AdminError({
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10">
             <AlertTriangle className="h-6 w-6 text-destructive" />
           </div>
-          <CardTitle>Something went wrong</CardTitle>
+          <CardTitle>خطایی رخ داد</CardTitle>
           <CardDescription>
-            An error occurred while loading the admin panel. Please try again.
+            هنگام بارگذاری پنل مدیریت خطایی رخ داد. لطفا دوباره تلاش کنید.
           </CardDescription>
         </CardHeader>
         <CardContent className="text-center">
-          <Button onClick={reset}>Try Again</Button>
+          <Button onClick={reset}>تلاش مجدد</Button>
         </CardContent>
       </Card>
     </div>

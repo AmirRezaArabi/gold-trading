@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import "@fontsource/vazirmatn"; // Vazirmatn font
 import { QueryProvider } from "@/components/providers/query-provider";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -17,34 +13,34 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "GoldTrade - Premium Gold Trading Platform",
+    default: "GoldTrade - پلتفرم تجارت طلا",
     template: "%s | GoldTrade",
   },
   description:
-    "Your trusted marketplace for premium gold products. Verified sellers, secure transactions, and authentic gold jewelry.",
+    "بازار معتبر محصولات طلای باکیفیت. فروشندگان تایید شده، تراکنش‌های امن و جواهرات طلای اصیل.",
   keywords: [
-    "gold",
-    "trading",
-    "jewelry",
-    "precious metals",
-    "gold coins",
-    "gold bars",
-    "investment",
+    "طلا",
+    "تetrading",
+    "جواهرات",
+    "فلزات گران‌ بها",
+    "سکه طلا",
+    "شمش طلا",
+    "سرمایه‌گذاری",
   ],
   authors: [{ name: "GoldTrade" }],
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "fa_IR",
     siteName: "GoldTrade",
-    title: "GoldTrade - Premium Gold Trading Platform",
+    title: "GoldTrade - پلتفرم تجارت طلا",
     description:
-      "Your trusted marketplace for premium gold products. Verified sellers, secure transactions, and authentic gold jewelry.",
+      "بازار معتبر محصولات طلای باکیفیت. فروشندگان تایید شده، تراکنش‌های امن و جواهرات طلای اصیل.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GoldTrade - Premium Gold Trading Platform",
+    title: "GoldTrade - پلتفرم تجارت طلا",
     description:
-      "Your trusted marketplace for premium gold products.",
+      "بازار معتبر محصولات طلای باکیفیت.",
   },
   robots: {
     index: true,
@@ -59,11 +55,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="fa"
+      dir="rtl"
+      className={`${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col font-vazirmatn" dir="rtl">
         <QueryProvider>
           <AuthProvider>
             {children}

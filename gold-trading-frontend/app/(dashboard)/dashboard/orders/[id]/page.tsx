@@ -23,11 +23,11 @@ import {
 } from "lucide-react";
 
 const statusSteps = [
-  { key: "pending", label: "Pending", icon: Clock },
-  { key: "confirmed", label: "Confirmed", icon: CheckCircle2 },
-  { key: "processing", label: "Processing", icon: Package },
-  { key: "shipped", label: "Shipped", icon: Truck },
-  { key: "delivered", label: "Delivered", icon: CheckCircle2 },
+  { key: "pending", label: "در انتظار", icon: Clock },
+  { key: "confirmed", label: "تایید شده", icon: CheckCircle2 },
+  { key: "processing", label: "در حال پردازش", icon: Package },
+  { key: "shipped", label: "ارسال شده", icon: Truck },
+  { key: "delivered", label: "تحویل شده", icon: CheckCircle2 },
 ];
 
 const statusStyles: Record<string, string> = {
@@ -59,11 +59,11 @@ export default function OrderDetailPage() {
     if (!order) return;
     try {
       await cancelOrder.mutateAsync(order.id);
-      toast({ title: "Order cancelled successfully" });
+      toast({ title: "سفارش با موفقیت لغو شد" });
     } catch (err) {
       toast({
-        title: "Failed to cancel order",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در لغو سفارش",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -89,14 +89,14 @@ export default function OrderDetailPage() {
       <div className="space-y-4">
         <Button variant="ghost" onClick={() => router.back()}>
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back
+          بازگشت
         </Button>
         <Card>
           <CardContent className="flex flex-col items-center py-12">
             <XCircle className="h-12 w-12 text-destructive mb-4" />
-            <h2 className="text-lg font-semibold">Order not found</h2>
+            <h2 className="text-lg font-semibold">سفارش یافت نشد</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              This order may have been removed or you don&apos;t have access to it.
+              این سفارش ممکن است حذف شده باشد یا به آن دسترسی ندارید.
             </p>
           </CardContent>
         </Card>
@@ -116,11 +116,11 @@ export default function OrderDetailPage() {
         </Button>
         <div className="flex-1">
           <h1 className="text-2xl font-bold tracking-tight">
-            Order #{order.orderNumber}
+            سفارش #{order.orderNumber}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Placed on{" "}
-            {new Date(order.createdAt).toLocaleDateString("en-US", {
+            ثبت شده در{" "}
+            {new Date(order.createdAt).toLocaleDateString("fa-IR", {
               month: "long",
               day: "numeric",
               year: "numeric",
@@ -184,7 +184,7 @@ export default function OrderDetailPage() {
         <div className="space-y-4 lg:col-span-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Order Items</CardTitle>
+              <CardTitle className="text-base">اقلام سفارش</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {order.items.map((item) => (
@@ -204,7 +204,7 @@ export default function OrderDetailPage() {
                       {item.product.name}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Qty: {item.quantity}
+                      تعداد: {item.quantity}
                       {item.goldWeight && (
                         <span className="ml-2">
                           ({formatGoldWeight(item.goldWeight * item.quantity)})
@@ -224,7 +224,7 @@ export default function OrderDetailPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <MapPin className="h-4 w-4" />
-                Shipping Address
+                آدرس ارسال
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -253,16 +253,16 @@ export default function OrderDetailPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <CreditCard className="h-4 w-4" />
-                Payment Info
+                اطلاعات پرداخت
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Method</span>
+                <span className="text-muted-foreground">روش پرداخت</span>
                 <span className="font-medium">{order.paymentMethod}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Status</span>
+                <span className="text-muted-foreground">وضعیت</span>
                 <span
                   className={`font-medium ${
                     order.paymentStatus === "paid"
@@ -278,7 +278,7 @@ export default function OrderDetailPage() {
               </div>
               {order.trackingNumber && (
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Tracking</span>
+                  <span className="text-muted-foreground">پیگیری</span>
                   <span className="font-medium">{order.trackingNumber}</span>
                 </div>
               )}
@@ -287,24 +287,24 @@ export default function OrderDetailPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Order Summary</CardTitle>
+              <CardTitle className="text-base">خلاصه سفارش</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Subtotal</span>
+                <span className="text-muted-foreground">جمع</span>
                 <span>{formatPrice(order.subtotal)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Shipping</span>
+                <span className="text-muted-foreground">ارسال</span>
                 <span>{formatPrice(order.shippingCost)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Tax</span>
+                <span className="text-muted-foreground">مالیات</span>
                 <span>{formatPrice(order.tax)}</span>
               </div>
               {order.discount > 0 && (
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Discount</span>
+                  <span className="text-muted-foreground">تخفیف</span>
                   <span className="text-emerald-600">
                     -{formatPrice(order.discount)}
                   </span>
@@ -312,7 +312,7 @@ export default function OrderDetailPage() {
               )}
               <Separator />
               <div className="flex justify-between font-semibold">
-                <span>Total</span>
+                <span>مجموع</span>
                 <span>{formatPrice(order.total)}</span>
               </div>
             </CardContent>
@@ -326,12 +326,12 @@ export default function OrderDetailPage() {
                 onClick={handleCancel}
                 disabled={cancelOrder.isPending}
               >
-                {cancelOrder.isPending ? "Cancelling..." : "Cancel Order"}
+                {cancelOrder.isPending ? "در حال لغو..." : "لغو سفارش"}
               </Button>
             )}
             <Button variant="outline" className="w-full">
               <FileText className="mr-2 h-4 w-4" />
-              Download Invoice
+              دانلود فاکتور
             </Button>
           </div>
         </div>

@@ -8,13 +8,14 @@ interface ProductGridProps {
 
 export function ProductGrid({
   products,
-  emptyMessage = "No products found",
+  emptyMessage = "محصولی یافت نشد",
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
         <div className="text-6xl mb-4">Au</div>
         <p className="text-muted-foreground">{emptyMessage}</p>
+        <p className="text-sm text-muted-foreground mt-2">فیلترها یا عبارت جستجو را تغییر دهید.</p>
       </div>
     );
   }

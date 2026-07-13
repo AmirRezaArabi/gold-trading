@@ -56,13 +56,13 @@ export default function ReviewsPage() {
     if (!selectedReview) return;
     try {
       await deleteReview.mutateAsync(selectedReview.id);
-      toast({ title: "Review deleted" });
+      toast({ title: "نظر حذف شد" });
       setDeleteDialogOpen(false);
       setSelectedReview(null);
     } catch (err) {
       toast({
-        title: "Failed to delete review",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در حذف نظر",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -71,9 +71,9 @@ export default function ReviewsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">My Reviews</h1>
+        <h1 className="text-2xl font-bold tracking-tight">نظرات من</h1>
         <p className="text-muted-foreground">
-          Manage your product reviews.
+          مدیریت نظرات محصولات.
         </p>
       </div>
 
@@ -82,7 +82,7 @@ export default function ReviewsPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground">
-                Average Rating
+                میانگین امتیاز
               </p>
               <div className="mt-1 flex items-center gap-2">
                 <p className="text-3xl font-bold">{avgRating.toFixed(1)}</p>
@@ -91,7 +91,7 @@ export default function ReviewsPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">
-                Total Reviews
+                مجموع نظرات
               </p>
               <p className="mt-1 text-3xl font-bold">{totalReviews}</p>
             </div>
@@ -101,8 +101,8 @@ export default function ReviewsPage() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
-          <TabsTrigger value="all">My Reviews</TabsTrigger>
-          <TabsTrigger value="pending">Pending Reviews</TabsTrigger>
+          <TabsTrigger value="all">نظرات من</TabsTrigger>
+          <TabsTrigger value="pending">نظرات در انتظار</TabsTrigger>
         </TabsList>
 
         <TabsContent value={activeTab} className="mt-4">
@@ -127,13 +127,13 @@ export default function ReviewsPage() {
               icon={<Star className="h-12 w-12" />}
               title={
                 activeTab === "all"
-                  ? "No reviews yet"
-                  : "No pending reviews"
+                  ? "هنوز نظری ثبت نکرده‌اید"
+                  : "نظر در انتظاری وجود ندارد"
               }
               description={
                 activeTab === "all"
-                  ? "You haven't written any reviews yet. Purchase a product to leave a review."
-                  : "All caught up! No pending reviews."
+                  ? "هنوز نظری ثبت نکرده‌اید. یک محصول خریداری کنید تا نظر خود را ثبت کنید."
+                  : "همه نظرات بررسی شده‌اند."
               }
             />
           ) : (
@@ -150,7 +150,7 @@ export default function ReviewsPage() {
                           <Rating value={review.rating} size="sm" />
                           <span className="text-xs text-muted-foreground">
                             {new Date(review.createdAt).toLocaleDateString(
-                              "en-US",
+                              "fa-IR",
                               {
                                 month: "short",
                                 day: "numeric",
@@ -216,10 +216,9 @@ export default function ReviewsPage() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Review</DialogTitle>
+            <DialogTitle>حذف نظر</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete this review? This action cannot be
-              undone.
+              آیا از حذف این نظر مطمئن هستید؟ این عمل قابل بازگشت نیست.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -230,14 +229,14 @@ export default function ReviewsPage() {
                 setSelectedReview(null);
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               variant="destructive"
               onClick={handleDelete}
               disabled={deleteReview.isPending}
             >
-              {deleteReview.isPending ? "Deleting..." : "Delete"}
+              {deleteReview.isPending ? "در حال حذف..." : "حذف"}
             </Button>
           </DialogFooter>
         </DialogContent>

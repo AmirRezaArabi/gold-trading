@@ -70,7 +70,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
           <div className="absolute left-2 top-2 flex flex-col gap-1">
             {product.isFeatured && (
-              <Badge variant="gold" className="text-[10px]">Featured</Badge>
+              <Badge variant="gold" className="text-[10px]">ویژه</Badge>
             )}
             {discount && (
               <Badge variant="destructive" className="text-[10px]">
@@ -117,7 +117,7 @@ export function ProductCard({ product }: ProductCardProps) {
               </>
             )}
             <span className="text-xs text-muted-foreground ml-auto">
-              {product.soldCount} sold
+              {product.soldCount} فروخته شده
             </span>
           </div>
 
@@ -152,7 +152,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {product.goldWeight > 0 && (
             <p className="text-xs text-gold-dark font-medium">
-              {product.goldWeight.toFixed(2)}g · {product.goldPurity}K Gold
+              {product.goldWeight.toFixed(2)}g · طلای {product.goldPurity} عیار
             </p>
           )}
         </div>

@@ -32,15 +32,15 @@ export function LoginForm() {
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
+        <CardTitle className="text-2xl font-bold">خوش آمدید</CardTitle>
         <CardDescription>
-          Sign in to your GoldTrade account
+          به حساب GoldTrade خود وارد شوید
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">ایمیل</Label>
             <Input
               id="email"
               type="email"
@@ -50,7 +50,7 @@ export function LoginForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">رمز عبور</Label>
             <div className="relative">
               <Input
                 id="password"
@@ -73,10 +73,10 @@ export function LoginForm() {
           <div className="flex items-center justify-between text-sm">
             <label className="flex items-center gap-2">
               <input type="checkbox" className="rounded" />
-              <span className="text-muted-foreground">Remember me</span>
+              <span className="text-muted-foreground">مرا به خاطر بسپار</span>
             </label>
             <a href="/forgot-password" className="text-primary hover:underline">
-              Forgot password?
+              رمز عبور را فراموش کردید؟
             </a>
           </div>
           <Button
@@ -87,10 +87,10 @@ export function LoginForm() {
             {loginMutation.isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Signing in...
+                در حال ورود...
               </>
             ) : (
-              "Sign In"
+              "ورود"
             )}
           </Button>
           {loginMutation.isError && (
@@ -100,9 +100,9 @@ export function LoginForm() {
           )}
         </form>
         <div className="mt-6 text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
+          حساب کاربری ندارید؟{" "}
           <a href="/register" className="text-primary hover:underline font-medium">
-            Sign up
+            ثبت نام
           </a>
         </div>
       </CardContent>

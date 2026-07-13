@@ -44,7 +44,7 @@ export function SearchPageContent() {
     <div className="container mx-auto px-4 py-6">
       <Breadcrumb
         items={[
-          { label: "Search", href: "/search" },
+          { label: "جستجو", href: "/search" },
           ...(query ? [{ label: `"${query}"` }] : []),
         ]}
       />
@@ -55,7 +55,7 @@ export function SearchPageContent() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search for gold jewelry, coins, bars..."
+              placeholder="جستجوی جواهرات، سکه، شمش طلا..."
               className="pl-11 h-12 text-base"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
@@ -72,7 +72,7 @@ export function SearchPageContent() {
               <div className="h-5 w-48 animate-pulse rounded bg-muted" />
             ) : meta ? (
               <p className="text-sm text-muted-foreground">
-                {meta.totalItems} result{meta.totalItems !== 1 ? "s" : ""} for
+                {meta.totalItems} نتیجه برای
                 &quot;<span className="font-medium text-foreground">{query}</span>&quot;
               </p>
             ) : null}
@@ -95,16 +95,16 @@ export function SearchPageContent() {
         ) : !query ? (
           <EmptyState
             icon={<Search className="h-12 w-12" />}
-            title="Start searching"
-            description="Type a search term to find gold products, jewelry, coins, and more."
+            title="جستجو را شروع کنید"
+            description="عبارتی را تایپ کنید تا محصولات طلا، جواهرات، سکه و موارد دیگر را پیدا کنید."
           />
         ) : products.length === 0 ? (
           <EmptyState
             icon={<Search className="h-12 w-12" />}
-            title="No results found"
-            description={`We couldn't find any products matching "${query}". Try different keywords or browse our categories.`}
+            title="نتیجه‌ای یافت نشد"
+            description={`محصولی با "${query}" یافت نشد. کلمات کلیدی دیگری امتحان کنید یا دسته‌بندی‌های ما را مرور کنید.`}
             action={{
-              label: "Browse Categories",
+              label: "مشاهده دسته‌بندی‌ها",
               href: "/categories",
             }}
           />

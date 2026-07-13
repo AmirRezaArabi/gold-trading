@@ -113,11 +113,11 @@ export default function AdminSellersPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Seller verification updated" });
+      toast({ title: "تایید فروشنده بروزرسانی شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "sellers"] });
     },
     onError: () => {
-      toast({ title: "Failed to update seller", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی فروشنده", variant: "destructive" });
     },
   });
 
@@ -128,11 +128,11 @@ export default function AdminSellersPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Seller status updated" });
+      toast({ title: "وضعیت فروشنده بروزرسانی شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "sellers"] });
     },
     onError: () => {
-      toast({ title: "Failed to update seller", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی فروشنده", variant: "destructive" });
     },
   });
 
@@ -148,14 +148,14 @@ export default function AdminSellersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Seller Management</h1>
+          <h1 className="text-2xl font-bold">مدیریت فروشندگان</h1>
           <p className="text-muted-foreground">
-            Manage sellers, stores, and verification status.
+            مدیریت فروشندگان، فروشگاه‌ها و وضعیت تایید.
           </p>
         </div>
         <Button variant="outline">
           <Download className="mr-2 h-4 w-4" />
-          Export Sellers
+          خروجی فروشندگان
         </Button>
       </div>
 
@@ -164,7 +164,7 @@ export default function AdminSellersPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Sellers</p>
+                <p className="text-sm text-muted-foreground">تعداد فروشندگان</p>
                 <p className="text-2xl font-bold">{meta.totalItems}</p>
               </div>
               <div className="rounded-lg bg-primary/10 p-3">
@@ -178,7 +178,7 @@ export default function AdminSellersPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">
-                  Verified Sellers
+                  فروشندگان تایید شده
                 </p>
                 <p className="text-2xl font-bold">
                   {sellers.filter((s) => s.isVerified).length}
@@ -195,7 +195,7 @@ export default function AdminSellersPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">
-                  Pending Verification
+                  در انتظار تایید
                 </p>
                 <p className="text-2xl font-bold">
                   {sellers.filter((s) => !s.isVerified).length}
@@ -213,16 +213,16 @@ export default function AdminSellersPage() {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Sellers</CardTitle>
+              <CardTitle>فروشندگان</CardTitle>
               <CardDescription>
-                Manage all sellers on the platform
+                مدیریت تمام فروشندگان پلتفرم
               </CardDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative">
                 <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search sellers..."
+                  placeholder="جستجوی فروشندگان..."
                   className="pl-9 sm:w-64"
                   value={search}
                   onChange={(e) => {
@@ -240,12 +240,12 @@ export default function AdminSellersPage() {
               >
                 <SelectTrigger className="w-full sm:w-40">
                   <Filter className="mr-2 h-4 w-4" />
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder="وضعیت" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="verified">Verified</SelectItem>
-                  <SelectItem value="unverified">Unverified</SelectItem>
+                  <SelectItem value="all">همه وضعیت‌ها</SelectItem>
+                  <SelectItem value="verified">تایید شده</SelectItem>
+                  <SelectItem value="unverified">تایید نشده</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -260,19 +260,19 @@ export default function AdminSellersPage() {
             </div>
           ) : sellers.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">
-              No sellers found.
+              فروشنده‌ای یافت نشد.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Store</TableHead>
-                    <TableHead>Products</TableHead>
-                    <TableHead>Rating</TableHead>
-                    <TableHead>Revenue</TableHead>
-                    <TableHead>Verified</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>فروشگاه</TableHead>
+                    <TableHead>محصولات</TableHead>
+                    <TableHead>امتیاز</TableHead>
+                    <TableHead>درآمد</TableHead>
+                    <TableHead>تایید شده</TableHead>
+                    <TableHead className="text-right">عملیات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -291,7 +291,7 @@ export default function AdminSellersPage() {
                               {seller.name}
                             </p>
                             <p className="text-xs text-muted-foreground">
-                              {seller.location || "N/A"}
+                              {seller.location || "نامشخص"}
                             </p>
                           </div>
                         </div>
@@ -306,7 +306,7 @@ export default function AdminSellersPage() {
                         <div className="flex items-center gap-1">
                           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                           <span className="text-sm">
-                            {seller.rating > 0 ? seller.rating.toFixed(1) : "N/A"}
+                            {seller.rating > 0 ? seller.rating.toFixed(1) : "نامشخص"}
                           </span>
                         </div>
                       </TableCell>
@@ -319,12 +319,12 @@ export default function AdminSellersPage() {
                         {seller.isVerified ? (
                           <Badge variant="success" className="gap-1">
                             <CheckCircle className="h-3 w-3" />
-                            Verified
+                            تایید شده
                           </Badge>
                         ) : (
                           <Badge variant="warning" className="gap-1">
                             <X className="h-3 w-3" />
-                            Pending
+                            در انتظار
                           </Badge>
                         )}
                       </TableCell>
@@ -344,7 +344,7 @@ export default function AdminSellersPage() {
                               onClick={() => setSelectedStore(seller)}
                             >
                               <Eye className="mr-2 h-4 w-4" />
-                              View Details
+                              مشاهده جزئیات
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() =>
@@ -353,8 +353,8 @@ export default function AdminSellersPage() {
                             >
                               <ShieldCheck className="mr-2 h-4 w-4" />
                               {seller.isVerified
-                                ? "Remove Verification"
-                                : "Verify Seller"}
+                                ? "حذف تایید"
+                                : "تایید فروشنده"}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => {
@@ -364,7 +364,7 @@ export default function AdminSellersPage() {
                               }}
                             >
                               <Edit className="mr-2 h-4 w-4" />
-                              Commission Settings
+                              تنظیمات کمیسیون
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
@@ -372,7 +372,7 @@ export default function AdminSellersPage() {
                               onClick={() => suspendSeller.mutate(seller.id)}
                             >
                               <Ban className="mr-2 h-4 w-4" />
-                              Suspend Store
+                              تعلیق فروشگاه
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -405,7 +405,7 @@ export default function AdminSellersPage() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Store Details</DialogTitle>
+            <DialogTitle>جزئیات فروشگاه</DialogTitle>
           </DialogHeader>
           {selectedStore && (
             <div className="space-y-4">
@@ -421,45 +421,45 @@ export default function AdminSellersPage() {
                     {selectedStore.name}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    {selectedStore.location || "Location not set"}
+                    {selectedStore.location || "مکان تعیین نشده"}
                   </p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-lg border p-3">
-                  <p className="text-xs text-muted-foreground">Products</p>
+                  <p className="text-xs text-muted-foreground">محصولات</p>
                   <p className="text-lg font-semibold">
                     {selectedStore.productCount}
                   </p>
                 </div>
                 <div className="rounded-lg border p-3">
-                  <p className="text-xs text-muted-foreground">Rating</p>
+                  <p className="text-xs text-muted-foreground">امتیاز</p>
                   <p className="text-lg font-semibold flex items-center gap-1">
                     <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
                     {selectedStore.rating > 0
                       ? selectedStore.rating.toFixed(1)
-                      : "N/A"}
+                      : "نامشخص"}
                   </p>
                 </div>
                 <div className="rounded-lg border p-3">
-                  <p className="text-xs text-muted-foreground">Reviews</p>
+                  <p className="text-xs text-muted-foreground">نظرات</p>
                   <p className="text-lg font-semibold">
                     {selectedStore.reviewCount}
                   </p>
                 </div>
                 <div className="rounded-lg border p-3">
-                  <p className="text-xs text-muted-foreground">Status</p>
+                  <p className="text-xs text-muted-foreground">وضعیت</p>
                   <Badge
                     variant={selectedStore.isVerified ? "success" : "warning"}
                   >
-                    {selectedStore.isVerified ? "Verified" : "Pending"}
+                    {selectedStore.isVerified ? "تایید شده" : "در انتظار"}
                   </Badge>
                 </div>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Description</p>
+                <p className="text-xs text-muted-foreground mb-1">توضیحات</p>
                 <p className="text-sm">
-                  {selectedStore.description || "No description provided."}
+                  {selectedStore.description || "توضیحی ارائه نشده."}
                 </p>
               </div>
               <div className="flex gap-2">
@@ -470,7 +470,7 @@ export default function AdminSellersPage() {
                   onClick={() => verifySeller.mutate(selectedStore.id)}
                 >
                   <ShieldCheck className="mr-2 h-4 w-4" />
-                  {selectedStore.isVerified ? "Unverify" : "Verify"}
+                  {selectedStore.isVerified ? "لغو تایید" : "تایید"}
                 </Button>
                 <Button
                   variant="outline"
@@ -482,7 +482,7 @@ export default function AdminSellersPage() {
                   }}
                 >
                   <Edit className="mr-2 h-4 w-4" />
-                  Commission
+                  کمیسیون
                 </Button>
               </div>
             </div>
@@ -502,14 +502,14 @@ export default function AdminSellersPage() {
       >
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Commission Settings</DialogTitle>
+            <DialogTitle>تنظیمات کمیسیون</DialogTitle>
             <DialogDescription>
-              Set the commission rate for {selectedStore?.name}
+              تنظیم نرخ کمیسیون برای {selectedStore?.name}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label>Commission Rate (%)</Label>
+              <Label>نرخ کمیسیون (%)</Label>
               <Input
                 type="number"
                 min="0"
@@ -518,7 +518,7 @@ export default function AdminSellersPage() {
                 onChange={(e) => setCommissionRate(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                Platform will take this percentage from each sale.
+                پلتفرم این درصد را از هر فروش کسر می‌کند.
               </p>
             </div>
           </div>
@@ -530,16 +530,16 @@ export default function AdminSellersPage() {
                 setSelectedStore(null);
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               onClick={() => {
-                toast({ title: "Commission rate updated" });
+                toast({ title: "نرخ کمیسیون بروزرسانی شد" });
                 setCommissionOpen(false);
                 setSelectedStore(null);
               }}
             >
-              Save Changes
+              ذخیره تغییرات
             </Button>
           </DialogFooter>
         </DialogContent>

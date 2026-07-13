@@ -38,11 +38,11 @@ export default function WishlistPage() {
   const handleAddToCart = async (productId: string) => {
     try {
       await addToCart.mutateAsync({ productId, quantity: 1 });
-      toast({ title: "Added to cart" });
+      toast({ title: "به سبد خرید اضافه شد" });
     } catch (err) {
       toast({
-        title: "Failed to add to cart",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در افزودن به سبد خرید",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -50,15 +50,15 @@ export default function WishlistPage() {
 
   const handleRemove = (productId: string) => {
     remove(productId);
-    toast({ title: "Removed from wishlist" });
+    toast({ title: "از لیست علاقه‌مندی‌ها حذف شد" });
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Wishlist</h1>
+        <h1 className="text-2xl font-bold tracking-tight">علاقه‌مندی‌ها</h1>
         <p className="text-muted-foreground">
-          Your saved items ({items.length})
+          آیتم‌های ذخیره شده ({items.length})
         </p>
       </div>
 
@@ -82,9 +82,9 @@ export default function WishlistPage() {
       ) : items.length === 0 || !products || products.length === 0 ? (
         <EmptyState
           icon={<Heart className="h-12 w-12" />}
-          title="Your wishlist is empty"
-          description="Save items you love to your wishlist for later."
-          action={{ label: "Browse Products", href: "/" }}
+          title="لیست علاقه‌مندی‌های شما خالی است"
+          description="محصولات مورد علاقه خود را برای بعد ذخیره کنید."
+          action={{ label: "مشاهده محصولات", href: "/" }}
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -118,7 +118,7 @@ export default function WishlistPage() {
                     disabled={addToCart.isPending || product.stock === 0}
                   >
                     <ShoppingCart className="mr-1 h-4 w-4" />
-                    {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
+                    {product.stock === 0 ? "ناموجود" : "افزودن به سبد"}
                   </Button>
                   <Button
                     size="icon"

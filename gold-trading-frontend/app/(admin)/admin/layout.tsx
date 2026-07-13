@@ -45,19 +45,19 @@ import {
 } from "lucide-react";
 
 const sidebarNavItems = [
-  { title: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { title: "Users", href: "/admin/users", icon: Users },
-  { title: "Sellers", href: "/admin/sellers", icon: Store },
-  { title: "Products", href: "/admin/products", icon: Package },
-  { title: "Orders", href: "/admin/orders", icon: ShoppingCart },
-  { title: "Gold Management", href: "/admin/gold", icon: Coins },
-  { title: "Payments", href: "/admin/payments", icon: CreditCard },
-  { title: "Coupons", href: "/admin/coupons", icon: Ticket },
-  { title: "CMS", href: "/admin/cms", icon: FileText },
-  { title: "Notifications", href: "/admin/notifications", icon: Bell },
-  { title: "Reports", href: "/admin/reports", icon: BarChart3 },
-  { title: "Settings", href: "/admin/settings", icon: Settings },
-  { title: "Audit Logs", href: "/admin/logs", icon: ScrollText },
+  { title: "پنل مدیریت", href: "/admin", icon: LayoutDashboard },
+  { title: "کاربران", href: "/admin/users", icon: Users },
+  { title: "فروشندگان", href: "/admin/sellers", icon: Store },
+  { title: "محصولات", href: "/admin/products", icon: Package },
+  { title: "سفارشات", href: "/admin/orders", icon: ShoppingCart },
+  { title: "مدیریت طلا", href: "/admin/gold", icon: Coins },
+  { title: "پرداخت‌ها", href: "/admin/payments", icon: CreditCard },
+  { title: "کوپن‌ها", href: "/admin/coupons", icon: Ticket },
+  { title: "مدیریت محتوا", href: "/admin/cms", icon: FileText },
+  { title: "اعلانات", href: "/admin/notifications", icon: Bell },
+  { title: "گزارش‌ها", href: "/admin/reports", icon: BarChart3 },
+  { title: "تنظیمات", href: "/admin/settings", icon: Settings },
+  { title: "گزارش‌های بازبینی", href: "/admin/logs", icon: ScrollText },
 ];
 
 function AdminSidebar({
@@ -90,7 +90,7 @@ function AdminSidebar({
             </div>
             <span className="text-lg font-bold">GoldTrade</span>
             <span className="rounded bg-gold/20 px-1.5 py-0.5 text-xs font-medium text-gold">
-              Admin
+              مدیر
             </span>
           </Link>
           <Button
@@ -134,7 +134,7 @@ function AdminSidebar({
         <div className="border-t border-gray-800 p-4">
           <div className="flex items-center gap-3">
             <div className="h-2 w-2 rounded-full bg-emerald-400" />
-            <span className="text-xs text-gray-400">System Online</span>
+            <span className="text-xs text-gray-400">سیستم آنلاین</span>
           </div>
         </div>
       </aside>
@@ -164,7 +164,7 @@ function AdminTopbar({ onMenuClick }: { onMenuClick: () => void }) {
           className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
           <ChevronLeft className="h-4 w-4" />
-          Back to Store
+          بازگشت به فروشگاه
         </Link>
       </div>
 
@@ -173,7 +173,7 @@ function AdminTopbar({ onMenuClick }: { onMenuClick: () => void }) {
           <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
-            placeholder="Search..."
+            placeholder="جستجو..."
             className="h-9 w-64 rounded-lg border bg-muted/50 pl-9 pr-3 text-sm outline-none focus:ring-1 focus:ring-gold"
           />
         </div>
@@ -214,7 +214,7 @@ function AdminTopbar({ onMenuClick }: { onMenuClick: () => void }) {
             <DropdownMenuItem asChild>
               <Link href="/admin/settings">
                 <Settings className="mr-2 h-4 w-4" />
-                Settings
+                تنظیمات
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -223,7 +223,7 @@ function AdminTopbar({ onMenuClick }: { onMenuClick: () => void }) {
               onClick={() => logout.mutate()}
             >
               <LogOut className="mr-2 h-4 w-4" />
-              Log out
+              خروج
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

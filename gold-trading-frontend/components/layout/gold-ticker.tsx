@@ -17,18 +17,18 @@ export function GoldTicker() {
         <div className="flex items-center justify-center h-7 overflow-hidden">
           <div className="flex items-center gap-8 whitespace-nowrap animate-ticker">
             <span className="font-medium">
-              Gold (XAU/USD): ${price.buyPrice.toFixed(2)}
+              طلا (XAU/USD): ${price.buyPrice.toFixed(2)}
               <span className={`ml-1 ${isPositive ? "text-emerald-300" : "text-red-300"}`}>
                 {isPositive ? "▲" : "▼"} {Math.abs(price.changePercent24h).toFixed(2)}%
               </span>
             </span>
             <span className="text-white/60">|</span>
             <span>
-              Buy: ${price.buyPrice.toFixed(2)} | Sell: ${price.sellPrice.toFixed(2)}
+              خرید: ${price.buyPrice.toFixed(2)} | فروش: ${price.sellPrice.toFixed(2)}
             </span>
             <span className="text-white/60">|</span>
             <span>
-              24h High: ${price.high24h.toFixed(2)} | Low: ${price.low24h.toFixed(2)}
+              بالاترین ۲۴ساعته: ${price.high24h.toFixed(2)} | پایین‌ترین: ${price.low24h.toFixed(2)}
             </span>
           </div>
         </div>

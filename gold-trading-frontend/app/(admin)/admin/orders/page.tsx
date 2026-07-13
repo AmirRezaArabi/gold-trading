@@ -82,39 +82,39 @@ const statusConfig: Record<
   OrderStatus,
   { label: string; color: string; icon: React.ElementType }
 > = {
-  pending: { label: "Pending", color: "bg-amber-100 text-amber-800", icon: Clock },
+  pending: { label: "در انتظار", color: "bg-amber-100 text-amber-800", icon: Clock },
   confirmed: {
-    label: "Confirmed",
+    label: "تایید شده",
     color: "bg-blue-100 text-blue-800",
     icon: CheckCircle,
   },
   processing: {
-    label: "Processing",
+    label: "در حال پردازش",
     color: "bg-purple-100 text-purple-800",
     icon: Package,
   },
   shipped: {
-    label: "Shipped",
+    label: "ارسال شده",
     color: "bg-indigo-100 text-indigo-800",
     icon: Truck,
   },
   delivered: {
-    label: "Delivered",
+    label: "تحویل شده",
     color: "bg-emerald-100 text-emerald-800",
     icon: CheckCircle,
   },
   cancelled: {
-    label: "Cancelled",
+    label: "لغو شده",
     color: "bg-red-100 text-red-800",
     icon: XCircle,
   },
   returned: {
-    label: "Returned",
+    label: "برگشتی",
     color: "bg-orange-100 text-orange-800",
     icon: RefreshCw,
   },
   refunded: {
-    label: "Refunded",
+    label: "بازپرداخت شده",
     color: "bg-gray-100 text-gray-800",
     icon: Undo2,
   },
@@ -163,13 +163,13 @@ export default function AdminOrdersPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Order status updated" });
+      toast({ title: "وضعیت سفارش بروزرسانی شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "orders"] });
       setStatusUpdateOpen(false);
       setSelectedOrder(null);
     },
     onError: () => {
-      toast({ title: "Failed to update order", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی سفارش", variant: "destructive" });
     },
   });
 
@@ -187,14 +187,14 @@ export default function AdminOrdersPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Refund processed" });
+      toast({ title: "بازپرداخت پردازش شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "orders"] });
       setRefundOpen(false);
       setSelectedOrder(null);
       setRefundReason("");
     },
     onError: () => {
-      toast({ title: "Failed to process refund", variant: "destructive" });
+      toast({ title: "خطا در پردازش بازپرداخت", variant: "destructive" });
     },
   });
 
@@ -219,24 +219,24 @@ export default function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Order Management</h1>
+          <h1 className="text-2xl font-bold">مدیریت سفارشات</h1>
           <p className="text-muted-foreground">
-            Track and manage all platform orders.
+            پیگیری و مدیریت تمام سفارشات پلتفرم.
           </p>
         </div>
         <Button variant="outline">
           <Download className="mr-2 h-4 w-4" />
-          Export Orders
+          خروجی سفارشات
         </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {[
-          { label: "Total Orders", value: stats.total, icon: ShoppingCart },
-          { label: "Pending", value: stats.pending, icon: Clock },
-          { label: "Processing", value: stats.processing, icon: Package },
-          { label: "Shipped", value: stats.shipped, icon: Truck },
-          { label: "Delivered", value: stats.delivered, icon: CheckCircle },
+          { label: "تعداد سفارشات", value: stats.total, icon: ShoppingCart },
+          { label: "در انتظار", value: stats.pending, icon: Clock },
+          { label: "در حال پردازش", value: stats.processing, icon: Package },
+          { label: "ارسال شده", value: stats.shipped, icon: Truck },
+          { label: "تحویل شده", value: stats.delivered, icon: CheckCircle },
         ].map((stat) => (
           <Card key={stat.label}>
             <CardContent className="p-4">
@@ -256,16 +256,16 @@ export default function AdminOrdersPage() {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Orders</CardTitle>
+              <CardTitle>سفارشات</CardTitle>
               <CardDescription>
-                {meta.totalItems} total orders
+                {meta.totalItems} سفارش
               </CardDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative">
                 <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search orders..."
+                  placeholder="جستجوی سفارشات..."
                   className="pl-9 sm:w-64"
                   value={search}
                   onChange={(e) => {
@@ -286,7 +286,7 @@ export default function AdminOrdersPage() {
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
+                  <SelectItem value="all">همه وضعیت‌ها</SelectItem>
                   {(Object.keys(statusConfig) as OrderStatus[]).map(
                     (status) => (
                       <SelectItem key={status} value={status}>
@@ -308,21 +308,21 @@ export default function AdminOrdersPage() {
             </div>
           ) : orders.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">
-              No orders found.
+              سفارشی یافت نشد.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Order #</TableHead>
-                    <TableHead>Customer</TableHead>
-                    <TableHead>Items</TableHead>
-                    <TableHead>Total</TableHead>
-                    <TableHead>Payment</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>سفارش</TableHead>
+                    <TableHead>مشتری</TableHead>
+                    <TableHead>اقلام</TableHead>
+                    <TableHead>مجموع</TableHead>
+                    <TableHead>پرداخت</TableHead>
+                    <TableHead>وضعیت</TableHead>
+                    <TableHead>تاریخ</TableHead>
+                    <TableHead className="text-right">عملیات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -340,8 +340,8 @@ export default function AdminOrdersPage() {
                           {order.shippingAddress.lastName}
                         </TableCell>
                         <TableCell className="text-sm">
-                          {order.items.length} item
-                          {order.items.length !== 1 ? "s" : ""}
+                          {order.items.length} قلم
+                          {order.items.length !== 1 ? "" : ""}
                         </TableCell>
                         <TableCell className="text-sm font-medium">
                           {formatPrice(order.total)}
@@ -387,7 +387,7 @@ export default function AdminOrdersPage() {
                                 onClick={() => setSelectedOrder(order)}
                               >
                                 <Eye className="mr-2 h-4 w-4" />
-                                View Details
+                                مشاهده جزئیات
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={() => {
@@ -397,7 +397,7 @@ export default function AdminOrdersPage() {
                                 }}
                               >
                                 <RefreshCw className="mr-2 h-4 w-4" />
-                                Update Status
+                                بروزرسانی وضعیت
                               </DropdownMenuItem>
                               {order.paymentStatus === "paid" &&
                                 order.status !== "refunded" && (
@@ -412,7 +412,7 @@ export default function AdminOrdersPage() {
                                       }}
                                     >
                                       <Undo2 className="mr-2 h-4 w-4" />
-                                      Process Refund
+                                      پردازش بازپرداخت
                                     </DropdownMenuItem>
                                   </>
                                 )}
@@ -448,7 +448,7 @@ export default function AdminOrdersPage() {
       >
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Order Details</DialogTitle>
+            <DialogTitle>جزئیات سفارش</DialogTitle>
             <DialogDescription>
               Order {selectedOrder?.orderNumber}
             </DialogDescription>
@@ -457,7 +457,7 @@ export default function AdminOrdersPage() {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-muted-foreground">Status</p>
+                  <p className="text-xs text-muted-foreground">وضعیت</p>
                   <Badge
                     className={`${statusConfig[selectedOrder.status]?.color} border-none`}
                   >
@@ -465,21 +465,21 @@ export default function AdminOrdersPage() {
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Payment</p>
+                  <p className="text-xs text-muted-foreground">پرداخت</p>
                   <Badge variant="outline" className="capitalize">
                     {selectedOrder.paymentStatus}
                   </Badge>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">
-                    Payment Method
+                    روش پرداخت
                   </p>
                   <p className="text-sm capitalize">
                     {selectedOrder.paymentMethod.replace("_", " ")}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Date</p>
+                  <p className="text-xs text-muted-foreground">تاریخ</p>
                   <p className="text-sm">
                     {new Date(selectedOrder.createdAt).toLocaleString()}
                   </p>
@@ -487,9 +487,9 @@ export default function AdminOrdersPage() {
               </div>
 
               <div>
-                <p className="mb-2 text-xs font-medium text-muted-foreground">
-                  Items
-                </p>
+                  <p className="mb-2 text-xs font-medium text-muted-foreground">
+                    اقلام
+                  </p>
                 <div className="space-y-2">
                   {selectedOrder.items.map((item) => (
                     <div
@@ -501,7 +501,7 @@ export default function AdminOrdersPage() {
                           {item.product.name}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Qty: {item.quantity} × {formatPrice(item.price)}
+                          تعداد: {item.quantity} × {formatPrice(item.price)}
                         </p>
                       </div>
                       <p className="text-sm font-medium">
@@ -514,33 +514,33 @@ export default function AdminOrdersPage() {
 
               <div className="rounded-lg border bg-muted/50 p-3 space-y-1">
                 <div className="flex justify-between text-sm">
-                  <span>Subtotal</span>
+                  <span>جمع</span>
                   <span>{formatPrice(selectedOrder.subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span>Shipping</span>
+                  <span>ارسال</span>
                   <span>{formatPrice(selectedOrder.shippingCost)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span>Tax</span>
+                  <span>مالیات</span>
                   <span>{formatPrice(selectedOrder.tax)}</span>
                 </div>
                 {selectedOrder.discount > 0 && (
                   <div className="flex justify-between text-sm text-emerald-600">
-                    <span>Discount</span>
+                    <span>تخفیف</span>
                     <span>-{formatPrice(selectedOrder.discount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t pt-1 text-sm font-semibold">
-                  <span>Total</span>
+                  <span>مجموع</span>
                   <span>{formatPrice(selectedOrder.total)}</span>
                 </div>
               </div>
 
               <div>
-                <p className="mb-1 text-xs font-medium text-muted-foreground">
-                  Shipping Address
-                </p>
+                  <p className="mb-1 text-xs font-medium text-muted-foreground">
+                    آدرس ارسال
+                  </p>
                 <p className="text-sm">
                   {selectedOrder.shippingAddress.firstName}{" "}
                   {selectedOrder.shippingAddress.lastName}
@@ -564,7 +564,7 @@ export default function AdminOrdersPage() {
                   }}
                 >
                   <RefreshCw className="mr-2 h-4 w-4" />
-                  Update Status
+                  بروزرسانی وضعیت
                 </Button>
                 {selectedOrder.paymentStatus === "paid" && (
                   <Button
@@ -577,7 +577,7 @@ export default function AdminOrdersPage() {
                     }}
                   >
                     <Undo2 className="mr-2 h-4 w-4" />
-                    Refund
+                    بازپرداخت
                   </Button>
                 )}
               </div>
@@ -598,14 +598,14 @@ export default function AdminOrdersPage() {
       >
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Update Order Status</DialogTitle>
+            <DialogTitle>بروزرسانی وضعیت سفارش</DialogTitle>
             <DialogDescription>
-              Change status for order {selectedOrder?.orderNumber}
+              تغییر وضعیت سفارش {selectedOrder?.orderNumber}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label>New Status</Label>
+              <Label>وضعیت جدید</Label>
               <Select
                 value={newStatus}
                 onValueChange={(v) => setNewStatus(v as OrderStatus)}
@@ -633,7 +633,7 @@ export default function AdminOrdersPage() {
                 setSelectedOrder(null);
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               onClick={() => {
@@ -646,7 +646,7 @@ export default function AdminOrdersPage() {
               }}
               disabled={updateOrderStatus.isPending}
             >
-              {updateOrderStatus.isPending ? "Updating..." : "Update Status"}
+              {updateOrderStatus.isPending ? "در حال بروزرسانی..." : "بروزرسانی وضعیت"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -664,9 +664,9 @@ export default function AdminOrdersPage() {
       >
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Process Refund</DialogTitle>
+            <DialogTitle>پردازش بازپرداخت</DialogTitle>
             <DialogDescription>
-              Refund {formatPrice(selectedOrder?.total || 0)} for order{" "}
+              بازپرداخت {formatPrice(selectedOrder?.total || 0)} برای سفارش{" "}
               {selectedOrder?.orderNumber}
             </DialogDescription>
           </DialogHeader>
@@ -674,14 +674,13 @@ export default function AdminOrdersPage() {
             <div className="rounded-lg bg-destructive/10 p-3 flex items-start gap-2">
               <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
               <p className="text-sm text-destructive">
-                This action will process a full refund to the customer. This
-                cannot be undone.
+                این عمل بازپرداخت کامل به مشتری را پردازش می‌کند. این عمل قابل بازگشت نیست.
               </p>
             </div>
             <div className="space-y-2">
-              <Label>Refund Reason</Label>
+              <Label>دلیل بازپرداخت</Label>
               <Textarea
-                placeholder="Enter reason for refund..."
+                placeholder="دلیل بازپرداخت را وارد کنید..."
                 value={refundReason}
                 onChange={(e) => setRefundReason(e.target.value)}
                 rows={3}
@@ -696,7 +695,7 @@ export default function AdminOrdersPage() {
                 setSelectedOrder(null);
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               variant="destructive"
@@ -711,8 +710,8 @@ export default function AdminOrdersPage() {
               disabled={processRefund.isPending || !refundReason.trim()}
             >
               {processRefund.isPending
-                ? "Processing..."
-                : "Process Refund"}
+                ? "در حال پردازش..."
+                : "پردازش بازپرداخت"}
             </Button>
           </DialogFooter>
         </DialogContent>

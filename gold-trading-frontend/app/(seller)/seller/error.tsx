@@ -18,13 +18,13 @@ export default function SellerError({
           <div className="mb-4 rounded-full bg-destructive/10 p-3">
             <AlertCircle className="h-8 w-8 text-destructive" />
           </div>
-          <h2 className="text-lg font-semibold">Something went wrong</h2>
+          <h2 className="text-lg font-semibold">خطایی رخ داد</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            {error.message || "An unexpected error occurred. Please try again."}
+            {error.message || "خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید."}
           </p>
           <Button onClick={reset} variant="outline" className="mt-6">
             <RefreshCw className="mr-2 h-4 w-4" />
-            Try again
+            تلاش مجدد
           </Button>
         </CardContent>
       </Card>

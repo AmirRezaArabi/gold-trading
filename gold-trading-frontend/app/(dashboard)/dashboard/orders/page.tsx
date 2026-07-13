@@ -14,12 +14,12 @@ import { formatPrice } from "@/lib/utils";
 import { Package, PackageCheck, Truck, Clock, XCircle, RotateCcw } from "lucide-react";
 
 const statusTabs = [
-  { value: "all", label: "All" },
-  { value: "pending", label: "Pending" },
-  { value: "processing", label: "Processing" },
-  { value: "shipped", label: "Shipped" },
-  { value: "delivered", label: "Delivered" },
-  { value: "cancelled", label: "Cancelled" },
+  { value: "all", label: "همه" },
+  { value: "pending", label: "در انتظار" },
+  { value: "processing", label: "در حال پردازش" },
+  { value: "shipped", label: "ارسال شده" },
+  { value: "delivered", label: "تحویل شده" },
+  { value: "cancelled", label: "لغو شده" },
 ];
 
 const statusStyles: Record<string, string> = {
@@ -67,9 +67,9 @@ export default function OrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">My Orders</h1>
+        <h1 className="text-2xl font-bold tracking-tight">سفارشات من</h1>
         <p className="text-muted-foreground">
-          Track and manage your orders.
+          پیگیری و مدیریت سفارشات.
         </p>
       </div>
 
@@ -104,15 +104,15 @@ export default function OrdersPage() {
           ) : filteredOrders.length === 0 ? (
             <EmptyState
               icon={<Package className="h-12 w-12" />}
-              title="No orders found"
+              title="سفارشی یافت نشد"
               description={
                 activeTab === "all"
-                  ? "You haven't placed any orders yet."
-                  : `No ${activeTab} orders found.`
+                  ? "هنوز سفارشی ثبت نکرده‌اید."
+                  : `سفارش ${activeTab === "pending" ? "در انتظار" : activeTab === "processing" ? "در حال پردازش" : activeTab === "shipped" ? "ارسال شده" : activeTab === "delivered" ? "تحویل شده" : activeTab === "cancelled" ? "لغو شده" : activeTab} یافت نشد.`
               }
               action={
                 activeTab === "all"
-                  ? { label: "Start Shopping", href: "/" }
+                  ? { label: "شروع خرید", href: "/" }
                   : undefined
               }
             />
@@ -133,10 +133,10 @@ export default function OrdersPage() {
                       </div>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium">
-                          Order #{order.orderNumber}
+                          سفارش #{order.orderNumber}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          {new Date(order.createdAt).toLocaleDateString("en-US", {
+                          {new Date(order.createdAt).toLocaleDateString("fa-IR", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",

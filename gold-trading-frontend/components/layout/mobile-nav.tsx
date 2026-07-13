@@ -12,11 +12,11 @@ import { useLogout } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/categories", label: "Categories", icon: LayoutGrid },
-  { href: "/gold", label: "Gold Price", icon: TrendingUp },
-  { href: "/deals", label: "Deals", icon: Tag },
-  { href: "/sellers", label: "Sellers", icon: Store },
+  { href: "/", label: "خانه", icon: Home },
+  { href: "/categories", label: "دسته‌بندی‌ها", icon: LayoutGrid },
+  { href: "/gold", label: "قیمت طلا", icon: TrendingUp },
+  { href: "/deals", label: "پیشنهادات ویژه", icon: Tag },
+  { href: "/sellers", label: "فروشندگان", icon: Store },
 ];
 
 interface MobileNavProps {
@@ -103,7 +103,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                     className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
                   >
                     <User className="h-4 w-4" />
-                    Profile
+                    پروفایل
                   </Link>
                   <button
                     onClick={() => {
@@ -113,13 +113,13 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                     className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-destructive hover:bg-accent"
                   >
                     <LogOut className="h-4 w-4" />
-                    Logout
+                    خروج
                   </button>
                 </>
               ) : (
                 <Button asChild>
                   <Link href="/login" onClick={onClose}>
-                    Sign In
+                    ورود
                   </Link>
                 </Button>
               )}

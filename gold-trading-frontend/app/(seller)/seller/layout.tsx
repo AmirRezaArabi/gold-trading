@@ -36,18 +36,18 @@ import {
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/seller", label: "Overview", icon: LayoutDashboard },
-  { href: "/seller/store", label: "Store", icon: Store },
-  { href: "/seller/products", label: "Products", icon: Package },
-  { href: "/seller/gold-inventory", label: "Gold Inventory", icon: Coins },
-  { href: "/seller/orders", label: "Orders", icon: ShoppingCart },
-  { href: "/seller/customers", label: "Customers", icon: Users },
-  { href: "/seller/reviews", label: "Reviews", icon: Star },
-  { href: "/seller/coupons", label: "Coupons", icon: Ticket },
-  { href: "/seller/shipping", label: "Shipping", icon: Truck },
-  { href: "/seller/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/seller/settlements", label: "Settlements", icon: CreditCard },
-  { href: "/seller/settings", label: "Settings", icon: Settings },
+  { href: "/seller", label: "پنل فروشنده", icon: LayoutDashboard },
+  { href: "/seller/store", label: "فروشگاه", icon: Store },
+  { href: "/seller/products", label: "محصولات", icon: Package },
+  { href: "/seller/gold-inventory", label: "موجودی طلا", icon: Coins },
+  { href: "/seller/orders", label: "سفارشات", icon: ShoppingCart },
+  { href: "/seller/customers", label: "مشتریان", icon: Users },
+  { href: "/seller/reviews", label: "نظرات", icon: Star },
+  { href: "/seller/coupons", label: "کوپن‌ها", icon: Ticket },
+  { href: "/seller/shipping", label: "ارسال", icon: Truck },
+  { href: "/seller/analytics", label: "تحلیل‌ها", icon: BarChart3 },
+  { href: "/seller/settlements", label: "تسویه حساب", icon: CreditCard },
+  { href: "/seller/settings", label: "تنظیمات", icon: Settings },
 ];
 
 function SellerSidebar({
@@ -62,7 +62,7 @@ function SellerSidebar({
   const logout = useLogout();
   const { data: unreadCount } = useUnreadCount();
   const { data: profileData } = useSellerProfile();
-  const storeName = profileData?.data?.storeName || "My Store";
+  const storeName = profileData?.data?.storeName || "فروشگاه من";
 
   return (
     <>
@@ -82,7 +82,7 @@ function SellerSidebar({
         <div className="flex h-16 items-center justify-between border-b px-6">
           <Link href="/seller" className="flex items-center gap-2">
             <Coins className="h-6 w-6 text-primary" />
-            <span className="text-lg font-bold">Seller Hub</span>
+            <span className="text-lg font-bold">پنل فروشنده</span>
           </Link>
           <Button
             variant="ghost"
@@ -135,7 +135,7 @@ function SellerSidebar({
 
         <div className="p-4">
           <div className="rounded-lg bg-muted/50 px-3 py-2 mb-3">
-            <p className="text-xs text-muted-foreground">Store</p>
+            <p className="text-xs text-muted-foreground">فروشگاه</p>
             <p className="truncate text-sm font-medium">{storeName}</p>
           </div>
           <div className="flex items-center gap-3">
@@ -173,7 +173,7 @@ function SellerTopbar({ onMenuClick }: { onMenuClick: () => void }) {
   const { user } = useAuthStore();
   const { data: unreadCount } = useUnreadCount();
   const { data: profileData } = useSellerProfile();
-  const storeName = profileData?.data?.storeName || "My Store";
+  const storeName = profileData?.data?.storeName || "فروشگاه من";
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 lg:px-6">
@@ -191,7 +191,7 @@ function SellerTopbar({ onMenuClick }: { onMenuClick: () => void }) {
           {storeName}
         </h2>
         {profileData?.data?.isVerified && (
-          <Badge variant="success" className="text-xs">Verified</Badge>
+          <Badge variant="success" className="text-xs">تایید شده</Badge>
         )}
       </div>
 

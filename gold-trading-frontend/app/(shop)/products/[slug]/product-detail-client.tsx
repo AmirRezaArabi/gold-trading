@@ -81,8 +81,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       {
         onSuccess: () => {
           toast({
-            title: "Added to cart",
-            description: `${product.name} has been added to your cart.`,
+            title: "به سبد خرید اضافه شد",
+            description: `${product.name} به سبد خرید شما اضافه شد.`,
           });
         },
       }
@@ -99,9 +99,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
     <div className="container mx-auto px-4 py-6">
       <Breadcrumb
         items={[
-          { label: "Products", href: "/products" },
+          { label: "محصولات", href: "/products" },
           {
-            label: product.category?.name || "Category",
+            label: product.category?.name || "دسته‌بندی",
             href: `/categories/${product.category?.slug}`,
           },
           { label: product.name },
@@ -120,9 +120,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <Badge variant="secondary">{product.category?.name}</Badge>
-              {product.isFeatured && <Badge variant="gold">Featured</Badge>}
+              {product.isFeatured && <Badge variant="gold">ویژه</Badge>}
               {product.stock === 0 && (
-                <Badge variant="destructive">Out of Stock</Badge>
+                <Badge variant="destructive">ناموجود</Badge>
               )}
             </div>
             <h1 className="text-2xl font-bold sm:text-3xl">{product.name}</h1>
@@ -134,7 +134,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 size="md"
               />
               <span className="text-sm text-muted-foreground">
-                {product.soldCount} sold
+                {product.soldCount} فروخته شده
               </span>
             </div>
           </div>
@@ -146,7 +146,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 <span>
                   <GoldWeight grams={product.goldWeight} purity={product.goldPurity} />
                 </span>
-                <span>SKU: {product.sku}</span>
+                <span>کد کالا: {product.sku}</span>
               </div>
             )}
           </div>
@@ -154,16 +154,16 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           {product.goldWeight > 0 && (
             <Card>
               <CardContent className="p-4">
-                <h3 className="text-sm font-semibold mb-3">Price Breakdown</h3>
+                <h3 className="text-sm font-semibold mb-3">جزئیات قیمت</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Gold Value</span>
+                    <span className="text-muted-foreground">ارزش طلا</span>
                     <span className="font-medium">
                       ${(product.goldWeight * goldPricePerGram).toFixed(2)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Making Fee</span>
+                    <span className="text-muted-foreground">هزینه ساخت</span>
                     <span className="font-medium">
                       ${makingFee > 0 ? makingFee.toFixed(2) : "0.00"}
                     </span>
@@ -176,7 +176,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   </div>
                   <Separator />
                   <div className="flex justify-between font-semibold">
-                    <span>Total</span>
+                    <span>جمع</span>
                     <span className="text-primary">
                       ${totalWithVat.toFixed(2)}
                     </span>
@@ -189,7 +189,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           {product.variants && product.variants.length > 0 && (
             <div>
               <h3 className="text-sm font-semibold mb-3">
-                Variant: {selectedVariantData?.name || "Select"}
+                نوع: {selectedVariantData?.name || "انتخاب کنید"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {product.variants.map((variant) => (
@@ -205,7 +205,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   >
                     {variant.name}
                     {variant.stock === 0 && (
-                      <span className="ml-1 text-xs">(Sold out)</span>
+                      <span className="ml-1 text-xs">(ناموجود)</span>
                     )}
                   </button>
                 ))}
@@ -217,7 +217,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             {product.goldWeight > 0 ? (
               <div>
                 <label className="text-sm font-semibold mb-2 block">
-                  Weight (grams)
+                  وزن (گرم)
                 </label>
                 <div className="flex items-center gap-3">
                   <Button
@@ -250,13 +250,13 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   >
                     <Plus className="h-4 w-4" />
                   </Button>
-                  <span className="text-sm text-muted-foreground">grams</span>
+                  <span className="text-sm text-muted-foreground">گرم</span>
                 </div>
               </div>
             ) : (
               <div>
                 <label className="text-sm font-semibold mb-2 block">
-                  Quantity
+                  تعداد
                 </label>
                 <div className="flex items-center gap-3">
                   <Button
@@ -292,25 +292,25 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             >
               <ShoppingCart className="mr-2 h-5 w-5" />
               {product.stock === 0
-                ? "Out of Stock"
+                ? "ناموجود"
                 : addToCart.isPending
-                ? "Adding to Cart..."
-                : "Add to Cart"}
+                ? "در حال افزودن..."
+                : "افزودن به سبد خرید"}
             </Button>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div className="flex flex-col items-center gap-1 rounded-lg border p-3 text-center">
               <Shield className="h-5 w-5 text-primary" />
-              <span className="text-xs font-medium">Authentic</span>
+              <span className="text-xs font-medium">اصل بودن</span>
             </div>
             <div className="flex flex-col items-center gap-1 rounded-lg border p-3 text-center">
               <Truck className="h-5 w-5 text-primary" />
-              <span className="text-xs font-medium">Free Shipping</span>
+              <span className="text-xs font-medium">ارسال رایگان</span>
             </div>
             <div className="flex flex-col items-center gap-1 rounded-lg border p-3 text-center">
               <RotateCcw className="h-5 w-5 text-primary" />
-              <span className="text-xs font-medium">Easy Returns</span>
+              <span className="text-xs font-medium">بازگشت آسان</span>
             </div>
           </div>
 
@@ -349,7 +349,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 <Button variant="outline" size="sm" asChild>
                   <Link href={`/stores/${product.seller?.storeSlug}`}>
                     <Store className="mr-1 h-4 w-4" />
-                    Visit Store
+                    مشاهده فروشگاه
                   </Link>
                 </Button>
               </div>
@@ -361,10 +361,10 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       <div className="mt-12">
         <Tabs defaultValue="description">
           <TabsList>
-            <TabsTrigger value="description">Description</TabsTrigger>
-            <TabsTrigger value="specifications">Specifications</TabsTrigger>
+            <TabsTrigger value="description">توضیحات</TabsTrigger>
+            <TabsTrigger value="specifications">مشخصات</TabsTrigger>
             <TabsTrigger value="reviews">
-              Reviews ({product.reviewCount})
+              نظرات ({product.reviewCount})
             </TabsTrigger>
           </TabsList>
           <TabsContent value="description" className="mt-6">
@@ -392,13 +392,13 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   {product.goldWeight > 0 && (
                     <>
                       <tr className={product.specifications?.length % 2 === 0 ? "" : "bg-muted/30"}>
-                        <td className="px-4 py-3 font-medium">Gold Weight</td>
+                        <td className="px-4 py-3 font-medium">وزن طلا</td>
                         <td className="px-4 py-3 text-muted-foreground">
                           {product.goldWeight}g
                         </td>
                       </tr>
                       <tr className="bg-muted/30">
-                        <td className="px-4 py-3 font-medium">Gold Purity</td>
+                        <td className="px-4 py-3 font-medium">خلوص طلا</td>
                         <td className="px-4 py-3 text-muted-foreground">
                           {product.goldPurity}K
                         </td>
@@ -406,7 +406,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                     </>
                   )}
                   <tr>
-                    <td className="px-4 py-3 font-medium">SKU</td>
+                    <td className="px-4 py-3 font-medium">کد کالا</td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {product.sku}
                     </td>
@@ -419,7 +419,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             <div className="space-y-6">
               {reviews.length === 0 ? (
                 <div className="py-8 text-center text-muted-foreground">
-                  No reviews yet. Be the first to review this product.
+                  هنوز نظری ثبت نشده است. اولین نفری باشید که نظر می‌دهد.
                 </div>
               ) : (
                 reviews.map((review) => (
@@ -431,7 +431,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                           {review.isVerifiedPurchase && (
                             <Badge variant="success" className="text-[10px]">
                               <Check className="mr-1 h-3 w-3" />
-                              Verified Purchase
+                              خرید تایید شده
                             </Badge>
                           )}
                         </div>
@@ -447,7 +447,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                     <div className="mt-3 flex items-center gap-4">
                       <button className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
                         <ThumbsUp className="h-3 w-3" />
-                        Helpful ({review.helpfulCount})
+                        مفید ({review.helpfulCount})
                       </button>
                     </div>
                   </div>
@@ -461,10 +461,10 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       {relatedProducts.length > 0 && (
         <div className="mt-12">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold">Related Products</h2>
+            <h2 className="text-xl font-bold">محصولات مرتبط</h2>
             <Button variant="ghost" size="sm" asChild>
               <Link href={`/products?category=${product.category?.slug}`}>
-                View All
+                مشاهده همه
                 <ChevronRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>

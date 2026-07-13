@@ -113,13 +113,13 @@ export default function AdminUsersPage() {
       });
     },
     onSuccess: () => {
-      toast({ title: "User role updated successfully" });
+      toast({ title: "نقش کاربر با موفقیت بروزرسانی شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
       setEditRoleOpen(false);
       setSelectedUser(null);
     },
     onError: () => {
-      toast({ title: "Failed to update user role", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی نقش کاربر", variant: "destructive" });
     },
   });
 
@@ -130,11 +130,11 @@ export default function AdminUsersPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "User verification toggled" });
+      toast({ title: "وضعیت تایید کاربر تغییر کرد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
     },
     onError: () => {
-      toast({ title: "Failed to toggle verification", variant: "destructive" });
+      toast({ title: "خطا در تغییر وضعیت تایید", variant: "destructive" });
     },
   });
 
@@ -150,14 +150,14 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">User Management</h1>
+          <h1 className="text-2xl font-bold">مدیریت کاربران</h1>
           <p className="text-muted-foreground">
-            Manage platform users, roles, and verification status.
+            مدیریت کاربران، نقش‌ها و وضعیت تایید.
           </p>
         </div>
         <Button variant="outline">
           <Download className="mr-2 h-4 w-4" />
-          Export Users
+          خروجی کاربران
         </Button>
       </div>
 
@@ -165,16 +165,16 @@ export default function AdminUsersPage() {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Users</CardTitle>
+              <CardTitle>کاربران</CardTitle>
               <CardDescription>
-                {meta.totalItems} total users registered
+                {meta.totalItems} کاربر ثبت نام شده
               </CardDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative">
                 <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search users..."
+                  placeholder="جستجوی کاربران..."
                   className="pl-9 sm:w-64"
                   value={search}
                   onChange={(e) => {
@@ -192,13 +192,13 @@ export default function AdminUsersPage() {
               >
                 <SelectTrigger className="w-full sm:w-32">
                   <Filter className="mr-2 h-4 w-4" />
-                  <SelectValue placeholder="Role" />
+                  <SelectValue placeholder="نقش" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Roles</SelectItem>
-                  <SelectItem value="customer">Customer</SelectItem>
-                  <SelectItem value="seller">Seller</SelectItem>
-                  <SelectItem value="admin">Admin</SelectItem>
+                  <SelectItem value="all">همه نقش‌ها</SelectItem>
+                  <SelectItem value="customer">مشتری</SelectItem>
+                  <SelectItem value="seller">فروشنده</SelectItem>
+                  <SelectItem value="admin">مدیر</SelectItem>
                 </SelectContent>
               </Select>
               <Select
@@ -209,12 +209,12 @@ export default function AdminUsersPage() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-36">
-                  <SelectValue placeholder="Verified" />
+                  <SelectValue placeholder="تایید شده" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="true">Verified</SelectItem>
-                  <SelectItem value="false">Unverified</SelectItem>
+                  <SelectItem value="all">همه وضعیت‌ها</SelectItem>
+                  <SelectItem value="true">تایید شده</SelectItem>
+                  <SelectItem value="false">تایید نشده</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -229,18 +229,18 @@ export default function AdminUsersPage() {
             </div>
           ) : users.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">
-              No users found matching your criteria.
+              کاربری مطابق معیارهای شما یافت نشد.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>User</TableHead>
-                    <TableHead>Role</TableHead>
-                    <TableHead>Verified</TableHead>
-                    <TableHead>Joined</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>کاربر</TableHead>
+                    <TableHead>نقش</TableHead>
+                    <TableHead>تایید شده</TableHead>
+                    <TableHead>تاریخ عضویت</TableHead>
+                    <TableHead className="text-right">عملیات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -285,12 +285,12 @@ export default function AdminUsersPage() {
                         {user.isVerified ? (
                           <Badge variant="success" className="gap-1">
                             <CheckCircle className="h-3 w-3" />
-                            Verified
+                            تایید شده
                           </Badge>
                         ) : (
                           <Badge variant="outline" className="gap-1">
                             <X className="h-3 w-3" />
-                            Unverified
+                            تایید نشده
                           </Badge>
                         )}
                       </TableCell>
@@ -309,7 +309,7 @@ export default function AdminUsersPage() {
                               onClick={() => setSelectedUser(user)}
                             >
                               <Eye className="mr-2 h-4 w-4" />
-                              View Details
+                              مشاهده جزئیات
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => {
@@ -319,7 +319,7 @@ export default function AdminUsersPage() {
                               }}
                             >
                               <Edit className="mr-2 h-4 w-4" />
-                              Edit Role
+                              ویرایش نقش
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() =>
@@ -328,14 +328,14 @@ export default function AdminUsersPage() {
                             >
                               <ShieldCheck className="mr-2 h-4 w-4" />
                               {user.isVerified
-                                ? "Unverify"
-                                : "Verify"}{" "}
-                              User
+                                ? "لغو تایید"
+                                : "تایید"}{" "}
+                              کاربر
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem className="text-destructive">
                               <Ban className="mr-2 h-4 w-4" />
-                              Deactivate
+                              غیرفعال کردن
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -368,7 +368,7 @@ export default function AdminUsersPage() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>User Details</DialogTitle>
+            <DialogTitle>جزئیات کاربر</DialogTitle>
           </DialogHeader>
           {selectedUser && (
             <div className="space-y-4">
@@ -392,25 +392,25 @@ export default function AdminUsersPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-muted-foreground">Phone</p>
-                  <p className="text-sm">{selectedUser.phone || "N/A"}</p>
+                  <p className="text-xs text-muted-foreground">تلفن</p>
+                  <p className="text-sm">{selectedUser.phone || "نامشخص"}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Role</p>
+                  <p className="text-xs text-muted-foreground">نقش</p>
                   <Badge variant="secondary" className="capitalize">
                     {selectedUser.role}
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Verified</p>
+                  <p className="text-xs text-muted-foreground">تایید شده</p>
                   <Badge
                     variant={selectedUser.isVerified ? "success" : "outline"}
                   >
-                    {selectedUser.isVerified ? "Yes" : "No"}
+                    {selectedUser.isVerified ? "بله" : "خیر"}
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Joined</p>
+                  <p className="text-xs text-muted-foreground">تاریخ عضویت</p>
                   <p className="text-sm">
                     {new Date(selectedUser.createdAt).toLocaleDateString()}
                   </p>
@@ -424,7 +424,7 @@ export default function AdminUsersPage() {
                   onClick={() => setEditRoleOpen(true)}
                 >
                   <Edit className="mr-2 h-4 w-4" />
-                  Edit Role
+                  ویرایش نقش
                 </Button>
                 <Button
                   variant="outline"
@@ -435,7 +435,7 @@ export default function AdminUsersPage() {
                   }
                 >
                   <ShieldCheck className="mr-2 h-4 w-4" />
-                  {selectedUser.isVerified ? "Unverify" : "Verify"}
+                  {selectedUser.isVerified ? "لغو تایید" : "تایید"}
                 </Button>
               </div>
             </div>
@@ -455,23 +455,23 @@ export default function AdminUsersPage() {
       >
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Edit User Role</DialogTitle>
+            <DialogTitle>ویرایش نقش کاربر</DialogTitle>
             <DialogDescription>
-              Change the role for {selectedUser?.firstName}{" "}
+              تغییر نقش برای {selectedUser?.firstName}{" "}
               {selectedUser?.lastName}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label>Role</Label>
+              <Label>نقش</Label>
               <Select value={newRole} onValueChange={setNewRole}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select role" />
+                  <SelectValue placeholder="انتخاب نقش" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="customer">Customer</SelectItem>
-                  <SelectItem value="seller">Seller</SelectItem>
-                  <SelectItem value="admin">Admin</SelectItem>
+                  <SelectItem value="customer">مشتری</SelectItem>
+                  <SelectItem value="seller">فروشنده</SelectItem>
+                  <SelectItem value="admin">مدیر</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -484,7 +484,7 @@ export default function AdminUsersPage() {
                 setSelectedUser(null);
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               onClick={() => {
@@ -497,7 +497,7 @@ export default function AdminUsersPage() {
               }}
               disabled={updateUserRole.isPending}
             >
-              {updateUserRole.isPending ? "Saving..." : "Save Changes"}
+              {updateUserRole.isPending ? "در حال ذخیره..." : "ذخیره تغییرات"}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -32,15 +32,15 @@ import {
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/dashboard/orders", label: "Orders", icon: Package },
-  { href: "/dashboard/wallet", label: "Wallet", icon: Wallet },
-  { href: "/dashboard/gold-wallet", label: "Gold Wallet", icon: Coins },
-  { href: "/dashboard/wishlist", label: "Wishlist", icon: Heart },
-  { href: "/dashboard/reviews", label: "Reviews", icon: Star },
-  { href: "/dashboard/addresses", label: "Addresses", icon: MapPin },
-  { href: "/dashboard/notifications", label: "Notifications", icon: Bell },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings },
+  { href: "/dashboard", label: "نمای کلی", icon: LayoutDashboard },
+  { href: "/dashboard/orders", label: "سفارشات", icon: Package },
+  { href: "/dashboard/wallet", label: "کیف پول", icon: Wallet },
+  { href: "/dashboard/gold-wallet", label: "کیف پول طلا", icon: Coins },
+  { href: "/dashboard/wishlist", label: "علاقه‌مندی‌ها", icon: Heart },
+  { href: "/dashboard/reviews", label: "نظرات", icon: Star },
+  { href: "/dashboard/addresses", label: "آدرس‌ها", icon: MapPin },
+  { href: "/dashboard/notifications", label: "اعلان‌ها", icon: Bell },
+  { href: "/dashboard/settings", label: "تنظیمات", icon: Settings },
 ];
 
 function DashboardSidebar({
@@ -145,7 +145,7 @@ function DashboardSidebar({
               size="icon"
               className="shrink-0"
               onClick={() => logout.mutate()}
-              title="Logout"
+              title="خروج"
             >
               <LogOut className="h-4 w-4" />
             </Button>

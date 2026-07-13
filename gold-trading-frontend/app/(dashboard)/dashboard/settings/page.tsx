@@ -118,11 +118,11 @@ export default function SettingsPage() {
       }
 
       await updateProfile.mutateAsync(updateData);
-      toast({ title: "Profile updated successfully" });
+      toast({ title: "پروفایل با موفقیت بروزرسانی شد" });
     } catch (err) {
       toast({
-        title: "Failed to update profile",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در بروزرسانی پروفایل",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -130,15 +130,15 @@ export default function SettingsPage() {
 
   const handlePasswordChange = async () => {
     if (!currentPassword || !newPassword || !confirmPassword) {
-      toast({ title: "Please fill in all password fields", variant: "destructive" });
+      toast({ title: "لطفاً تمام فیلدهای رمز عبور را پر کنید", variant: "destructive" });
       return;
     }
     if (newPassword !== confirmPassword) {
-      toast({ title: "New passwords do not match", variant: "destructive" });
+      toast({ title: "رمزهای عبور جدید مطابقت ندارند", variant: "destructive" });
       return;
     }
     if (newPassword.length < 8) {
-      toast({ title: "Password must be at least 8 characters", variant: "destructive" });
+      toast({ title: "رمز عبور باید حداقل ۸ کاراکتر باشد", variant: "destructive" });
       return;
     }
     setPasswordLoading(true);
@@ -147,14 +147,14 @@ export default function SettingsPage() {
         currentPassword,
         newPassword,
       });
-      toast({ title: "Password changed successfully" });
+      toast({ title: "رمز عبور با موفقیت تغییر کرد" });
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
     } catch (err) {
       toast({
-        title: "Failed to change password",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در تغییر رمز عبور",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     } finally {
@@ -177,9 +177,9 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
+        <h1 className="text-2xl font-bold tracking-tight">تنظیمات</h1>
         <p className="text-muted-foreground">
-          Manage your account settings and preferences.
+          مدیریت تنظیمات حساب و ترجیحات.
         </p>
       </div>
 
@@ -187,10 +187,10 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <User className="h-4 w-4" />
-            Profile
+            پروفایل
           </CardTitle>
           <CardDescription>
-            Update your personal information.
+            اطلاعات شخصی خود را بروزرسانی کنید.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -212,7 +212,7 @@ export default function SettingsPage() {
                 className="cursor-pointer inline-flex items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm font-medium shadow-sm hover:bg-muted"
               >
                 <Camera className="h-4 w-4" />
-                Change Avatar
+                تغییر آواتار
               </Label>
               <input
                 id="avatar-upload"
@@ -222,14 +222,14 @@ export default function SettingsPage() {
                 onChange={handleAvatarChange}
               />
               <p className="mt-1 text-xs text-muted-foreground">
-                JPG, PNG or GIF. Max 5MB.
+                JPG، PNG یا GIF. حداکثر 5 مگابایت.
               </p>
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="firstName">First Name</Label>
+              <Label htmlFor="firstName">نام</Label>
               <Input
                 id="firstName"
                 value={firstName}
@@ -237,7 +237,7 @@ export default function SettingsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="lastName">Last Name</Label>
+              <Label htmlFor="lastName">نام خانوادگی</Label>
               <Input
                 id="lastName"
                 value={lastName}
@@ -248,7 +248,7 @@ export default function SettingsPage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">ایمیل</Label>
               <Input
                 id="email"
                 type="email"
@@ -257,11 +257,11 @@ export default function SettingsPage() {
                 className="opacity-60"
               />
               <p className="text-xs text-muted-foreground">
-                Contact support to change your email.
+                برای تغییر ایمیل با پشتیبانی تماس بگیرید.
               </p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone</Label>
+              <Label htmlFor="phone">تلفن</Label>
               <Input
                 id="phone"
                 value={phone}
@@ -272,7 +272,7 @@ export default function SettingsPage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="dob">Date of Birth</Label>
+              <Label htmlFor="dob">تاریخ تولد</Label>
               <Input
                 id="dob"
                 type="date"
@@ -281,16 +281,16 @@ export default function SettingsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Gender</Label>
+              <Label>جنسیت</Label>
               <Select value={gender} onValueChange={setGender}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select gender" />
+                  <SelectValue placeholder="انتخاب جنسیت" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="male">Male</SelectItem>
-                  <SelectItem value="female">Female</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                  <SelectItem value="prefer_not_to_say">Prefer not to say</SelectItem>
+                  <SelectItem value="male">مرد</SelectItem>
+                  <SelectItem value="female">زن</SelectItem>
+                  <SelectItem value="other">دیگر</SelectItem>
+                  <SelectItem value="prefer_not_to_say">ترجیح می‌دهم نگویم</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -299,7 +299,7 @@ export default function SettingsPage() {
           <div className="flex justify-end">
             <Button onClick={handleProfileSave} disabled={updateProfile.isPending}>
               <Save className="mr-2 h-4 w-4" />
-              {updateProfile.isPending ? "Saving..." : "Save Changes"}
+              {updateProfile.isPending ? "در حال ذخیره..." : "ذخیره تغییرات"}
             </Button>
           </div>
         </CardContent>
@@ -309,15 +309,15 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Lock className="h-4 w-4" />
-            Change Password
+            تغییر رمز عبور
           </CardTitle>
           <CardDescription>
-            Update your password to keep your account secure.
+            رمز عبور خود را برای امنیت حساب تغییر دهید.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="currentPassword">Current Password</Label>
+            <Label htmlFor="currentPassword">رمز عبور فعلی</Label>
             <Input
               id="currentPassword"
               type="password"
@@ -327,7 +327,7 @@ export default function SettingsPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="newPassword">New Password</Label>
+              <Label htmlFor="newPassword">رمز عبور جدید</Label>
               <Input
                 id="newPassword"
                 type="password"
@@ -336,7 +336,7 @@ export default function SettingsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Label htmlFor="confirmPassword">تکرار رمز عبور</Label>
               <Input
                 id="confirmPassword"
                 type="password"
@@ -351,7 +351,7 @@ export default function SettingsPage() {
               disabled={passwordLoading}
               variant="outline"
             >
-              {passwordLoading ? "Changing..." : "Change Password"}
+              {passwordLoading ? "در حال تغییر..." : "تغییر رمز عبور"}
             </Button>
           </div>
         </CardContent>
@@ -361,21 +361,21 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Bell className="h-4 w-4" />
-            Notification Preferences
+            تنظیمات اعلان‌ها
           </CardTitle>
           <CardDescription>
-            Choose how you want to be notified.
+            نحوه دریافت اعلان‌ها را انتخاب کنید.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div>
-            <p className="text-sm font-medium mb-3">Channels</p>
+            <p className="text-sm font-medium mb-3">کانال‌ها</p>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm">Email Notifications</p>
+                  <p className="text-sm">اعلان‌های ایمیلی</p>
                   <p className="text-xs text-muted-foreground">
-                    Receive notifications via email
+                    دریافت اعلان از طریق ایمیل
                   </p>
                 </div>
                 <Switch
@@ -386,9 +386,9 @@ export default function SettingsPage() {
               <Separator />
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm">SMS Notifications</p>
+                  <p className="text-sm">اعلان‌های پیامکی</p>
                   <p className="text-xs text-muted-foreground">
-                    Receive notifications via SMS
+                    دریافت اعلان از طریق پیامک
                   </p>
                 </div>
                 <Switch
@@ -399,9 +399,9 @@ export default function SettingsPage() {
               <Separator />
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm">Push Notifications</p>
+                  <p className="text-sm">اعلان‌های推送</p>
                   <p className="text-xs text-muted-foreground">
-                    Receive push notifications on your device
+                    دریافت اعلان در دستگاه شما
                   </p>
                 </div>
                 <Switch
@@ -415,13 +415,13 @@ export default function SettingsPage() {
           <Separator />
 
           <div>
-            <p className="text-sm font-medium mb-3">Categories</p>
+            <p className="text-sm font-medium mb-3">دسته‌بندی‌ها</p>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm">Order Updates</p>
+                  <p className="text-sm">بروزرسانی سفارش</p>
                   <p className="text-xs text-muted-foreground">
-                    Status changes, shipping updates
+                    تغییرات وضعیت، بروزرسانی ارسال
                   </p>
                 </div>
                 <Switch
@@ -432,9 +432,9 @@ export default function SettingsPage() {
               <Separator />
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm">Promotions</p>
+                  <p className="text-sm">تبلیغات</p>
                   <p className="text-xs text-muted-foreground">
-                    Deals, sales, and special offers
+                    پیشنهادات، تخفیف‌ها و فرصت‌های ویژه
                   </p>
                 </div>
                 <Switch
@@ -445,9 +445,9 @@ export default function SettingsPage() {
               <Separator />
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm">Gold Price Alerts</p>
+                  <p className="text-sm">هشدار قیمت طلا</p>
                   <p className="text-xs text-muted-foreground">
-                    Notified when gold price changes significantly
+                    اطلاع‌رسانی هنگام تغییر محسوس قیمت طلا
                   </p>
                 </div>
                 <Switch
@@ -464,18 +464,18 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base text-destructive">
             <AlertTriangle className="h-4 w-4" />
-            Danger Zone
+            منطقه خطر
           </CardTitle>
           <CardDescription>
-            Irreversible actions for your account.
+            عملیات غیرقابل بازگشت حساب شما.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-between rounded-lg border border-destructive/20 p-4">
             <div>
-              <p className="text-sm font-medium">Delete Account</p>
+              <p className="text-sm font-medium">حذف حساب</p>
               <p className="text-xs text-muted-foreground">
-                Permanently delete your account and all associated data.
+                حذف دائمی حساب و تمام اطلاعات مرتبط.
               </p>
             </div>
             <Button
@@ -484,7 +484,7 @@ export default function SettingsPage() {
               onClick={() => setDeleteDialogOpen(true)}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              Delete Account
+              حذف حساب
             </Button>
           </div>
         </CardContent>
@@ -494,19 +494,19 @@ export default function SettingsPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="text-destructive">
-              Delete Account
+              حذف حساب
             </DialogTitle>
             <DialogDescription>
-              This action is irreversible. All your data, orders, wallet
-              balances, and gold holdings will be permanently deleted.
+              این عمل غیرقابل بازگشت است. تمام اطلاعات، سفارشات، موجودی کیف پول
+              و طلای شما به طور دائمی حذف خواهد شد.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Type <span className="font-semibold">DELETE</span> to confirm.
+              برای تایید <span className="font-semibold">DELETE</span> را تایپ کنید.
             </p>
             <Input
-              placeholder='Type "DELETE" to confirm'
+              placeholder='برای تایید "DELETE" را تایپ کنید'
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
             />
@@ -519,7 +519,7 @@ export default function SettingsPage() {
                 setDeleteConfirmText("");
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               variant="destructive"
@@ -527,19 +527,19 @@ export default function SettingsPage() {
               onClick={async () => {
                 try {
                   await apiClient.delete("/auth/account");
-                  toast({ title: "Account deleted" });
+                  toast({ title: "حساب حذف شد" });
                   window.location.href = "/";
                 } catch (err) {
                   toast({
-                    title: "Failed to delete account",
+                    title: "خطا در حذف حساب",
                     description:
-                      err instanceof Error ? err.message : "Please try again.",
+                      err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
                     variant: "destructive",
                   });
                 }
               }}
             >
-              Permanently Delete
+              حذف دائمی
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -48,10 +48,10 @@ const notificationIconColors: Record<string, string> = {
 };
 
 const filterTabs = [
-  { value: "all", label: "All" },
-  { value: "unread", label: "Unread" },
-  { value: "orders", label: "Orders" },
-  { value: "promotions", label: "Promotions" },
+  { value: "all", label: "همه" },
+  { value: "unread", label: "خوانده نشده" },
+  { value: "orders", label: "سفارشات" },
+  { value: "promotions", label: "تبلیغات" },
 ];
 
 function getFilterParams(activeTab: string, page: number) {
@@ -73,11 +73,11 @@ function timeAgo(dateStr: string): string {
   const date = new Date(dateStr);
   const diff = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-  if (diff < 60) return "Just now";
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
-  return date.toLocaleDateString("en-US", {
+  if (diff < 60) return "همین الان";
+  if (diff < 3600) return `${Math.floor(diff / 60)} دقیقه پیش`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)} ساعت پیش`;
+  if (diff < 604800) return `${Math.floor(diff / 86400)} روز پیش`;
+  return date.toLocaleDateString("fa-IR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -104,9 +104,9 @@ export default function NotificationsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Notifications</h1>
+          <h1 className="text-2xl font-bold tracking-tight">اعلان‌ها</h1>
           <p className="text-muted-foreground">
-            Stay updated with your orders and activities.
+            از سفارشات و فعالیت‌های خود مطلع باشید.
           </p>
         </div>
         <Button
@@ -116,7 +116,7 @@ export default function NotificationsPage() {
           disabled={markAllRead.isPending}
         >
           <CheckCheck className="mr-2 h-4 w-4" />
-          Mark all read
+          خواندن همه
         </Button>
       </div>
 
@@ -152,8 +152,8 @@ export default function NotificationsPage() {
           ) : notifications.length === 0 ? (
             <EmptyState
               icon={<Bell className="h-12 w-12" />}
-              title="No notifications"
-              description="You're all caught up! New notifications will appear here."
+              title="اعلانی وجود ندارد"
+              description="همه اعلان‌ها خوانده شده! اعلان‌های جدید اینجا نمایش داده می‌شوند."
             />
           ) : (
             <>

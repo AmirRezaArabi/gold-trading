@@ -112,11 +112,11 @@ export default function AdminProductsPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Product featured status updated" });
+      toast({ title: "وضعیت ویژه محصول بروزرسانی شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "products"] });
     },
     onError: () => {
-      toast({ title: "Failed to update product", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی محصول", variant: "destructive" });
     },
   });
 
@@ -127,11 +127,11 @@ export default function AdminProductsPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Product approved" });
+      toast({ title: "محصول تایید شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "products"] });
     },
     onError: () => {
-      toast({ title: "Failed to approve product", variant: "destructive" });
+      toast({ title: "خطا در تایید محصول", variant: "destructive" });
     },
   });
 
@@ -142,11 +142,11 @@ export default function AdminProductsPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Product rejected" });
+      toast({ title: "محصول رد شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "products"] });
     },
     onError: () => {
-      toast({ title: "Failed to reject product", variant: "destructive" });
+      toast({ title: "خطا در رد محصول", variant: "destructive" });
     },
   });
 
@@ -162,14 +162,14 @@ export default function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Product Management</h1>
+          <h1 className="text-2xl font-bold">مدیریت محصولات</h1>
           <p className="text-muted-foreground">
-            Manage all products across the platform.
+            مدیریت تمام محصولات پلتفرم.
           </p>
         </div>
         <Button variant="outline">
           <Download className="mr-2 h-4 w-4" />
-          Export Products
+          خروجی محصولات
         </Button>
       </div>
 
@@ -178,7 +178,7 @@ export default function AdminProductsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Products</p>
+                <p className="text-sm text-muted-foreground">تعداد محصولات</p>
                 <p className="text-2xl font-bold">{meta.totalItems}</p>
               </div>
               <Package className="h-5 w-5 text-muted-foreground" />
@@ -189,7 +189,7 @@ export default function AdminProductsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Active</p>
+                <p className="text-sm text-muted-foreground">فعال</p>
                 <p className="text-2xl font-bold text-emerald-600">
                   {products.filter((p) => p.isActive).length}
                 </p>
@@ -202,7 +202,7 @@ export default function AdminProductsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Inactive</p>
+                <p className="text-sm text-muted-foreground">غیرفعال</p>
                 <p className="text-2xl font-bold text-red-600">
                   {products.filter((p) => !p.isActive).length}
                 </p>
@@ -215,7 +215,7 @@ export default function AdminProductsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Featured</p>
+                <p className="text-sm text-muted-foreground">ویژه</p>
                 <p className="text-2xl font-bold text-amber-600">
                   {products.filter((p) => p.isFeatured).length}
                 </p>
@@ -230,16 +230,16 @@ export default function AdminProductsPage() {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Products</CardTitle>
+              <CardTitle>محصولات</CardTitle>
               <CardDescription>
-                Manage product listings across all stores
+                مدیریت لیست محصولات در تمام فروشگاه‌ها
               </CardDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative">
                 <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search products..."
+                  placeholder="جستجوی محصولات..."
                   className="pl-9 sm:w-64"
                   value={search}
                   onChange={(e) => {
@@ -260,10 +260,10 @@ export default function AdminProductsPage() {
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Products</SelectItem>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="inactive">Inactive</SelectItem>
-                  <SelectItem value="featured">Featured</SelectItem>
+                  <SelectItem value="all">همه محصولات</SelectItem>
+                  <SelectItem value="active">فعال</SelectItem>
+                  <SelectItem value="inactive">غیرفعال</SelectItem>
+                  <SelectItem value="featured">ویژه</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -278,20 +278,20 @@ export default function AdminProductsPage() {
             </div>
           ) : products.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">
-              No products found.
+              محصولی یافت نشد.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Product</TableHead>
-                    <TableHead>Store</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead>Price</TableHead>
-                    <TableHead>Stock</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>محصول</TableHead>
+                    <TableHead>فروشگاه</TableHead>
+                    <TableHead>دسته‌بندی</TableHead>
+                    <TableHead>قیمت</TableHead>
+                    <TableHead>موجودی</TableHead>
+                    <TableHead>وضعیت</TableHead>
+                    <TableHead className="text-right">عملیات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -318,7 +318,7 @@ export default function AdminProductsPage() {
                               {product.name}
                             </p>
                             <p className="text-xs text-muted-foreground">
-                              SKU: {product.sku}
+                            کد کالا: {product.sku}
                             </p>
                           </div>
                         </div>
@@ -342,7 +342,7 @@ export default function AdminProductsPage() {
                               : "destructive"
                           }
                         >
-                          {product.stock} units
+                          {product.stock} عدد
                         </Badge>
                       </TableCell>
                       <TableCell>
@@ -350,13 +350,13 @@ export default function AdminProductsPage() {
                           {product.isFeatured && (
                             <Badge variant="gold" className="text-[10px]">
                               <Star className="mr-0.5 h-2.5 w-2.5" />
-                              Featured
+                              ویژه
                             </Badge>
                           )}
                           <Badge
                             variant={product.isActive ? "success" : "secondary"}
                           >
-                            {product.isActive ? "Active" : "Inactive"}
+                            {product.isActive ? "فعال" : "غیرفعال"}
                           </Badge>
                         </div>
                       </TableCell>
@@ -376,7 +376,7 @@ export default function AdminProductsPage() {
                               onClick={() => setSelectedProduct(product)}
                             >
                               <Eye className="mr-2 h-4 w-4" />
-                              View Details
+                              مشاهده جزئیات
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() =>
@@ -385,13 +385,13 @@ export default function AdminProductsPage() {
                             >
                               {product.isFeatured ? (
                                 <>
-                                  <StarOff className="mr-2 h-4 w-4" />
-                                  Remove Featured
+                                   <StarOff className="mr-2 h-4 w-4" />
+                                   حذف از ویژه
                                 </>
                               ) : (
                                 <>
-                                  <Star className="mr-2 h-4 w-4" />
-                                  Make Featured
+                                   <Star className="mr-2 h-4 w-4" />
+                                   ویژه کردن
                                 </>
                               )}
                             </DropdownMenuItem>
@@ -401,7 +401,7 @@ export default function AdminProductsPage() {
                               }
                             >
                               <CheckCircle className="mr-2 h-4 w-4" />
-                              Approve
+                              تایید
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
@@ -411,7 +411,7 @@ export default function AdminProductsPage() {
                               }
                             >
                               <XCircle className="mr-2 h-4 w-4" />
-                              Reject / Deactivate
+                              رد / غیرفعال کردن
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -444,7 +444,7 @@ export default function AdminProductsPage() {
       >
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Product Details</DialogTitle>
+            <DialogTitle>جزئیات محصول</DialogTitle>
           </DialogHeader>
           {selectedProduct && (
             <div className="space-y-4">
@@ -472,37 +472,37 @@ export default function AdminProductsPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-muted-foreground">Price</p>
+                  <p className="text-xs text-muted-foreground">قیمت</p>
                   <p className="text-lg font-bold">
                     {formatPrice(selectedProduct.price)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Stock</p>
+                  <p className="text-xs text-muted-foreground">موجودی</p>
                   <p className="text-lg font-bold">
-                    {selectedProduct.stock} units
+                    {selectedProduct.stock} عدد
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Gold Weight</p>
+                  <p className="text-xs text-muted-foreground">وزن طلا</p>
                   <p className="text-sm">
                     {selectedProduct.goldWeight}g ({selectedProduct.goldPurity}K)
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Rating</p>
+                  <p className="text-xs text-muted-foreground">امتیاز</p>
                   <p className="text-sm flex items-center gap-1">
                     <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                     {selectedProduct.rating.toFixed(1)} (
-                    {selectedProduct.reviewCount} reviews)
+                    {selectedProduct.reviewCount} نظر)
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Store</p>
+                  <p className="text-xs text-muted-foreground">فروشگاه</p>
                   <p className="text-sm">{selectedProduct.seller.storeName}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Category</p>
+                  <p className="text-xs text-muted-foreground">دسته‌بندی</p>
                   <p className="text-sm">{selectedProduct.category.name}</p>
                 </div>
               </div>
@@ -521,7 +521,7 @@ export default function AdminProductsPage() {
                   ) : (
                     <Star className="mr-2 h-4 w-4" />
                   )}
-                  {selectedProduct.isFeatured ? "Unfeature" : "Feature"}
+                  {selectedProduct.isFeatured ? "حذف از ویژه" : "ویژه کردن"}
                 </Button>
                 <Button
                   variant="outline"
@@ -533,7 +533,7 @@ export default function AdminProductsPage() {
                   }}
                 >
                   <CheckCircle className="mr-2 h-4 w-4" />
-                  Approve
+                  تایید
                 </Button>
               </div>
             </div>

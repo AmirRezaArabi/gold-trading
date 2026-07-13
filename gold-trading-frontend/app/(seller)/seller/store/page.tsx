@@ -61,13 +61,13 @@ export default function StorePage() {
     try {
       await updateProfile.mutateAsync(data);
       toast({
-        title: "Store updated",
-        description: "Your store profile has been updated successfully.",
+        title: "فروشگاه بروزرسانی شد",
+        description: "پروفایل فروشگاه شما با موفقیت بروزرسانی شد.",
       });
     } catch {
       toast({
-        title: "Error",
-        description: "Failed to update store profile. Please try again.",
+        title: "خطا",
+        description: "خطا در بروزرسانی پروفایل فروشگاه. لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     } finally {
@@ -77,13 +77,13 @@ export default function StorePage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Store" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "فروشگاه" }]} />
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Store Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight">مدیریت فروشگاه</h1>
           <p className="text-muted-foreground">
-            Manage your store profile and settings.
+            مدیریت پروفایل و تنظیمات فروشگاه.
           </p>
         </div>
         {profile && (
@@ -91,10 +91,10 @@ export default function StorePage() {
             {profile.isVerified ? (
               <Badge variant="success">
                 <CheckCircle className="mr-1 h-3 w-3" />
-                Verified Store
+                فروشگاه تایید شده
               </Badge>
             ) : (
-              <Badge variant="warning">Pending Verification</Badge>
+              <Badge variant="warning">در انتظار تایید</Badge>
             )}
           </div>
         )}
@@ -104,9 +104,9 @@ export default function StorePage() {
         <div className="lg:col-span-2">
           <Card>
             <CardHeader>
-              <CardTitle>Store Profile</CardTitle>
+              <CardTitle>پروفایل فروشگاه</CardTitle>
               <CardDescription>
-                Update your store information visible to customers.
+                اطلاعات فروشگاه قابل مشاهده برای مشتریان را بروزرسانی کنید.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -122,20 +122,20 @@ export default function StorePage() {
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="storeName">Store Name</Label>
+                    <Label htmlFor="storeName">نام فروشگاه</Label>
                     <Input
                       id="storeName"
-                      placeholder="Enter store name"
+                      placeholder="نام فروشگاه را وارد کنید"
                       error={errors.storeName?.message}
                       {...register("storeName")}
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="description">Description</Label>
+                    <Label htmlFor="description">توضیحات</Label>
                     <Textarea
                       id="description"
-                      placeholder="Describe your store..."
+                      placeholder="فروشگاه خود را توضیح دهید..."
                       rows={4}
                       error={errors.description?.message}
                       {...register("description")}
@@ -144,7 +144,7 @@ export default function StorePage() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="logo">Logo URL</Label>
+                      <Label htmlFor="logo">آدرس لوگو</Label>
                       <Input
                         id="logo"
                         placeholder="https://..."
@@ -153,7 +153,7 @@ export default function StorePage() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="banner">Banner URL</Label>
+                      <Label htmlFor="banner">آدرس بنر</Label>
                       <Input
                         id="banner"
                         placeholder="https://..."
@@ -164,10 +164,10 @@ export default function StorePage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="location">City / Location</Label>
+                    <Label htmlFor="location">شهر / مکان</Label>
                     <Input
                       id="location"
-                      placeholder="e.g. New York, USA"
+                      placeholder="مثلاً: تهران، ایران"
                       error={errors.location?.message}
                       {...register("location")}
                     />
@@ -175,7 +175,7 @@ export default function StorePage() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="contactPhone">Phone</Label>
+                      <Label htmlFor="contactPhone">تلفن</Label>
                       <Input
                         id="contactPhone"
                         placeholder="+1 (555) 000-0000"
@@ -184,7 +184,7 @@ export default function StorePage() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="contactEmail">Email</Label>
+                      <Label htmlFor="contactEmail">ایمیل</Label>
                       <Input
                         id="contactEmail"
                         type="email"
@@ -196,7 +196,7 @@ export default function StorePage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="website">Website (Optional)</Label>
+                    <Label htmlFor="website">وب‌سایت (اختیاری)</Label>
                     <Input
                       id="website"
                       placeholder="https://..."
@@ -209,7 +209,7 @@ export default function StorePage() {
 
                   <div className="flex justify-end">
                     <Button type="submit" disabled={isSaving}>
-                      {isSaving ? "Saving..." : "Save Changes"}
+                      {isSaving ? "در حال ذخیره..." : "ذخیره تغییرات"}
                     </Button>
                   </div>
                 </form>
@@ -221,9 +221,9 @@ export default function StorePage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Store Preview</CardTitle>
+              <CardTitle className="text-base">پیش‌نمایش فروشگاه</CardTitle>
               <CardDescription>
-                How your store looks to customers.
+                نمای فروشگاه شما برای مشتریان.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -275,7 +275,7 @@ export default function StorePage() {
                   <Button variant="outline" size="sm" className="w-full" asChild>
                     <a href={`/stores/${profile?.storeSlug}`} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-2 h-4 w-4" />
-                      View Store Page
+                      مشاهده صفحه فروشگاه
                     </a>
                   </Button>
                 </div>
@@ -285,7 +285,7 @@ export default function StorePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Verification Status</CardTitle>
+              <CardTitle className="text-base">وضعیت تایید</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -293,15 +293,15 @@ export default function StorePage() {
               ) : profile?.isVerified ? (
                 <div className="flex items-center gap-2 text-emerald-600">
                   <CheckCircle className="h-5 w-5" />
-                  <p className="text-sm font-medium">Your store is verified</p>
+                  <p className="text-sm font-medium">فروشگاه شما تایید شده</p>
                 </div>
               ) : (
                 <div className="space-y-2">
                   <p className="text-sm text-muted-foreground">
-                    Your store is pending verification. Complete your profile and
-                    our team will review your application.
+                    وضعیت تایید فروشگاه شما در انتظار بررسی است. پروفایل خود را
+                    تکمیل کنید و تیم ما درخواست شما را بررسی خواهد کرد.
                   </p>
-                  <Badge variant="warning">Pending</Badge>
+                  <Badge variant="warning">در انتظار</Badge>
                 </div>
               )}
             </CardContent>

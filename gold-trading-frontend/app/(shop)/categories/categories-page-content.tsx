@@ -14,12 +14,12 @@ export function CategoriesPageContent() {
 
   return (
     <div className="container mx-auto px-4 py-6">
-      <Breadcrumb items={[{ label: "Categories" }]} />
+      <Breadcrumb items={[{ label: "دسته‌بندی‌ها" }]} />
 
       <div className="mt-6">
-        <h1 className="text-2xl font-bold">All Categories</h1>
+        <h1 className="text-2xl font-bold">همه دسته‌بندی‌ها</h1>
         <p className="mt-1 text-muted-foreground">
-          Explore our wide range of gold products
+          مجموعه گسترده محصولات طلای ما را کشف کنید
         </p>
       </div>
 
@@ -39,7 +39,7 @@ export function CategoriesPageContent() {
       ) : categories.length === 0 ? (
         <div className="mt-16 text-center">
           <div className="text-6xl mb-4">Au</div>
-          <p className="text-muted-foreground">No categories available</p>
+          <p className="text-muted-foreground">دسته‌بندی موجود نیست</p>
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -79,7 +79,7 @@ export function CategoriesPageContent() {
                       )}
                       {category.productCount !== undefined && (
                         <p className="mt-1 text-xs text-muted-foreground">
-                          {category.productCount} products
+                          {category.productCount} محصول
                         </p>
                       )}
                     </div>
@@ -98,7 +98,7 @@ export function CategoriesPageContent() {
                       ))}
                       {category.children.length > 4 && (
                         <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                          +{category.children.length - 4} more
+                          +{category.children.length - 4} بیشتر
                         </span>
                       )}
                     </div>

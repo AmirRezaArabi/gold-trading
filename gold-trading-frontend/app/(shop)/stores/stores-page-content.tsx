@@ -44,12 +44,12 @@ export function StoresPageContent() {
 
   return (
     <div className="container mx-auto px-4 py-6">
-      <Breadcrumb items={[{ label: "Stores" }]} />
+      <Breadcrumb items={[{ label: "فروشگاه‌ها" }]} />
 
       <div className="mt-6">
-        <h1 className="text-2xl font-bold">Gold Stores</h1>
+        <h1 className="text-2xl font-bold">فروشگاه‌های طلا</h1>
         <p className="mt-1 text-muted-foreground">
-          Browse verified gold sellers and their products
+          فروشندگان تایید شده طلا و محصولات آن‌ها را مرور کنید
         </p>
       </div>
 
@@ -58,7 +58,7 @@ export function StoresPageContent() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
-            placeholder="Search stores by name or location..."
+            placeholder="جستجوی فروشگاه بر اساس نام یا موقعیت..."
             className="pl-10"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -89,8 +89,8 @@ export function StoresPageContent() {
           <Store className="mx-auto h-12 w-12 text-muted-foreground" />
           <p className="mt-4 text-muted-foreground">
             {searchQuery
-              ? `No stores found matching "${searchQuery}"`
-              : "No stores available yet"}
+              ? `فروشگاهی با "${searchQuery}" یافت نشد`
+              : "هنوز فروشگاهی موجود نیست"}
           </p>
         </div>
       ) : (
@@ -99,7 +99,7 @@ export function StoresPageContent() {
             <section>
               <h2 className="mb-4 text-lg font-semibold flex items-center gap-2">
                 <Shield className="h-5 w-5 text-primary" />
-                Verified Stores
+                فروشگاه‌های تایید شده
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {displayFeatured.map((store) => (
@@ -148,7 +148,7 @@ export function StoresPageContent() {
                               </h3>
                               {store.isVerified && (
                                 <Badge variant="success" className="text-[10px]">
-                                  Verified
+                                  تایید شده
                                 </Badge>
                               )}
                             </div>
@@ -157,7 +157,7 @@ export function StoresPageContent() {
                                 <Star className="h-3 w-3 fill-primary text-primary" />
                                 {store.rating.toFixed(1)} ({store.reviewCount})
                               </span>
-                              <span>{store.productCount} products</span>
+                               <span>{store.productCount} محصول</span>
                             </div>
                           </div>
                         </div>
@@ -169,8 +169,8 @@ export function StoresPageContent() {
                         )}
                         <div className="mt-3 flex items-center justify-between">
                           <span className="text-xs text-muted-foreground">
-                            Member since{" "}
-                            {new Date(store.joinedAt).toLocaleDateString("en-US", {
+                            عضو از{" "}
+                            {new Date(store.joinedAt).toLocaleDateString("fa-IR", {
                               month: "short",
                               year: "numeric",
                             })}
@@ -187,7 +187,7 @@ export function StoresPageContent() {
 
           {displayRegular.length > 0 && (
             <section>
-              <h2 className="mb-4 text-lg font-semibold">All Stores</h2>
+              <h2 className="mb-4 text-lg font-semibold">همه فروشگاه‌ها</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {displayRegular.map((store) => (
                   <Link
@@ -237,7 +237,7 @@ export function StoresPageContent() {
                                 <Star className="h-3 w-3 fill-primary text-primary" />
                                 {store.rating.toFixed(1)} ({store.reviewCount})
                               </span>
-                              <span>{store.productCount} products</span>
+                               <span>{store.productCount} محصول</span>
                             </div>
                           </div>
                         </div>
@@ -249,8 +249,8 @@ export function StoresPageContent() {
                         )}
                         <div className="mt-3 flex items-center justify-between">
                           <span className="text-xs text-muted-foreground">
-                            Member since{" "}
-                            {new Date(store.joinedAt).toLocaleDateString("en-US", {
+                            عضو از{" "}
+                            {new Date(store.joinedAt).toLocaleDateString("fa-IR", {
                               month: "short",
                               year: "numeric",
                             })}

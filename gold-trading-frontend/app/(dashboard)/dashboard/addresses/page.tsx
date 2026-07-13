@@ -99,12 +99,12 @@ export default function AddressesPage() {
     }
     try {
       await updateProfile.mutateAsync({ addresses: updatedAddresses });
-      toast({ title: editingId ? "Address updated" : "Address added" });
+      toast({ title: editingId ? "آدرس بروزرسانی شد" : "آدرس اضافه شد" });
       setDialogOpen(false);
     } catch (err) {
       toast({
-        title: "Failed to save address",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در ذخیره آدرس",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -117,11 +117,11 @@ export default function AddressesPage() {
     }));
     try {
       await updateProfile.mutateAsync({ addresses: updatedAddresses });
-      toast({ title: "Default address updated" });
+      toast({ title: "آدرس پیش‌فرض بروزرسانی شد" });
     } catch (err) {
       toast({
-        title: "Failed to update default address",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در بروزرسانی آدرس پیش‌فرض",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -135,13 +135,13 @@ export default function AddressesPage() {
     }
     try {
       await updateProfile.mutateAsync({ addresses: updatedAddresses });
-      toast({ title: "Address deleted" });
+      toast({ title: "آدرس حذف شد" });
       setDeleteDialogOpen(false);
       setDeletingId(null);
     } catch (err) {
       toast({
-        title: "Failed to delete address",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در حذف آدرس",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -155,23 +155,23 @@ export default function AddressesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Addresses</h1>
+          <h1 className="text-2xl font-bold tracking-tight">آدرس‌ها</h1>
           <p className="text-muted-foreground">
-            Manage your shipping addresses.
+            مدیریت آدرس‌های ارسال.
           </p>
         </div>
         <Button onClick={openAdd}>
           <Plus className="mr-2 h-4 w-4" />
-          Add Address
+          افزودن آدرس
         </Button>
       </div>
 
       {addresses.length === 0 ? (
         <EmptyState
           icon={<MapPin className="h-12 w-12" />}
-          title="No addresses saved"
-          description="Add a shipping address for faster checkout."
-          action={{ label: "Add Address", onClick: openAdd }}
+          title="آدرسی ذخیره نشده"
+          description="آدرس ارسال خود را برای خرید سریع‌تر اضافه کنید."
+          action={{ label: "افزودن آدرس", onClick: openAdd }}
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -191,7 +191,7 @@ export default function AddressesPage() {
                     <span className="text-sm font-semibold">{addr.label}</span>
                     {addr.isDefault && (
                       <span className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-                        Default
+                        پیش‌فرض
                       </span>
                     )}
                   </div>
@@ -201,7 +201,7 @@ export default function AddressesPage() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8"
-                        title="Set as default"
+                        title="تنظیم به عنوان پیش‌فرض"
                         onClick={() => handleSetDefault(addr.id)}
                       >
                         <Star className="h-4 w-4" />
@@ -237,7 +237,7 @@ export default function AddressesPage() {
                     {addr.city}, {addr.state} {addr.zipCode}
                   </p>
                   <p>{addr.country}</p>
-                  <p>Phone: {addr.phone}</p>
+                  <p>تلفن: {addr.phone}</p>
                 </div>
               </CardContent>
             </Card>
@@ -249,27 +249,27 @@ export default function AddressesPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>
-              {editingId ? "Edit Address" : "Add Address"}
+              {editingId ? "ویرایش آدرس" : "افزودن آدرس"}
             </DialogTitle>
             <DialogDescription>
               {editingId
-                ? "Update your shipping address."
-                : "Add a new shipping address."}
+                ? "آدرس ارسال خود را بروزرسانی کنید."
+                : "آدرس ارسال جدید اضافه کنید."}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4">
             <div className="space-y-2">
-              <Label htmlFor="addr-label">Label</Label>
+              <Label htmlFor="addr-label">برچسب</Label>
               <Input
                 id="addr-label"
-                placeholder="e.g., Home, Office"
+                placeholder="مثلاً خانه، محل کار"
                 value={form.label}
                 onChange={(e) => updateField("label", e.target.value)}
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="addr-firstName">First Name</Label>
+                <Label htmlFor="addr-firstName">نام</Label>
                 <Input
                   id="addr-firstName"
                   value={form.firstName}
@@ -277,7 +277,7 @@ export default function AddressesPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="addr-lastName">Last Name</Label>
+                <Label htmlFor="addr-lastName">نام خانوادگی</Label>
                 <Input
                   id="addr-lastName"
                   value={form.lastName}
@@ -286,7 +286,7 @@ export default function AddressesPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="addr-street">Street Address</Label>
+              <Label htmlFor="addr-street">آدرس خیابان</Label>
               <Input
                 id="addr-street"
                 value={form.street}
@@ -295,7 +295,7 @@ export default function AddressesPage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="addr-city">City</Label>
+                <Label htmlFor="addr-city">شهر</Label>
                 <Input
                   id="addr-city"
                   value={form.city}
@@ -303,7 +303,7 @@ export default function AddressesPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="addr-state">State</Label>
+                <Label htmlFor="addr-state">استان</Label>
                 <Input
                   id="addr-state"
                   value={form.state}
@@ -313,7 +313,7 @@ export default function AddressesPage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="addr-zipCode">Zip Code</Label>
+                <Label htmlFor="addr-zipCode">کد پستی</Label>
                 <Input
                   id="addr-zipCode"
                   value={form.zipCode}
@@ -321,7 +321,7 @@ export default function AddressesPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="addr-country">Country</Label>
+                <Label htmlFor="addr-country">کشور</Label>
                 <Input
                   id="addr-country"
                   value={form.country}
@@ -330,7 +330,7 @@ export default function AddressesPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="addr-phone">Phone</Label>
+              <Label htmlFor="addr-phone">شماره تلفن</Label>
               <Input
                 id="addr-phone"
                 value={form.phone}
@@ -340,14 +340,14 @@ export default function AddressesPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDialogOpen(false)}>
-              Cancel
+              لغو
             </Button>
             <Button onClick={handleSave} disabled={updateProfile.isPending}>
               {updateProfile.isPending
-                ? "Saving..."
+                ? "در حال ذخیره..."
                 : editingId
-                ? "Update"
-                : "Add"}
+                ? "بروزرسانی"
+                : "افزودن"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -356,10 +356,9 @@ export default function AddressesPage() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Address</DialogTitle>
+            <DialogTitle>حذف آدرس</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete this address? This action cannot be
-              undone.
+              آیا از حذف این آدرس مطمئن هستید؟ این عمل قابل بازگشت نیست.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -370,14 +369,14 @@ export default function AddressesPage() {
                 setDeletingId(null);
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               variant="destructive"
               onClick={handleDelete}
               disabled={updateProfile.isPending}
             >
-              {updateProfile.isPending ? "Deleting..." : "Delete"}
+              {updateProfile.isPending ? "در حال حذف..." : "حذف"}
             </Button>
           </DialogFooter>
         </DialogContent>

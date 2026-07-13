@@ -48,47 +48,47 @@ export default function SellerReviewsPage() {
     if (!selectedReviewId || !replyText.trim()) return;
     try {
       await replyToReview.mutateAsync({ reviewId: selectedReviewId, comment: replyText });
-      toast({ title: "Reply sent" });
+      toast({ title: "پاسخ ارسال شد" });
       setReplyDialogOpen(false);
       setReplyText("");
       setSelectedReviewId(null);
     } catch {
-      toast({ title: "Failed to send reply", variant: "destructive" });
+      toast({ title: "خطا در ارسال پاسخ", variant: "destructive" });
     }
   };
 
   const handleApprove = async (reviewId: string) => {
     try {
       await updateReviewStatus.mutateAsync({ reviewId, status: "approved" });
-      toast({ title: "Review approved" });
+      toast({ title: "نظر تایید شد" });
     } catch {
-      toast({ title: "Failed to approve review", variant: "destructive" });
+      toast({ title: "خطا در تایید نظر", variant: "destructive" });
     }
   };
 
   const handleReject = async (reviewId: string) => {
     try {
       await updateReviewStatus.mutateAsync({ reviewId, status: "rejected" });
-      toast({ title: "Review rejected" });
+      toast({ title: "نظر رد شد" });
     } catch {
-      toast({ title: "Failed to reject review", variant: "destructive" });
+      toast({ title: "خطا در رد نظر", variant: "destructive" });
     }
   };
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Reviews" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "نظرات" }]} />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Reviews</h1>
-        <p className="text-muted-foreground">Manage customer reviews for your products.</p>
+        <h1 className="text-2xl font-bold tracking-tight">نظرات</h1>
+        <p className="text-muted-foreground">مدیریت نظرات مشتریان درباره محصولات شما.</p>
       </div>
 
       <Tabs value={tab} onValueChange={(v) => { setTab(v); setPage(1); }}>
         <TabsList>
-          <TabsTrigger value="all">All Reviews</TabsTrigger>
-          <TabsTrigger value="pending">Pending</TabsTrigger>
-          <TabsTrigger value="approved">Approved</TabsTrigger>
+          <TabsTrigger value="all">همه نظرات</TabsTrigger>
+          <TabsTrigger value="pending">در انتظار</TabsTrigger>
+          <TabsTrigger value="approved">تایید شده</TabsTrigger>
         </TabsList>
 
         <TabsContent value={tab}>
@@ -108,8 +108,8 @@ export default function SellerReviewsPage() {
           ) : reviews.length === 0 ? (
             <EmptyState
               icon={<Star className="h-12 w-12" />}
-              title="No reviews found"
-              description="Reviews from customers will appear here."
+              title="نظری یافت نشد"
+              description="نظرات مشتریان اینجا نمایش داده می‌شود."
             />
           ) : (
             <>
@@ -147,7 +147,7 @@ export default function SellerReviewsPage() {
                       </div>
 
                       {review.isVerifiedPurchase && (
-                        <Badge variant="success" className="w-fit text-xs">Verified Purchase</Badge>
+                        <Badge variant="success" className="w-fit text-xs">خرید تایید شده</Badge>
                       )}
 
                       <div className="flex gap-2 pt-1">
@@ -159,13 +159,13 @@ export default function SellerReviewsPage() {
                             setReplyDialogOpen(true);
                           }}
                         >
-                          <MessageSquare className="mr-1 h-3 w-3" /> Reply
+                          <MessageSquare className="mr-1 h-3 w-3" /> پاسخ
                         </Button>
                         <Button variant="ghost" size="sm" onClick={() => handleApprove(review.id)}>
-                          <CheckCircle className="mr-1 h-3 w-3 text-emerald-500" /> Approve
+                          <CheckCircle className="mr-1 h-3 w-3 text-emerald-500" /> تایید
                         </Button>
                         <Button variant="ghost" size="sm" onClick={() => handleReject(review.id)}>
-                          <XCircle className="mr-1 h-3 w-3 text-red-500" /> Reject
+                          <XCircle className="mr-1 h-3 w-3 text-red-500" /> رد
                         </Button>
                       </div>
                     </CardContent>
@@ -185,19 +185,19 @@ export default function SellerReviewsPage() {
       <Dialog open={replyDialogOpen} onOpenChange={setReplyDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Reply to Review</DialogTitle>
-            <DialogDescription>Your reply will be visible publicly.</DialogDescription>
+            <DialogTitle>پاسخ به نظر</DialogTitle>
+            <DialogDescription>پاسخ شما عمومی خواهد بود.</DialogDescription>
           </DialogHeader>
           <Textarea
-            placeholder="Write your reply..."
+            placeholder="پاسخ خود را بنویسید..."
             rows={4}
             value={replyText}
             onChange={(e) => setReplyText(e.target.value)}
           />
           <DialogFooter>
-            <Button variant="outline" onClick={() => setReplyDialogOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setReplyDialogOpen(false)}>لغو</Button>
             <Button onClick={handleReply} disabled={!replyText.trim() || replyToReview.isPending}>
-              {replyToReview.isPending ? "Sending..." : "Send Reply"}
+              {replyToReview.isPending ? "در حال ارسال..." : "ارسال پاسخ"}
             </Button>
           </DialogFooter>
         </DialogContent>

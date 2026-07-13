@@ -1,29 +1,31 @@
+"use client";
+
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 const quickLinks = [
-  { href: "/categories", label: "Categories" },
-  { href: "/gold", label: "Gold Price" },
-  { href: "/deals", label: "Today's Deals" },
-  { href: "/sellers", label: "Our Sellers" },
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact" },
+  { href: "/categories", label: "دسته‌بندی‌ها" },
+  { href: "/gold", label: "قیمت طلا" },
+  { href: "/deals", label: "پیشنهادات امروز" },
+  { href: "/sellers", label: "فروشندگان ما" },
+  { href: "/about", label: "درباره ما" },
+  { href: "/contact", label: "تماس با ما" },
 ];
 
 const customerService = [
-  { href: "/help", label: "Help Center" },
-  { href: "/shipping", label: "Shipping Info" },
-  { href: "/returns", label: "Returns & Exchanges" },
-  { href: "/warranty", label: "Warranty" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/help", label: "مرکز راهنمایی" },
+  { href: "/shipping", label: "اطلاعات ارسال" },
+  { href: "/returns", label: "بازگشت و مرجوعی" },
+  { href: "/warranty", label: "گارانتی" },
+  { href: "/faq", label: "سوالات متداول" },
 ];
 
 const legal = [
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
-  { href: "/authenticity", label: "Authenticity Guarantee" },
+  { href: "/privacy", label: "حریم خصوصی" },
+  { href: "/terms", label: "شرایط استفاده" },
+  { href: "/authenticity", label: "تضمین اصالت" },
 ];
 
 export function Footer() {
@@ -39,8 +41,8 @@ export function Footer() {
               <span className="font-bold text-lg">GoldTrade</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Your trusted marketplace for premium gold products. Verified sellers, secure
-              transactions, and authentic gold jewelry.
+              بازار معتبر شما برای محصولات طلای با کیفیت. فروشندگان تأیید شده، تراکنش‌های امن،
+              و جواهرات طلای اصیل.
             </p>
             <div className="flex items-center gap-4">
               <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
@@ -62,7 +64,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="font-semibold">Quick Links</h3>
+            <h3 className="font-semibold">لینک‌های سریع</h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -78,7 +80,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="font-semibold">Customer Service</h3>
+            <h3 className="font-semibold">خدمات مشتری</h3>
             <ul className="space-y-2">
               {customerService.map((link) => (
                 <li key={link.href}>
@@ -94,9 +96,9 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="font-semibold">Stay Updated</h3>
+            <h3 className="font-semibold"> به‌روز باشید</h3>
             <p className="text-sm text-muted-foreground">
-              Subscribe to get updates on gold prices and exclusive deals.
+              برای دریافت به‌روزرسانی قیمت طلا و پیشنهادات ویژه عضو شوید.
             </p>
             <form
               className="flex gap-2"
@@ -104,11 +106,11 @@ export function Footer() {
             >
               <Input
                 type="email"
-                placeholder="Your email"
+                placeholder="ایمیل خود را وارد کنید"
                 className="max-w-[200px]"
               />
               <Button type="submit" size="sm">
-                Subscribe
+                عضویت
               </Button>
             </form>
           </div>
@@ -118,7 +120,7 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} GoldTrade. All rights reserved.
+            &copy; {new Date().getFullYear()} GoldTrade. تمامی حقوق محفوظ است.
           </p>
           <div className="flex items-center gap-4">
             {legal.map((link) => (

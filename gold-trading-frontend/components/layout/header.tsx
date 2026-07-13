@@ -35,11 +35,11 @@ import { useGoldPrice } from "@/hooks/use-gold";
 import { getInitials } from "@/lib/utils";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/categories", label: "Categories" },
-  { href: "/gold", label: "Gold Price" },
-  { href: "/deals", label: "Deals" },
-  { href: "/sellers", label: "Sellers" },
+  { href: "/", label: "خانه" },
+  { href: "/categories", label: "دسته‌بندی‌ها" },
+  { href: "/gold", label: "قیمت طلا" },
+  { href: "/deals", label: "پیشنهادات ویژه" },
+  { href: "/sellers", label: "فروشندگان" },
 ];
 
 export function Header() {
@@ -93,7 +93,7 @@ export function Header() {
               {goldPriceData && (
                 <>
                   <span className="font-medium">
-                    Gold (XAU/USD): ${goldPriceData.data.buyPrice.toFixed(2)}
+                    طلا (XAU/USD): ${goldPriceData.data.buyPrice.toFixed(2)}
                     <span
                       className={`ml-1 ${
                         goldPriceData.data.changePercent24h >= 0
@@ -107,7 +107,7 @@ export function Header() {
                   </span>
                   <span className="text-white/60">|</span>
                   <span>
-                    Buy: ${goldPriceData.data.buyPrice.toFixed(2)} | Sell: $
+                    خرید: ${goldPriceData.data.buyPrice.toFixed(2)} | فروش: $
                     {goldPriceData.data.sellPrice.toFixed(2)}
                   </span>
                 </>
@@ -228,31 +228,31 @@ export function Header() {
                   <DropdownMenuItem asChild>
                     <Link href="/profile">
                       <User className="mr-2 h-4 w-4" />
-                      Profile
+                      پروفایل
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/orders">
                       <ShoppingCart className="mr-2 h-4 w-4" />
-                      My Orders
+                      سفارش‌های من
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/wallet">
                       <Wallet className="mr-2 h-4 w-4" />
-                      Wallet
+                      کیف پول
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/gold-wallet">
                       <TrendingUp className="mr-2 h-4 w-4" />
-                      Gold Wallet
+                      کیف پول طلا
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/settings">
                       <Settings className="mr-2 h-4 w-4" />
-                      Settings
+                      تنظیمات
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
@@ -261,13 +261,13 @@ export function Header() {
                     className="text-destructive"
                   >
                     <LogOut className="mr-2 h-4 w-4" />
-                    Logout
+                    خروج
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
               <Button variant="default" size="sm" asChild>
-                <Link href="/login">Sign In</Link>
+                <Link href="/login">ورود</Link>
               </Button>
             )}
           </div>
@@ -282,7 +282,7 @@ export function Header() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="search"
-                  placeholder="Search gold, jewelry..."
+                  placeholder="جستجوی طلا، جواهرات..."
                   className="pl-10"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}

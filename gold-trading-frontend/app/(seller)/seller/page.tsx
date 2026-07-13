@@ -102,10 +102,10 @@ export default function SellerOverviewPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">
-          Welcome to {storeName}
+          خوش آمدید به {storeName}
         </h1>
         <p className="text-muted-foreground">
-          Here&apos;s an overview of your store performance.
+          خلاصه عملکرد فروشگاه شما.
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export default function SellerOverviewPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Total Revenue
+                  درآمد کل
                 </p>
                 {statsLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -150,7 +150,7 @@ export default function SellerOverviewPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Total Orders
+                  تعداد سفارشات
                 </p>
                 {statsLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -185,7 +185,7 @@ export default function SellerOverviewPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Total Products
+                  کل محصولات
                 </p>
                 {statsLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -207,7 +207,7 @@ export default function SellerOverviewPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Average Rating
+                  میانگین امتیاز
                 </p>
                 {statsLoading ? (
                   <Skeleton className="mt-2 h-8 w-28" />
@@ -230,10 +230,10 @@ export default function SellerOverviewPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">Revenue (Last 7 Days)</CardTitle>
+                <CardTitle className="text-base">نمودار درآمد (۷ روز اخیر)</CardTitle>
                 <Button variant="ghost" size="sm" asChild>
                   <Link href="/seller/analytics">
-                    Details <ArrowRight className="ml-1 h-4 w-4" />
+                    جزئیات <ArrowRight className="ml-1 h-4 w-4" />
                   </Link>
                 </Button>
               </div>
@@ -248,10 +248,10 @@ export default function SellerOverviewPage() {
           </Card>
 
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Recent Orders</h2>
+            <h2 className="text-lg font-semibold">سفارشات اخیر</h2>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/seller/orders">
-                View all <ArrowRight className="ml-1 h-4 w-4" />
+                مشاهده همه <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -276,7 +276,7 @@ export default function SellerOverviewPage() {
               <CardContent className="flex flex-col items-center py-12">
                 <ShoppingCart className="h-10 w-10 text-muted-foreground mb-3" />
                 <p className="text-sm text-muted-foreground">
-                  No orders yet. Add products to start receiving orders.
+                  هنوز سفارشی ثبت نشده. محصولات خود را برای دریافت سفارشات اضافه کنید.
                 </p>
               </CardContent>
             </Card>
@@ -325,7 +325,7 @@ export default function SellerOverviewPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Gold Price</CardTitle>
+              <CardTitle className="text-base">قیمت طلا</CardTitle>
             </CardHeader>
             <CardContent>
               {goldPriceLoading ? (
@@ -358,20 +358,20 @@ export default function SellerOverviewPage() {
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <p className="text-muted-foreground">High</p>
+                      <p className="text-muted-foreground">بالا</p>
                       <p className="font-medium">
                         {formatPrice(goldPrice.high24h, goldPrice.currency)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-muted-foreground">Low</p>
+                      <p className="text-muted-foreground">پایین</p>
                       <p className="font-medium">
                         {formatPrice(goldPrice.low24h, goldPrice.currency)}
                       </p>
                     </div>
                   </div>
                   <div className="mt-3">
-                    <p className="text-muted-foreground text-sm">Sell Price</p>
+                    <p className="text-muted-foreground text-sm">قیمت فروش</p>
                     <p className="font-medium text-lg">
                       {formatPrice(goldPrice.sellPrice, goldPrice.currency)}/g
                     </p>
@@ -383,31 +383,31 @@ export default function SellerOverviewPage() {
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Quick Actions</CardTitle>
+              <CardTitle className="text-base">عملیات سریع</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/seller/products/new">
                   <Plus className="mr-2 h-4 w-4" />
-                  Add Product
+                  افزودن محصول
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/seller/orders">
                   <Eye className="mr-2 h-4 w-4" />
-                  View Orders
+                  مشاهده سفارشات
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/seller/gold-inventory">
                   <Coins className="mr-2 h-4 w-4" />
-                  Manage Inventory
+                  مدیریت موجودی
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/seller/analytics">
                   <BarChart3 className="mr-2 h-4 w-4" />
-                  View Analytics
+                  مشاهده تحلیل‌ها
                 </Link>
               </Button>
             </CardContent>

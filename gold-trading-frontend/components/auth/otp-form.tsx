@@ -78,9 +78,9 @@ export function OtpForm({ email, onSuccess }: OtpFormProps) {
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-bold">Verify Email</CardTitle>
+        <CardTitle className="text-2xl font-bold">تایید ایمیل</CardTitle>
         <CardDescription>
-          Enter the 6-digit code sent to {email}
+          کد ۶ رقمی ارسال شده به {email}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -114,24 +114,24 @@ export function OtpForm({ email, onSuccess }: OtpFormProps) {
           {verifyMutation.isPending ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Verifying...
+              در حال تایید...
             </>
           ) : (
-            "Verify"
+            "تایید کد"
           )}
         </Button>
 
         <div className="mt-6 text-center text-sm text-muted-foreground">
-          Didn&apos;t receive a code?{" "}
+          کد را دریافت نکردید؟{" "}
           {resendTimer > 0 ? (
-            <span>Resend in {resendTimer}s</span>
+            <span>ارسال مجدد در {resendTimer} ثانیه</span>
           ) : (
             <button
               onClick={handleResend}
               className="text-primary hover:underline font-medium"
               disabled={sendOtpMutation.isPending}
             >
-              Resend Code
+              ارسال مجدد کد
             </button>
           )}
         </div>

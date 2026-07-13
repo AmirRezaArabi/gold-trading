@@ -3,7 +3,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: "Vazirmatn", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-background: #ffffff;
   --color-foreground: #09090b;
@@ -71,6 +71,15 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .animate-ticker {
+  animation-direction: reverse;
 }
 
 @keyframes ticker-scroll {

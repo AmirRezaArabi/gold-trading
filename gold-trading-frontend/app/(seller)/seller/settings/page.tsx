@@ -82,9 +82,9 @@ export default function SellerSettingsPage() {
   const handleProfileSubmit = async (data: ProfileFormValues) => {
     try {
       await updateProfile.mutateAsync(data);
-      toast({ title: "Profile updated successfully" });
+      toast({ title: "پروفایل با موفقیت بروزرسانی شد" });
     } catch {
-      toast({ title: "Failed to update profile", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی پروفایل", variant: "destructive" });
     }
   };
 
@@ -94,15 +94,15 @@ export default function SellerSettingsPage() {
         currentPassword: data.currentPassword,
         newPassword: data.newPassword,
       });
-      toast({ title: "Password changed successfully" });
+      toast({ title: "رمز عبور با موفقیت تغییر کرد" });
       passwordForm.reset();
     } catch {
-      toast({ title: "Failed to change password", variant: "destructive" });
+      toast({ title: "خطا در تغییر رمز عبور", variant: "destructive" });
     }
   };
 
   const handleBusinessSubmit = async (data: BusinessFormValues) => {
-    toast({ title: "Business info saved" });
+      toast({ title: "اطلاعات کسب‌وکار ذخیره شد" });
   };
 
   const handleNotifChange = async (key: string, value: boolean) => {
@@ -111,7 +111,7 @@ export default function SellerSettingsPage() {
     try {
       await updateNotifs.mutateAsync(updated);
     } catch {
-      toast({ title: "Failed to update preferences", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی تنظیمات", variant: "destructive" });
     }
   };
 
@@ -119,34 +119,34 @@ export default function SellerSettingsPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Settings" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "تنظیمات" }]} />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">Manage your account and preferences.</p>
+        <h1 className="text-2xl font-bold tracking-tight">تنظیمات</h1>
+        <p className="text-muted-foreground">مدیریت حساب و تنظیمات شما.</p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="profile">
-            <User className="mr-2 h-4 w-4" /> Profile
+            <User className="mr-2 h-4 w-4" /> پروفایل
           </TabsTrigger>
           <TabsTrigger value="password">
-            <Lock className="mr-2 h-4 w-4" /> Password
+            <Lock className="mr-2 h-4 w-4" /> رمز عبور
           </TabsTrigger>
           <TabsTrigger value="business">
-            <Building2 className="mr-2 h-4 w-4" /> Business
+            <Building2 className="mr-2 h-4 w-4" /> کسب‌وکار
           </TabsTrigger>
           <TabsTrigger value="notifications">
-            <Bell className="mr-2 h-4 w-4" /> Notifications
+            <Bell className="mr-2 h-4 w-4" /> اعلان‌ها
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile">
           <Card>
             <CardHeader>
-              <CardTitle>Profile Information</CardTitle>
-              <CardDescription>Update your personal details.</CardDescription>
+              <CardTitle>اطلاعات پروفایل</CardTitle>
+              <CardDescription>اطلاعات شخصی خود را بروزرسانی کنید.</CardDescription>
             </CardHeader>
             <CardContent>
               {userLoading ? (
@@ -162,7 +162,7 @@ export default function SellerSettingsPage() {
                 <form onSubmit={profileForm.handleSubmit(handleProfileSubmit)} className="space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name</Label>
+                      <Label htmlFor="firstName">نام</Label>
                       <Input
                         id="firstName"
                         error={profileForm.formState.errors.firstName?.message}
@@ -170,7 +170,7 @@ export default function SellerSettingsPage() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
+                      <Label htmlFor="lastName">نام خانوادگی</Label>
                       <Input
                         id="lastName"
                         error={profileForm.formState.errors.lastName?.message}
@@ -179,7 +179,7 @@ export default function SellerSettingsPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">ایمیل</Label>
                     <Input
                       id="email"
                       type="email"
@@ -188,7 +188,7 @@ export default function SellerSettingsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone</Label>
+                    <Label htmlFor="phone">تلفن</Label>
                     <Input
                       id="phone"
                       error={profileForm.formState.errors.phone?.message}
@@ -197,7 +197,7 @@ export default function SellerSettingsPage() {
                   </div>
                   <div className="flex justify-end">
                     <Button type="submit" disabled={updateProfile.isPending}>
-                      {updateProfile.isPending ? "Saving..." : "Save Changes"}
+                      {updateProfile.isPending ? "در حال ذخیره..." : "ذخیره تغییرات"}
                     </Button>
                   </div>
                 </form>
@@ -209,13 +209,13 @@ export default function SellerSettingsPage() {
         <TabsContent value="password">
           <Card>
             <CardHeader>
-              <CardTitle>Change Password</CardTitle>
-              <CardDescription>Update your account password.</CardDescription>
+              <CardTitle>تغییر رمز عبور</CardTitle>
+              <CardDescription>رمز عبور حساب خود را تغییر دهید.</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)} className="space-y-4 max-w-md">
                 <div className="space-y-2">
-                  <Label htmlFor="currentPassword">Current Password</Label>
+                  <Label htmlFor="currentPassword">رمز عبور فعلی</Label>
                   <Input
                     id="currentPassword"
                     type="password"
@@ -224,7 +224,7 @@ export default function SellerSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="newPassword">New Password</Label>
+                  <Label htmlFor="newPassword">رمز عبور جدید</Label>
                   <Input
                     id="newPassword"
                     type="password"
@@ -233,7 +233,7 @@ export default function SellerSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">Confirm Password</Label>
+                  <Label htmlFor="confirmPassword">تکرار رمز عبور</Label>
                   <Input
                     id="confirmPassword"
                     type="password"
@@ -243,7 +243,7 @@ export default function SellerSettingsPage() {
                 </div>
                 <div className="flex justify-end">
                   <Button type="submit" disabled={changePassword.isPending}>
-                    {changePassword.isPending ? "Changing..." : "Change Password"}
+                    {changePassword.isPending ? "در حال تغییر..." : "تغییر رمز عبور"}
                   </Button>
                 </div>
               </form>
@@ -254,35 +254,35 @@ export default function SellerSettingsPage() {
         <TabsContent value="business">
           <Card>
             <CardHeader>
-              <CardTitle>Business Information</CardTitle>
-              <CardDescription>Your business registration and tax details.</CardDescription>
+              <CardTitle>اطلاعات کسب‌وکار</CardTitle>
+              <CardDescription>اطلاعات ثبت کسب‌وکار و مالیات شما.</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={businessForm.handleSubmit(handleBusinessSubmit)} className="space-y-4 max-w-md">
                 <div className="space-y-2">
-                  <Label htmlFor="businessName">Business Name</Label>
-                  <Input id="businessName" placeholder="Your business name" {...businessForm.register("businessName")} />
+                  <Label htmlFor="businessName">نام کسب‌وکار</Label>
+                  <Input id="businessName" placeholder="نام کسب‌وکار شما" {...businessForm.register("businessName")} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="businessType">Business Type</Label>
-                  <Input id="businessType" placeholder="e.g. LLC, Corporation" {...businessForm.register("businessType")} />
+                  <Label htmlFor="businessType">نوع کسب‌وکار</Label>
+                  <Input id="businessType" placeholder="مثلاً: شرکت سهامی، تعاونی" {...businessForm.register("businessType")} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="registrationNumber">Registration Number</Label>
-                  <Input id="registrationNumber" placeholder="Business registration number" {...businessForm.register("registrationNumber")} />
+                  <Label htmlFor="registrationNumber">شماره ثبت</Label>
+                  <Input id="registrationNumber" placeholder="شماره ثبت کسب‌وکار" {...businessForm.register("registrationNumber")} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="taxId">Tax ID / VAT Number</Label>
-                  <Input id="taxId" placeholder="Tax identification number" {...businessForm.register("taxId")} />
+                  <Label htmlFor="taxId">شماره مالیاتی</Label>
+                  <Input id="taxId" placeholder="شماره شناسایی مالیاتی" {...businessForm.register("taxId")} />
                 </div>
                 <Separator />
                 <div className="space-y-2">
-                  <Label>Bank Account for Settlements</Label>
-                  <Input placeholder="Bank account details" />
-                  <p className="text-xs text-muted-foreground">Used for payout settlements.</p>
+                  <Label>حساب بانکی برای تسویه</Label>
+                  <Input placeholder="اطلاعات حساب بانکی" />
+                  <p className="text-xs text-muted-foreground">برای تسویه پرداخت‌ها استفاده می‌شود.</p>
                 </div>
                 <div className="flex justify-end">
-                  <Button type="submit">Save Business Info</Button>
+                  <Button type="submit">ذخیره اطلاعات کسب‌وکار</Button>
                 </div>
               </form>
             </CardContent>
@@ -292,8 +292,8 @@ export default function SellerSettingsPage() {
         <TabsContent value="notifications">
           <Card>
             <CardHeader>
-              <CardTitle>Notification Preferences</CardTitle>
-              <CardDescription>Choose what notifications you receive.</CardDescription>
+              <CardTitle>تنظیمات اعلان‌ها</CardTitle>
+              <CardDescription>اعلان‌های دریافتی خود را انتخاب کنید.</CardDescription>
             </CardHeader>
             <CardContent>
               {notifLoading ? (
@@ -308,13 +308,13 @@ export default function SellerSettingsPage() {
               ) : (
                 <div className="space-y-4">
                   {[
-                    { key: "newOrder", label: "New Order", description: "When a customer places an order" },
-                    { key: "orderStatusChange", label: "Order Status Change", description: "When an order status is updated" },
-                    { key: "newReview", label: "New Review", description: "When a customer leaves a review" },
-                    { key: "lowStock", label: "Low Stock Alert", description: "When product stock is low" },
-                    { key: "goldPriceAlert", label: "Gold Price Alert", description: "When gold price changes significantly" },
-                    { key: "settlementUpdate", label: "Settlement Update", description: "When a settlement is processed" },
-                    { key: "emailNotifications", label: "Email Notifications", description: "Receive email notifications" },
+                    { key: "newOrder", label: "سفارش جدید", description: "هنگام ثبت سفارش مشتری" },
+                    { key: "orderStatusChange", label: "تغییر وضعیت سفارش", description: "هنگام بروزرسانی وضعیت سفارش" },
+                    { key: "newReview", label: "نظر جدید", description: "هنگام ثبت نظر مشتری" },
+                    { key: "lowStock", label: "هشدار کمبود موجودی", description: "هنگام کمبود موجودی محصول" },
+                    { key: "goldPriceAlert", label: "هشدار قیمت طلا", description: "هنگام تغییر محسوس قیمت طلا" },
+                    { key: "settlementUpdate", label: "بروزرسانی تسویه", description: "هنگام پردازش تسویه" },
+                    { key: "emailNotifications", label: "اعلان‌های ایمیلی", description: "دریافت اعلان از طریق ایمیل" },
                   ].map((item) => (
                     <div key={item.key} className="flex items-center justify-between rounded-lg border p-4">
                       <div>

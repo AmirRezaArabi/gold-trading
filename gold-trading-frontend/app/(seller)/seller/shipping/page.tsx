@@ -84,23 +84,23 @@ export default function SellerShippingPage() {
   const handleSave = async () => {
     try {
       await updateZones.mutateAsync(zones);
-      toast({ title: "Shipping settings saved" });
+      toast({ title: "تنظیمات ارسال ذخیره شد" });
     } catch {
-      toast({ title: "Failed to save settings", variant: "destructive" });
+      toast({ title: "خطا در ذخیره تنظیمات", variant: "destructive" });
     }
   };
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Shipping" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "ارسال" }]} />
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Shipping Settings</h1>
-          <p className="text-muted-foreground">Configure shipping methods and rates.</p>
+          <h1 className="text-2xl font-bold tracking-tight">تنظیمات ارسال</h1>
+          <p className="text-muted-foreground">پیکربندی روش‌ها و نرخ‌های ارسال.</p>
         </div>
         <Button onClick={handleSave} disabled={updateZones.isPending || isLoading}>
-          {updateZones.isPending ? "Saving..." : "Save Changes"}
+          {updateZones.isPending ? "در حال ذخیره..." : "ذخیره تغییرات"}
         </Button>
       </div>
 
@@ -125,32 +125,32 @@ export default function SellerShippingPage() {
                   <div>
                     <CardTitle className="text-base">{zone.name}</CardTitle>
                     <CardDescription>
-                      {zone.methods.length} shipping method{zone.methods.length !== 1 ? "s" : ""}
+                      {zone.methods.length} روش ارسال
                     </CardDescription>
                   </div>
                   <Dialog open={dialogOpen && editingZone?.id === zone.id} onOpenChange={setDialogOpen}>
                     <DialogTrigger asChild>
                       <Button variant="outline" size="sm" onClick={() => { setEditingZone(zone); setDialogOpen(true); }}>
-                        <Plus className="mr-1 h-4 w-4" /> Add Method
+                        <Plus className="mr-1 h-4 w-4" /> افزودن روش
                       </Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Add Shipping Method</DialogTitle>
-                        <DialogDescription>Add a new method to {zone.name}</DialogDescription>
+                        <DialogTitle>افزودن روش ارسال</DialogTitle>
+                        <DialogDescription>افزودن روش جدید به {zone.name}</DialogDescription>
                       </DialogHeader>
                       <div className="space-y-4">
                         <div className="space-y-2">
-                          <Label>Method Name</Label>
+                          <Label>نام روش</Label>
                           <Input
-                            placeholder="e.g. Standard Shipping"
+                            placeholder="مثلاً: ارسال استاندارد"
                             value={newMethodName}
                             onChange={(e) => setNewMethodName(e.target.value)}
                           />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-2">
-                            <Label>Price ($)</Label>
+                            <Label>قیمت ($)</Label>
                             <Input
                               type="number"
                               step="0.01"
@@ -160,7 +160,7 @@ export default function SellerShippingPage() {
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label>Est. Days</Label>
+                            <Label>روز تقریبی</Label>
                             <Input
                               type="number"
                               min={1}
@@ -171,9 +171,9 @@ export default function SellerShippingPage() {
                         </div>
                       </div>
                       <DialogFooter>
-                        <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+                        <Button variant="outline" onClick={() => setDialogOpen(false)}>لغو</Button>
                         <Button onClick={() => handleAddMethod(zone.id)} disabled={!newMethodName.trim()}>
-                          Add Method
+                          افزودن روش
                         </Button>
                       </DialogFooter>
                     </DialogContent>
@@ -182,7 +182,7 @@ export default function SellerShippingPage() {
               </CardHeader>
               <CardContent>
                 {zone.methods.length === 0 ? (
-                  <p className="text-sm text-muted-foreground py-4">No shipping methods configured.</p>
+                  <p className="text-sm text-muted-foreground py-4">روش ارسالی پیکربندی نشده.</p>
                 ) : (
                   <div className="space-y-2">
                     {zone.methods.map((method) => (
@@ -201,7 +201,7 @@ export default function SellerShippingPage() {
                         </div>
                         <div className="flex items-center gap-2">
                           <Badge variant={method.isActive ? "success" : "secondary"} className="text-xs">
-                            {method.isActive ? "Active" : "Inactive"}
+                             {method.isActive ? "فعال" : "غیرفعال"}
                           </Badge>
                           <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleToggleMethod(zone.id, method.id)}>
                             <CheckCircle className="h-4 w-4" />

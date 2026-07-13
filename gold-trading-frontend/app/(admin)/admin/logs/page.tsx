@@ -89,28 +89,28 @@ const actionTypeConfig: Record<
   { label: string; color: string; icon: React.ElementType }
 > = {
   create: {
-    label: "Created",
+    label: "ایجاد شده",
     color: "bg-emerald-100 text-emerald-800",
     icon: CheckCircle,
   },
-  read: { label: "Viewed", color: "bg-blue-100 text-blue-800", icon: Eye },
+  read: { label: "مشاهده شده", color: "bg-blue-100 text-blue-800", icon: Eye },
   update: {
-    label: "Updated",
+    label: "بروزرسانی شده",
     color: "bg-amber-100 text-amber-800",
     icon: Edit,
   },
   delete: {
-    label: "Deleted",
+    label: "حذف شده",
     color: "bg-red-100 text-red-800",
     icon: Trash2,
   },
   auth: {
-    label: "Auth",
+    label: "احراز هویت",
     color: "bg-purple-100 text-purple-800",
     icon: LogIn,
   },
   system: {
-    label: "System",
+    label: "سیستم",
     color: "bg-gray-100 text-gray-800",
     icon: Settings,
   },
@@ -137,11 +137,11 @@ const mockLogs: AuditLog[] = [
     userId: "admin-1",
     userName: "Admin User",
     userRole: "super_admin",
-    action: "Updated gold price",
+    action: "قیمت طلا بروزرسانی شد",
     actionType: "update",
     resource: "gold",
     resourceId: "price-1",
-    details: "Changed buy price from $68.00 to $68.50 per gram",
+    details: "قیمت خرید از $68.00 به $68.50 در هر گرم تغییر کرد",
     ipAddress: "192.168.1.100",
   },
   {
@@ -150,11 +150,11 @@ const mockLogs: AuditLog[] = [
     userId: "admin-2",
     userName: "Jane Admin",
     userRole: "admin",
-    action: "Verified seller",
+    action: "فروشنده تایید شد",
     actionType: "update",
     resource: "seller",
     resourceId: "seller-5",
-    details: "Verified seller account for Bullion Direct",
+    details: "حساب فروشنده برای Bullion Direct تایید شد",
     ipAddress: "192.168.1.101",
   },
   {
@@ -163,11 +163,11 @@ const mockLogs: AuditLog[] = [
     userId: "user-123",
     userName: "John Customer",
     userRole: "customer",
-    action: "Placed order",
+    action: "سفارش ثبت شد",
     actionType: "create",
     resource: "order",
     resourceId: "ORD-2024-156",
-    details: "Order placed for 3 items totaling $2,450.00",
+    details: "سفارش برای ۳ آیتم با مجموع $2,450.00 ثبت شد",
     ipAddress: "10.0.0.50",
   },
   {
@@ -176,10 +176,10 @@ const mockLogs: AuditLog[] = [
     userId: "admin-1",
     userName: "Admin User",
     userRole: "super_admin",
-    action: "Updated platform settings",
+    action: "تنظیمات پلتفرم بروزرسانی شد",
     actionType: "update",
     resource: "settings",
-    details: "Changed tax rate from 14% to 15%",
+    details: "نرخ مالیات از ۱۴٪ به ۱۵٪ تغییر کرد",
     ipAddress: "192.168.1.100",
   },
   {
@@ -188,11 +188,11 @@ const mockLogs: AuditLog[] = [
     userId: "seller-1",
     userName: "Gold Store Owner",
     userRole: "seller",
-    action: "Added new product",
+    action: "محصول جدید اضافه شد",
     actionType: "create",
     resource: "product",
     resourceId: "prod-456",
-    details: "Added product: 24K Gold Bar 100g",
+    details: "محصول اضافه شد: سکه طلا ۲۴ عیار ۱۰۰ گرم",
     ipAddress: "10.0.0.75",
   },
   {
@@ -201,11 +201,11 @@ const mockLogs: AuditLog[] = [
     userId: "admin-2",
     userName: "Jane Admin",
     userRole: "admin",
-    action: "Processed refund",
+    action: "بازپرداخت پردازش شد",
     actionType: "update",
     resource: "payment",
     resourceId: "pay-789",
-    details: "Refunded $500.00 for order ORD-2024-142",
+    details: "$500.00 برای سفارش ORD-2024-142 بازپرداخت شد",
     ipAddress: "192.168.1.101",
   },
   {
@@ -214,10 +214,10 @@ const mockLogs: AuditLog[] = [
     userId: "system",
     userName: "System",
     userRole: "system",
-    action: "Gold price auto-update",
+    action: "بروزرسانی خودکار قیمت طلا",
     actionType: "system",
     resource: "gold",
-    details: "Auto-updated gold price via API feed",
+    details: "قیمت طلا به‌صورت خودکار از طریق فید API بروزرسانی شد",
     ipAddress: "127.0.0.1",
   },
   {
@@ -226,11 +226,11 @@ const mockLogs: AuditLog[] = [
     userId: "admin-1",
     userName: "Admin User",
     userRole: "super_admin",
-    action: "Created coupon",
+    action: "کوپن ایجاد شد",
     actionType: "create",
     resource: "coupon",
     resourceId: "coupon-10",
-    details: "Created coupon SPRING15: 15% off spring collection",
+    details: "کوپن SPRING15 ایجاد شد: ۱۵٪ تخفیف مجموعه بهار",
     ipAddress: "192.168.1.100",
   },
   {
@@ -239,10 +239,10 @@ const mockLogs: AuditLog[] = [
     userId: "user-456",
     userName: "Sarah Buyer",
     userRole: "customer",
-    action: "Logged in",
+    action: "ورود انجام شد",
     actionType: "auth",
     resource: "auth",
-    details: "Successful login via email/password",
+    details: "ورود موفق از طریق ایمیل/رمز عبور",
     ipAddress: "10.0.0.120",
   },
   {
@@ -251,11 +251,11 @@ const mockLogs: AuditLog[] = [
     userId: "admin-1",
     userName: "Admin User",
     userRole: "super_admin",
-    action: "Deactivated user",
+    action: "کاربر غیرفعال شد",
     actionType: "delete",
     resource: "user",
     resourceId: "user-789",
-    details: "Deactivated user account for policy violation",
+    details: "حساب کاربری به دلیل نقض سیاست غیرفعال شد",
     ipAddress: "192.168.1.100",
   },
 ];
@@ -298,26 +298,26 @@ export default function AdminLogsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Audit Logs</h1>
+          <h1 className="text-2xl font-bold">گزارش‌های بازبینی</h1>
           <p className="text-muted-foreground">
-            Track all platform activities and changes.
+            پیگیری تمام فعالیت‌ها و تغییرات پلتفرم.
           </p>
         </div>
         <Button
           variant="outline"
-          onClick={() => toast({ title: "Audit logs exported" })}
+          onClick={() => toast({ title: "گزارش‌ها خروجی گرفته شد" })}
         >
           <Download className="mr-2 h-4 w-4" />
-          Export Logs
+          خروجی گزارش‌ها
         </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         {[
-          { label: "Total Events", value: meta.totalItems, icon: ScrollText },
-          { label: "Today", value: 42, icon: CheckCircle },
-          { label: "Auth Events", value: 18, icon: LogIn },
-          { label: "System Events", value: 7, icon: Settings },
+          { label: "تعداد رویدادها", value: meta.totalItems, icon: ScrollText },
+          { label: "امروز", value: 42, icon: CheckCircle },
+          { label: "رویدادهای احراز هویت", value: 18, icon: LogIn },
+          { label: "رویدادهای سیستم", value: 7, icon: Settings },
         ].map((stat) => (
           <Card key={stat.label}>
             <CardContent className="p-4">
@@ -337,16 +337,16 @@ export default function AdminLogsPage() {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Activity Log</CardTitle>
+              <CardTitle>گزارش فعالیت‌ها</CardTitle>
               <CardDescription>
-                Chronological list of all platform events
+                لیست زمانی تمام رویدادهای پلتفرم
               </CardDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative">
                 <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search logs..."
+                  placeholder="جستجوی گزارش‌ها..."
                   className="pl-9 sm:w-64"
                   value={search}
                   onChange={(e) => {
@@ -364,15 +364,15 @@ export default function AdminLogsPage() {
               >
                 <SelectTrigger className="w-full sm:w-32">
                   <Filter className="mr-2 h-4 w-4" />
-                  <SelectValue placeholder="Action" />
+                  <SelectValue placeholder="عمل" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Actions</SelectItem>
-                  <SelectItem value="create">Created</SelectItem>
-                  <SelectItem value="update">Updated</SelectItem>
-                  <SelectItem value="delete">Deleted</SelectItem>
-                  <SelectItem value="auth">Auth</SelectItem>
-                  <SelectItem value="system">System</SelectItem>
+                  <SelectItem value="all">همه عملیات</SelectItem>
+                  <SelectItem value="create">ایجاد شده</SelectItem>
+                  <SelectItem value="update">بروزرسانی شده</SelectItem>
+                  <SelectItem value="delete">حذف شده</SelectItem>
+                  <SelectItem value="auth">احراز هویت</SelectItem>
+                  <SelectItem value="system">سیستم</SelectItem>
                 </SelectContent>
               </Select>
               <Select
@@ -383,19 +383,19 @@ export default function AdminLogsPage() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-36">
-                  <SelectValue placeholder="Resource" />
+                  <SelectValue placeholder="منبع" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Resources</SelectItem>
-                  <SelectItem value="user">Users</SelectItem>
-                  <SelectItem value="order">Orders</SelectItem>
-                  <SelectItem value="product">Products</SelectItem>
-                  <SelectItem value="gold">Gold</SelectItem>
-                  <SelectItem value="payment">Payments</SelectItem>
-                  <SelectItem value="seller">Sellers</SelectItem>
-                  <SelectItem value="coupon">Coupons</SelectItem>
-                  <SelectItem value="settings">Settings</SelectItem>
-                  <SelectItem value="auth">Auth</SelectItem>
+                  <SelectItem value="all">همه منابع</SelectItem>
+                  <SelectItem value="user">کاربران</SelectItem>
+                  <SelectItem value="order">سفارشات</SelectItem>
+                  <SelectItem value="product">محصولات</SelectItem>
+                  <SelectItem value="gold">طلا</SelectItem>
+                  <SelectItem value="payment">پرداخت‌ها</SelectItem>
+                  <SelectItem value="seller">فروشندگان</SelectItem>
+                  <SelectItem value="coupon">کوپن‌ها</SelectItem>
+                  <SelectItem value="settings">تنظیمات</SelectItem>
+                  <SelectItem value="auth">احراز هویت</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -412,8 +412,7 @@ export default function AdminLogsPage() {
             <div className="space-y-2">
               {logs.map((log) => {
                 const cfg =
-                  actionTypeConfig[log.actionType] ||
-                  actionTypeConfig.system;
+                  actionTypeConfig[log.actionType] || actionTypeConfig.system;
                 const ResourceIcon =
                   resourceIcons[log.resource] || ScrollText;
                 const isExpanded = expandedLog === log.id;
@@ -463,7 +462,7 @@ export default function AdminLogsPage() {
                           <span>{log.userName}</span>
                           <span>·</span>
                           <span>
-                            {new Date(log.timestamp).toLocaleString()}
+                            {new Date(log.timestamp).toLocaleString("fa-IR")}
                           </span>
                           <span>·</span>
                           <span>{log.ipAddress}</span>
@@ -476,19 +475,19 @@ export default function AdminLogsPage() {
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           <div>
                             <p className="text-xs text-muted-foreground">
-                              Event ID
+                              شناسه رویداد
                             </p>
                             <p className="text-sm font-mono">{log.id}</p>
                           </div>
                           <div>
                             <p className="text-xs text-muted-foreground">
-                              User ID
+                              شناسه کاربر
                             </p>
                             <p className="text-sm font-mono">{log.userId}</p>
                           </div>
                           <div>
                             <p className="text-xs text-muted-foreground">
-                              User Role
+                              نقش کاربر
                             </p>
                             <Badge variant="outline" className="capitalize text-xs">
                               {log.userRole}
@@ -497,7 +496,7 @@ export default function AdminLogsPage() {
                           {log.resourceId && (
                             <div>
                               <p className="text-xs text-muted-foreground">
-                                Resource ID
+                                شناسه منبع
                               </p>
                               <p className="text-sm font-mono">
                                 {log.resourceId}
@@ -506,14 +505,14 @@ export default function AdminLogsPage() {
                           )}
                           <div className="sm:col-span-2">
                             <p className="text-xs text-muted-foreground">
-                              Details
+                              جزئیات
                             </p>
                             <p className="text-sm">{log.details}</p>
                           </div>
                           {log.userAgent && (
                             <div className="sm:col-span-2">
                               <p className="text-xs text-muted-foreground">
-                                User Agent
+                                مرورگر کاربر
                               </p>
                               <p className="text-xs font-mono break-all">
                                 {log.userAgent}

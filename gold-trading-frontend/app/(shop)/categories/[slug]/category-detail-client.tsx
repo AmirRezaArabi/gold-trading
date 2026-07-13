@@ -64,7 +64,7 @@ function CategoryContent({ category }: CategoryDetailClientProps) {
     <div className="container mx-auto px-4 py-6">
       <Breadcrumb
         items={[
-          { label: "Categories", href: "/categories" },
+          { label: "دسته‌بندی‌ها", href: "/categories" },
           { label: category.name },
         ]}
       />
@@ -92,18 +92,18 @@ function CategoryContent({ category }: CategoryDetailClientProps) {
 
       <div className="mt-6 flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
-          {productsData?.meta?.totalItems || 0} products
+          {productsData?.meta?.totalItems || 0} محصول
         </p>
         <Select value={currentSort} onValueChange={handleSortChange}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Sort by" />
+            <SelectValue placeholder="مرتب‌سازی" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="newest">Newest</SelectItem>
-            <SelectItem value="price_asc">Price: Low to High</SelectItem>
-            <SelectItem value="price_desc">Price: High to Low</SelectItem>
-            <SelectItem value="popular">Most Popular</SelectItem>
-            <SelectItem value="rating">Best Rating</SelectItem>
+            <SelectItem value="newest">جدیدترین</SelectItem>
+            <SelectItem value="price_asc">قیمت: کم به زیاد</SelectItem>
+            <SelectItem value="price_desc">قیمت: زیاد به کم</SelectItem>
+            <SelectItem value="popular">محبوب‌ترین</SelectItem>
+            <SelectItem value="rating">بهترین امتیاز</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -125,7 +125,7 @@ function CategoryContent({ category }: CategoryDetailClientProps) {
         ) : (
           <ProductGrid
             products={productsData?.data || []}
-            emptyMessage={`No products in ${category.name} yet.`}
+            emptyMessage={`هنوز محصولی در ${category.name} موجود نیست.`}
           />
         )}
 

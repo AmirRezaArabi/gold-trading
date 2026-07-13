@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OtpPageClient } from "./otp-page-client";
 
 export const metadata: Metadata = {
-  title: "Verify Email",
+  title: "تایید ایمیل",
 };
 
 export default function VerifyOtpPage() {

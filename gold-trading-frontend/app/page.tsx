@@ -38,43 +38,43 @@ const stagger = {
 const features = [
   {
     icon: Shield,
-    title: "Verified Sellers",
-    description: "Every seller is verified for authenticity and trustworthiness.",
+    title: "فروشندگان تایید شده",
+    description: "هر فروشنده از نظر اصالت و قابل اعتماد بودن تایید شده است.",
   },
   {
     icon: TrendingUp,
-    title: "Live Gold Prices",
-    description: "Real-time gold prices updated every 30 seconds.",
+    title: "قیمت لحظه‌ای طلا",
+    description: "قیمت طلا به صورت زنده و هر ۳۰ ثانیه به‌روزرسانی می‌شود.",
   },
   {
     icon: Truck,
-    title: "Insured Shipping",
-    description: "All shipments are fully insured and tracked.",
+    title: "ارسال بیمه شده",
+    description: "تمام مرسوله‌ها به طور کامل بیمه و ردیابی می‌شوند.",
   },
   {
     icon: Zap,
-    title: "Instant Trading",
-    description: "Buy and sell gold instantly with competitive rates.",
+    title: "معامله فوری",
+    description: "خرید و فروش طلا فوراً با نرخ‌های رقابتی انجام می‌شود.",
   },
 ];
 
 const testimonials = [
   {
-    name: "Sarah M.",
-    role: "Gold Investor",
-    content: "Best platform for gold trading. The live prices and secure transactions give me confidence.",
+    name: "سارا م.",
+    role: "سرمایه‌گذار طلا",
+    content: "بهترین پلتفرم برای معامله طلا. قیمت‌های زنده و تراکنش‌های امن به من اعتماد می‌دهد.",
     rating: 5,
   },
   {
-    name: "Ahmad K.",
-    role: "Jewelry Collector",
-    content: "Amazing selection of verified gold jewelry. The authenticity guarantee is invaluable.",
+    name: "احمد ک.",
+    role: "جمع‌کننده جواهرات",
+    content: "انتخاب شگفت‌انگیزی از جواهرات طلای تایید شده. تضمین اصالت بی‌ارزش است.",
     rating: 5,
   },
   {
-    name: "Maria L.",
-    role: "First-time Buyer",
-    content: "So easy to get started! The step-by-step guide and customer support were fantastic.",
+    name: "مریم ل.",
+    role: "خریدار اولین بار",
+    content: "شروع بسیار آسان بود! راهنمای گام به گام و پشتیبانی مشتری عالی بود.",
     rating: 5,
   },
 ];
@@ -101,22 +101,23 @@ export default function HomePage() {
             >
               <motion.div variants={fadeInUp}>
                 <Badge variant="gold" className="mb-4">
-                  Trusted by 50,000+ traders
+                  مورد اعتماد بیش از ۵۰,۰۰۰ معامله‌گر
                 </Badge>
               </motion.div>
               <motion.h1
                 variants={fadeInUp}
                 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
               >
-                Trade Gold with{" "}
-                <span className="text-primary">Confidence</span>
+                با اعتماد کامل
+                {" "}
+                <span className="text-primary">طلا معامله کنید</span>
               </motion.h1>
               <motion.p
                 variants={fadeInUp}
                 className="mt-6 text-lg text-muted-foreground sm:text-xl"
               >
-                The premium marketplace for gold products. Buy, sell, and invest
-                in gold with verified sellers and secure transactions.
+                بازار ممتاز محصولات طلا. خرید، فروش و سرمایه‌گذاری در طلا
+                با فروشندگان تایید شده و تراکنش‌های امن.
               </motion.p>
               <motion.div
                 variants={fadeInUp}
@@ -124,12 +125,12 @@ export default function HomePage() {
               >
                 <Button size="lg" asChild>
                   <Link href="/categories">
-                    Explore Products
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    مشاهده محصولات
+                    <ArrowRight className="mr-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <Link href="/gold">View Gold Prices</Link>
+                  <Link href="/gold">مشاهده قیمت طلا</Link>
                 </Button>
               </motion.div>
               <motion.div
@@ -138,15 +139,15 @@ export default function HomePage() {
               >
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-primary" />
-                  <span>Verified Sellers</span>
+                  <span>فروشندگان تایید شده</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-primary" />
-                  <span>Secure Payments</span>
+                  <span>پرداخت‌های امن</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-primary" />
-                  <span>Insured Shipping</span>
+                  <span>ارسال بیمه شده</span>
                 </div>
               </motion.div>
             </motion.div>
@@ -159,25 +160,25 @@ export default function HomePage() {
             <div className="container mx-auto px-4 py-8">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <div className="text-center">
-                  <p className="text-sm text-muted-foreground">Gold Buy Price</p>
+                  <p className="text-sm text-muted-foreground">قیمت خرید طلا</p>
                   <p className="text-2xl font-bold text-primary">
                     ${goldPriceData.data.buyPrice.toFixed(2)}
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="text-sm text-muted-foreground">Gold Sell Price</p>
+                  <p className="text-sm text-muted-foreground">قیمت فروش طلا</p>
                   <p className="text-2xl font-bold text-primary">
                     ${goldPriceData.data.sellPrice.toFixed(2)}
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="text-sm text-muted-foreground">24h High</p>
+                  <p className="text-sm text-muted-foreground">بالاترین ۲۴ ساعته</p>
                   <p className="text-2xl font-bold">
                     ${goldPriceData.data.high24h.toFixed(2)}
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="text-sm text-muted-foreground">24h Low</p>
+                  <p className="text-sm text-muted-foreground">پایین‌ترین ۲۴ ساعته</p>
                   <p className="text-2xl font-bold">
                     ${goldPriceData.data.low24h.toFixed(2)}
                   </p>
@@ -193,17 +194,17 @@ export default function HomePage() {
             <div className="container mx-auto px-4">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <h2 className="text-2xl font-bold">Browse Categories</h2>
-                  <p className="text-muted-foreground mt-1">
-                    Find exactly what you&apos;re looking for
-                  </p>
-                </div>
-                <Button variant="outline" asChild>
-                  <Link href="/categories">
-                    View All
-                    <ChevronRight className="ml-1 h-4 w-4" />
-                  </Link>
-                </Button>
+                <h2 className="text-2xl font-bold">دسته‌بندی‌ها</h2>
+                <p className="text-muted-foreground mt-1">
+                  دقیقاً آنچه را که جستجو می‌کنید پیدا کنید
+                </p>
+              </div>
+              <Button variant="outline" asChild>
+                <Link href="/categories">
+                  مشاهده همه
+                  <ChevronRight className="ml-1 h-4 w-4" />
+                </Link>
+              </Button>
               </div>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
                 {categoriesData.data.slice(0, 6).map((category) => (
@@ -223,7 +224,7 @@ export default function HomePage() {
                       <h3 className="text-sm font-medium">{category.name}</h3>
                       {category.productCount !== undefined && (
                         <p className="text-xs text-muted-foreground">
-                          {category.productCount} products
+                          {category.productCount} محصول
                         </p>
                       )}
                     </div>
@@ -239,14 +240,14 @@ export default function HomePage() {
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h2 className="text-2xl font-bold">Featured Products</h2>
+                <h2 className="text-2xl font-bold">محصولات ویژه</h2>
                 <p className="text-muted-foreground mt-1">
-                  Handpicked premium gold products
+                  محصولات طلای ممتاز گلچین شده
                 </p>
               </div>
               <Button variant="outline" asChild>
                 <Link href="/products">
-                  View All
+                  مشاهده همه
                   <ChevronRight className="ml-1 h-4 w-4" />
                 </Link>
               </Button>
@@ -272,7 +273,7 @@ export default function HomePage() {
               </div>
             ) : (
               <div className="text-center py-12 text-muted-foreground">
-                <p>No featured products available</p>
+                <p>محصول ویژه‌ای موجود نیست</p>
               </div>
             )}
           </div>
@@ -282,9 +283,9 @@ export default function HomePage() {
         <section className="py-16">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-2xl font-bold">How It Works</h2>
+              <h2 className="text-2xl font-bold">چگونه کار می‌کند</h2>
               <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-                Start trading gold in three simple steps
+                در سه مرحله ساده معامله طلا را شروع کنید
               </p>
             </div>
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -292,27 +293,27 @@ export default function HomePage() {
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
                   1
                 </div>
-                <h3 className="text-lg font-semibold mb-2">Create Account</h3>
+                <h3 className="text-lg font-semibold mb-2">ایجاد حساب کاربری</h3>
                 <p className="text-sm text-muted-foreground">
-                  Sign up in seconds with your email. Verify your identity for secure trading.
+                  در چند ثانیه با ایمیل خود ثبت‌نام کنید. هویت خود را برای معامله امن تایید کنید.
                 </p>
               </div>
               <div className="text-center">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
                   2
                 </div>
-                <h3 className="text-lg font-semibold mb-2">Fund Your Wallet</h3>
+                <h3 className="text-lg font-semibold mb-2">شارژ کیف پول</h3>
                 <p className="text-sm text-muted-foreground">
-                  Add funds via card, bank transfer, or buy gold directly.
+                  از طریق کارت، انتقال بانکی یا خرید مستقیم طلا حساب خود را شارژ کنید.
                 </p>
               </div>
               <div className="text-center">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
                   3
                 </div>
-                <h3 className="text-lg font-semibold mb-2">Start Trading</h3>
+                <h3 className="text-lg font-semibold mb-2">شروع معامله</h3>
                 <p className="text-sm text-muted-foreground">
-                  Browse verified sellers, buy gold, or list your own products.
+                  فروشندگان تایید شده را مرور کنید، طلا بخرید یا محصولات خود را لیست کنید.
                 </p>
               </div>
             </div>
@@ -347,9 +348,9 @@ export default function HomePage() {
         <section className="py-16">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-2xl font-bold">What Our Users Say</h2>
+              <h2 className="text-2xl font-bold">نظرات کاربران</h2>
               <p className="text-muted-foreground mt-2">
-                Trusted by thousands of gold traders worldwide
+                مورد اعتماد هزاران معامله‌گر طلا در سراسر جهان
               </p>
             </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -382,10 +383,10 @@ export default function HomePage() {
         <section className="py-16 bg-primary text-primary-foreground">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-2xl font-bold">Stay Updated</h2>
+              <h2 className="text-2xl font-bold">به‌روز باشید</h2>
               <p className="mt-2 opacity-90">
-                Get the latest gold prices, deals, and market insights delivered
-                to your inbox.
+                آخرین قیمت‌های طلا، پیشنهادات ویژه و بینش بازار را
+                در ایمیل خود دریافت کنید.
               </p>
               <form
                 className="mt-6 flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
@@ -393,15 +394,15 @@ export default function HomePage() {
               >
                 <input
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder="ایمیل خود را وارد کنید"
                   className="flex-1 rounded-md bg-white/10 px-4 py-2.5 text-sm placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white/50"
                 />
                 <Button variant="secondary" type="submit">
-                  Subscribe
+                  عضویت
                 </Button>
               </form>
               <p className="mt-3 text-xs opacity-70">
-                No spam. Unsubscribe anytime.
+                بدون اسپم. در هر زمان لغو عضویت کنید.
               </p>
             </div>
           </div>

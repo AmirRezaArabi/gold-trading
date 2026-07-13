@@ -62,18 +62,18 @@ export default function WalletPage() {
   const handleDeposit = async () => {
     const amount = parseFloat(depositAmount);
     if (isNaN(amount) || amount <= 0) {
-      toast({ title: "Please enter a valid amount", variant: "destructive" });
+      toast({ title: "لطفاً مبلغ معتبر وارد کنید", variant: "destructive" });
       return;
     }
     try {
       await deposit.mutateAsync({ amount, paymentMethod: depositMethod });
-      toast({ title: "Deposit successful" });
+      toast({ title: "واریز با موفقیت انجام شد" });
       setDepositOpen(false);
       setDepositAmount("");
     } catch (err) {
       toast({
-        title: "Deposit failed",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در واریز",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -82,23 +82,23 @@ export default function WalletPage() {
   const handleWithdraw = async () => {
     const amount = parseFloat(withdrawAmount);
     if (isNaN(amount) || amount <= 0) {
-      toast({ title: "Please enter a valid amount", variant: "destructive" });
+      toast({ title: "لطفاً مبلغ معتبر وارد کنید", variant: "destructive" });
       return;
     }
     if (!bankAccountId.trim()) {
-      toast({ title: "Please enter a bank account ID", variant: "destructive" });
+      toast({ title: "لطفاً شناسه حساب بانکی را وارد کنید", variant: "destructive" });
       return;
     }
     try {
       await withdraw.mutateAsync({ amount, bankAccountId: bankAccountId.trim() });
-      toast({ title: "Withdrawal submitted" });
+      toast({ title: "برداشت ثبت شد" });
       setWithdrawOpen(false);
       setWithdrawAmount("");
       setBankAccountId("");
     } catch (err) {
       toast({
-        title: "Withdrawal failed",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در برداشت",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -110,9 +110,9 @@ export default function WalletPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Wallet</h1>
+        <h1 className="text-2xl font-bold tracking-tight">کیف پول</h1>
         <p className="text-muted-foreground">
-          Manage your wallet balance and transactions.
+          مدیریت موجودی و تراکنش‌های کیف پول.
         </p>
       </div>
 
@@ -121,7 +121,7 @@ export default function WalletPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground">
-                Available Balance
+                موجودی در دسترس
               </p>
               {walletLoading ? (
                 <Skeleton className="mt-2 h-10 w-48" />
@@ -132,14 +132,14 @@ export default function WalletPage() {
               )}
               {!walletLoading && wallet?.pendingBalance !== undefined && wallet.pendingBalance > 0 && (
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Pending: {formatPrice(wallet.pendingBalance, wallet.currency)}
+                  در انتظار: {formatPrice(wallet.pendingBalance, wallet.currency)}
                 </p>
               )}
             </div>
             <div className="flex gap-3">
               <Button onClick={() => setDepositOpen(true)}>
                 <ArrowDownToLine className="mr-2 h-4 w-4" />
-                Deposit
+                واریز
               </Button>
               <Button
                 variant="outline"
@@ -147,7 +147,7 @@ export default function WalletPage() {
                 disabled={(wallet?.balance ?? 0) <= 0}
               >
                 <ArrowUpFromLine className="mr-2 h-4 w-4" />
-                Withdraw
+                برداشت
               </Button>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function WalletPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Transaction History</CardTitle>
+          <CardTitle className="text-base">تاریخچه تراکنش‌ها</CardTitle>
         </CardHeader>
         <CardContent>
           {txLoading ? (
@@ -175,8 +175,8 @@ export default function WalletPage() {
           ) : transactions.length === 0 ? (
             <EmptyState
               icon={<Wallet className="h-12 w-12" />}
-              title="No transactions yet"
-              description="Your transaction history will appear here."
+              title="هنوز تراکنشی ثبت نشده"
+              description="تاریخچه تراکنش‌های شما اینجا نمایش داده می‌شود."
             />
           ) : (
             <>
@@ -213,7 +213,7 @@ export default function WalletPage() {
                           {tx.description}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          {new Date(tx.createdAt).toLocaleDateString("en-US", {
+                          {new Date(tx.createdAt).toLocaleDateString("fa-IR", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
@@ -234,7 +234,7 @@ export default function WalletPage() {
                           {formatPrice(tx.amount)}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Bal: {formatPrice(tx.balance)}
+                          موجودی: {formatPrice(tx.balance)}
                         </p>
                       </div>
                     </div>
@@ -258,14 +258,14 @@ export default function WalletPage() {
       <Dialog open={depositOpen} onOpenChange={setDepositOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Deposit Funds</DialogTitle>
+            <DialogTitle>واریز وجه</DialogTitle>
             <DialogDescription>
-              Add funds to your wallet.
+              افزودن وجه به کیف پول.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="deposit-amount">Amount</Label>
+              <Label htmlFor="deposit-amount">مبلغ</Label>
               <Input
                 id="deposit-amount"
                 type="number"
@@ -277,25 +277,25 @@ export default function WalletPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Payment Method</Label>
+              <Label>روش پرداخت</Label>
               <Select value={depositMethod} onValueChange={setDepositMethod}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="credit_card">Credit Card</SelectItem>
-                  <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
-                  <SelectItem value="paypal">PayPal</SelectItem>
+                  <SelectItem value="credit_card">کارت اعتباری</SelectItem>
+                  <SelectItem value="bank_transfer">انتقال بانکی</SelectItem>
+                  <SelectItem value="paypal">پی‌پال</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDepositOpen(false)}>
-              Cancel
+              لغو
             </Button>
             <Button onClick={handleDeposit} disabled={deposit.isPending}>
-              {deposit.isPending ? "Processing..." : "Deposit"}
+              {deposit.isPending ? "در حال واریز..." : "واریز"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -304,14 +304,14 @@ export default function WalletPage() {
       <Dialog open={withdrawOpen} onOpenChange={setWithdrawOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Withdraw Funds</DialogTitle>
+            <DialogTitle>برداشت وجه</DialogTitle>
             <DialogDescription>
-              Withdraw funds from your wallet to your bank account.
+              برداشت وجه از کیف پول به حساب بانکی.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="withdraw-amount">Amount</Label>
+              <Label htmlFor="withdraw-amount">مبلغ</Label>
               <Input
                 id="withdraw-amount"
                 type="number"
@@ -323,14 +323,14 @@ export default function WalletPage() {
                 onChange={(e) => setWithdrawAmount(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                Available: {formatPrice(wallet?.balance ?? 0)}
+                در دسترس: {formatPrice(wallet?.balance ?? 0)}
               </p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="bank-account">Bank Account ID</Label>
+              <Label htmlFor="bank-account">شناسه حساب بانکی</Label>
               <Input
                 id="bank-account"
-                placeholder="Enter your bank account ID"
+                placeholder="شناسه حساب بانکی خود را وارد کنید"
                 value={bankAccountId}
                 onChange={(e) => setBankAccountId(e.target.value)}
               />
@@ -338,10 +338,10 @@ export default function WalletPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setWithdrawOpen(false)}>
-              Cancel
+              لغو
             </Button>
             <Button onClick={handleWithdraw} disabled={withdraw.isPending}>
-              {withdraw.isPending ? "Processing..." : "Withdraw"}
+              {withdraw.isPending ? "در حال برداشت..." : "برداشت"}
             </Button>
           </DialogFooter>
         </DialogContent>

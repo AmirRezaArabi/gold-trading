@@ -49,41 +49,41 @@ const mockSalesData = {
   revenueGrowth: 18.7,
   orderGrowth: 23.1,
   topCategories: [
-    { name: "Gold Bars", revenue: 198500, orders: 312, percent: 40.6 },
-    { name: "Gold Coins", revenue: 124200, orders: 289, percent: 25.4 },
-    { name: "Gold Jewelry", revenue: 98750, orders: 421, percent: 20.2 },
-    { name: "Gold Accessories", revenue: 42000, orders: 145, percent: 8.6 },
-    { name: "Other", revenue: 25800, orders: 76, percent: 5.3 },
+    { name: "سبائک طلا", revenue: 198500, orders: 312, percent: 40.6 },
+    { name: "سکه‌های طلا", revenue: 124200, orders: 289, percent: 25.4 },
+    { name: "جواهرات طلا", revenue: 98750, orders: 421, percent: 20.2 },
+    { name: "اکسسوری‌های طلا", revenue: 42000, orders: 145, percent: 8.6 },
+    { name: "سایر", revenue: 25800, orders: 76, percent: 5.3 },
   ],
   topStores: [
-    { name: "Bullion Direct", revenue: 89200, orders: 156, rating: 4.8 },
-    { name: "Gold Heaven", revenue: 76500, orders: 134, rating: 4.6 },
-    { name: "Royal Gold Store", revenue: 65800, orders: 112, rating: 4.7 },
-    { name: "Precious Metals Co", revenue: 54200, orders: 98, rating: 4.5 },
-    { name: "City Gold Dealers", revenue: 43100, orders: 87, rating: 4.4 },
+    { name: "بولین دایرکت", revenue: 89200, orders: 156, rating: 4.8 },
+    { name: "گولد هون", revenue: 76500, orders: 134, rating: 4.6 },
+    { name: "رویال گولد استور", revenue: 65800, orders: 112, rating: 4.7 },
+    { name: "شرکت فلزات گرانبها", revenue: 54200, orders: 98, rating: 4.5 },
+    { name: "تجار طلا شهر", revenue: 43100, orders: 87, rating: 4.4 },
   ],
   monthlyRevenue: [
-    { month: "Jan", revenue: 32000, orders: 89 },
-    { month: "Feb", revenue: 38500, orders: 102 },
-    { month: "Mar", revenue: 42800, orders: 118 },
-    { month: "Apr", revenue: 39200, orders: 105 },
-    { month: "May", revenue: 45600, orders: 124 },
-    { month: "Jun", revenue: 51200, orders: 138 },
-    { month: "Jul", revenue: 48900, orders: 131 },
-    { month: "Aug", revenue: 53400, orders: 145 },
-    { month: "Sep", revenue: 47800, orders: 128 },
-    { month: "Oct", revenue: 56200, orders: 152 },
-    { month: "Nov", revenue: 62100, orders: 168 },
-    { month: "Dec", revenue: 58900, orders: 159 },
+    { month: "ژانویه", revenue: 32000, orders: 89 },
+    { month: "فوریه", revenue: 38500, orders: 102 },
+    { month: "مارس", revenue: 42800, orders: 118 },
+    { month: "آوریل", revenue: 39200, orders: 105 },
+    { month: "می", revenue: 45600, orders: 124 },
+    { month: "ژوئن", revenue: 51200, orders: 138 },
+    { month: "ژوئیه", revenue: 48900, orders: 131 },
+    { month: "اوت", revenue: 53400, orders: 145 },
+    { month: "سپتامبر", revenue: 47800, orders: 128 },
+    { month: "اکتبر", revenue: 56200, orders: 152 },
+    { month: "نوامبر", revenue: 62100, orders: 168 },
+    { month: "دسامبر", revenue: 58900, orders: 159 },
   ],
   userGrowth: [
-    { month: "Jan", users: 2100, newUsers: 180 },
-    { month: "Feb", users: 2280, newUsers: 180 },
-    { month: "Mar", users: 2410, newUsers: 130 },
-    { month: "Apr", users: 2520, newUsers: 110 },
-    { month: "May", users: 2650, newUsers: 130 },
-    { month: "Jun", users: 2720, newUsers: 70 },
-    { month: "Jul", users: 2847, newUsers: 127 },
+    { month: "ژانویه", users: 2100, newUsers: 180 },
+    { month: "فوریه", users: 2280, newUsers: 180 },
+    { month: "مارس", users: 2410, newUsers: 130 },
+    { month: "آوریل", users: 2520, newUsers: 110 },
+    { month: "می", users: 2650, newUsers: 130 },
+    { month: "ژوئن", users: 2720, newUsers: 70 },
+    { month: "ژوئیه", users: 2847, newUsers: 127 },
   ],
   goldTrading: {
     totalBought: 1245.8,
@@ -197,21 +197,21 @@ export default function AdminReportsPage() {
   const [storeFilter, setStoreFilter] = useState("all");
 
   const handleExport = (type: string) => {
-    toast({ title: `${type} report exported successfully` });
+    toast({ title: `${type} گزارش با موفقیت صادر شد` });
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Reports</h1>
+          <h1 className="text-2xl font-bold">گزارش‌ها</h1>
           <p className="text-muted-foreground">
-            Analyze platform performance and export reports.
+            تحلیل عملکرد پلتفرم و خروجی گزارش‌ها.
           </p>
         </div>
-        <Button variant="outline" onClick={() => handleExport("Report")}>
+        <Button variant="outline" onClick={() => handleExport("گزارش")}>
           <Download className="mr-2 h-4 w-4" />
-          Export Report
+          خروجی گزارش
         </Button>
       </div>
 
@@ -219,7 +219,7 @@ export default function AdminReportsPage() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
             <div className="space-y-1">
-              <Label className="text-xs">From</Label>
+              <Label className="text-xs">از</Label>
               <Input
                 type="date"
                 value={dateFrom}
@@ -228,7 +228,7 @@ export default function AdminReportsPage() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">To</Label>
+              <Label className="text-xs">تا</Label>
               <Input
                 type="date"
                 value={dateTo}
@@ -237,23 +237,23 @@ export default function AdminReportsPage() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Store</Label>
+              <Label className="text-xs">فروشگاه</Label>
               <Select value={storeFilter} onValueChange={setStoreFilter}>
                 <SelectTrigger className="w-full sm:w-48">
-                  <SelectValue placeholder="All Stores" />
+                  <SelectValue placeholder="همه فروشگاه‌ها" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Stores</SelectItem>
+                  <SelectItem value="all">همه فروشگاه‌ها</SelectItem>
                   <SelectItem value="bullion-direct">
-                    Bullion Direct
+                    بولین دایرکت
                   </SelectItem>
-                  <SelectItem value="gold-heaven">Gold Heaven</SelectItem>
-                  <SelectItem value="royal-gold">Royal Gold Store</SelectItem>
+                  <SelectItem value="gold-heaven">گولد هون</SelectItem>
+                  <SelectItem value="royal-gold">رویال گولد استور</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <Button variant="outline" size="sm">
-              Apply Filters
+              اعمال فیلترها
             </Button>
           </div>
         </CardContent>
@@ -263,58 +263,58 @@ export default function AdminReportsPage() {
         <TabsList className="flex-wrap">
           <TabsTrigger value="sales" className="gap-1">
             <ShoppingCart className="h-3 w-3" />
-            Sales
+            فروش
           </TabsTrigger>
           <TabsTrigger value="revenue" className="gap-1">
             <DollarSign className="h-3 w-3" />
-            Revenue
+            درآمد
           </TabsTrigger>
           <TabsTrigger value="users" className="gap-1">
             <Users className="h-3 w-3" />
-            Users
+            کاربران
           </TabsTrigger>
           <TabsTrigger value="gold" className="gap-1">
             <Coins className="h-3 w-3" />
-            Gold Trading
+            معاملات طلا
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="sales" className="mt-4 space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard
-              label="Total Revenue"
+              label="درآمد کل"
               value={formatPrice(mockSalesData.totalRevenue)}
               icon={DollarSign}
               trend="up"
-              trendValue="+18.7%"
+              trendValue="+۱۸.۷٪"
             />
             <MetricCard
-              label="Total Orders"
+              label="تعداد سفارشات"
               value={mockSalesData.totalOrders.toLocaleString()}
               icon={ShoppingCart}
               trend="up"
-              trendValue="+23.1%"
+              trendValue="+۲۳.۱٪"
             />
             <MetricCard
-              label="Avg. Order Value"
+              label="میانگین ارزش سفارش"
               value={formatPrice(mockSalesData.averageOrderValue)}
               icon={BarChart3}
               trend="up"
-              trendValue="+3.5%"
+              trendValue="+۳.۵٪"
             />
             <MetricCard
-              label="Conversion Rate"
-              value={`${mockSalesData.conversionRate}%`}
+              label="نرخ تبدیل"
+              value={`${mockSalesData.conversionRate}٪`}
               icon={TrendingUp}
               trend="up"
-              trendValue="+0.8%"
+              trendValue="+۰.۸٪"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle>Monthly Revenue</CardTitle>
+                <CardTitle>درآمد ماهانه</CardTitle>
               </CardHeader>
               <CardContent>
                 <SimpleBarChart
@@ -328,7 +328,7 @@ export default function AdminReportsPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Top Categories</CardTitle>
+                <CardTitle>دسته‌بندی‌های برتر</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -356,14 +356,14 @@ export default function AdminReportsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle>Top Performing Stores</CardTitle>
+                <CardTitle>فروشگاه‌های برتر</CardTitle>
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleExport("Sales by Store")}
+                  onClick={() => handleExport("فروش به تفکیک فروشگاه")}
                 >
                   <Download className="mr-2 h-4 w-4" />
-                  Export CSV
+                  خروجی CSV
                 </Button>
               </div>
             </CardHeader>
@@ -373,19 +373,19 @@ export default function AdminReportsPage() {
                   <thead>
                     <tr className="border-b">
                       <th className="pb-2 text-left font-medium text-muted-foreground">
-                        Rank
+                        رتبه
                       </th>
                       <th className="pb-2 text-left font-medium text-muted-foreground">
-                        Store
+                        فروشگاه
                       </th>
                       <th className="pb-2 text-right font-medium text-muted-foreground">
-                        Revenue
+                        درآمد
                       </th>
                       <th className="pb-2 text-right font-medium text-muted-foreground">
-                        Orders
+                        سفارشات
                       </th>
                       <th className="pb-2 text-right font-medium text-muted-foreground">
-                        Rating
+                        امتیاز
                       </th>
                     </tr>
                   </thead>
@@ -417,39 +417,39 @@ export default function AdminReportsPage() {
         <TabsContent value="revenue" className="mt-4 space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <MetricCard
-              label="Total Revenue"
+              label="درآمد کل"
               value={formatPrice(mockSalesData.totalRevenue)}
               icon={DollarSign}
               trend="up"
-              trendValue="+18.7%"
+              trendValue="+۱۸.۷٪"
             />
             <MetricCard
-              label="Platform Commission"
+              label="کمیسیون پلتفرم"
               value={formatPrice(mockSalesData.totalRevenue * 0.1)}
               icon={BarChart3}
               trend="up"
-              trendValue="+18.7%"
+              trendValue="+۱۸.۷٪"
             />
             <MetricCard
-              label="Seller Payouts"
+              label="تسویه فروشندگان"
               value={formatPrice(mockSalesData.totalRevenue * 0.9)}
               icon={Store}
               trend="up"
-              trendValue="+18.7%"
+              trendValue="+۱۸.۷٪"
             />
           </div>
 
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle>Revenue Trend</CardTitle>
+                <CardTitle>روند درآمد</CardTitle>
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleExport("Revenue")}
+                  onClick={() => handleExport("درآمد")}
                 >
                   <Download className="mr-2 h-4 w-4" />
-                  Export CSV
+                  خروجی CSV
                 </Button>
               </div>
             </CardHeader>
@@ -468,31 +468,31 @@ export default function AdminReportsPage() {
         <TabsContent value="users" className="mt-4 space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <MetricCard
-              label="Total Users"
-              value="2,847"
+              label="تعداد کاربران"
+              value="۲٬۸۴۷"
               icon={Users}
               trend="up"
-              trendValue="+12.5%"
+              trendValue="+۱۲.۵٪"
             />
             <MetricCard
-              label="New Users (30d)"
-              value="312"
+              label="کاربران جدید (۳۰ روزه)"
+              value="۳۱۲"
               icon={Users}
               trend="up"
-              trendValue="+8.3%"
+              trendValue="+۸.۳٪"
             />
             <MetricCard
-              label="Active Users"
-              value="1,892"
+              label="کاربران فعال"
+              value="۱٬۸۹۲"
               icon={Users}
               trend="up"
-              trendValue="+5.2%"
+              trendValue="+۵.۲٪"
             />
           </div>
 
           <Card>
             <CardHeader>
-              <CardTitle>User Growth</CardTitle>
+              <CardTitle>رشد کاربران</CardTitle>
             </CardHeader>
             <CardContent>
               <SimpleBarChart
@@ -509,27 +509,27 @@ export default function AdminReportsPage() {
         <TabsContent value="gold" className="mt-4 space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <MetricCard
-              label="Total Bought"
+              label="مجموع خریداری شده"
               value={`${mockSalesData.goldTrading.totalBought}g`}
               icon={TrendingUp}
             />
             <MetricCard
-              label="Total Sold"
+              label="مجموع فروخته شده"
               value={`${mockSalesData.goldTrading.totalSold}g`}
               icon={TrendingDown}
             />
             <MetricCard
-              label="Net Volume"
+              label="حجم خالص"
               value={`${mockSalesData.goldTrading.netVolume}g`}
               icon={Coins}
             />
             <MetricCard
-              label="Avg Trade Size"
+              label="میانگین حجم معامله"
               value={`${mockSalesData.goldTrading.avgTradeSize}g`}
               icon={BarChart3}
             />
             <MetricCard
-              label="Trading Volume"
+              label="حجم معاملات"
               value={formatPrice(mockSalesData.goldTrading.tradingVolume)}
               icon={DollarSign}
             />
@@ -538,28 +538,28 @@ export default function AdminReportsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle>Gold Trading Report</CardTitle>
+                <CardTitle>گزارش معاملات طلا</CardTitle>
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleExport("Gold Trading")}
+                  onClick={() => handleExport("معاملات طلا")}
                 >
                   <Download className="mr-2 h-4 w-4" />
-                  Export CSV
+                  خروجی CSV
                 </Button>
               </div>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="space-y-4">
-                  <h3 className="font-semibold">Summary</h3>
+                  <h3 className="font-semibold">خلاصه</h3>
                   <div className="space-y-3">
                     {[
-                      { label: "Total Gold Bought", value: `${mockSalesData.goldTrading.totalBought}g` },
-                      { label: "Total Gold Sold", value: `${mockSalesData.goldTrading.totalSold}g` },
-                      { label: "Net Volume", value: `${mockSalesData.goldTrading.netVolume}g` },
-                      { label: "Average Trade Size", value: `${mockSalesData.goldTrading.avgTradeSize}g` },
-                      { label: "Total Trading Value", value: formatPrice(mockSalesData.goldTrading.tradingVolume) },
+                      { label: "مجموع طلا خریداری شده", value: `${mockSalesData.goldTrading.totalBought}g` },
+                      { label: "مجموع طلا فروخته شده", value: `${mockSalesData.goldTrading.totalSold}g` },
+                      { label: "حجم خالص", value: `${mockSalesData.goldTrading.netVolume}g` },
+                      { label: "میانگین حجم معامله", value: `${mockSalesData.goldTrading.avgTradeSize}g` },
+                      { label: "ارزش کل معاملات", value: formatPrice(mockSalesData.goldTrading.tradingVolume) },
                     ].map((item) => (
                       <div
                         key={item.label}
@@ -574,16 +574,16 @@ export default function AdminReportsPage() {
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <h3 className="font-semibold">Gold Flow</h3>
+                  <h3 className="font-semibold">جریان طلا</h3>
                   <div className="flex items-center justify-center h-48 rounded-lg border border-dashed">
                     <div className="text-center">
                       <Coins className="mx-auto h-12 w-12 text-gold/30" />
                       <p className="mt-2 text-sm text-muted-foreground">
-                        Gold flow visualization
+                        نمای بصری جریان طلا
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {mockSalesData.goldTrading.totalBought}g in →{" "}
-                        {mockSalesData.goldTrading.totalSold}g out
+                        {mockSalesData.goldTrading.totalBought}g ورودی →{" "}
+                        {mockSalesData.goldTrading.totalSold}g خروجی
                       </p>
                     </div>
                   </div>

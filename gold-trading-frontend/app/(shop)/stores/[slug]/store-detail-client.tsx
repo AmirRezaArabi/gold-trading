@@ -57,7 +57,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
     <div className="container mx-auto px-4 py-6">
       <Breadcrumb
         items={[
-          { label: "Stores", href: "/stores" },
+          { label: "فروشگاه‌ها", href: "/stores" },
           { label: store.name },
         ]}
       />
@@ -101,7 +101,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
                 {store.isVerified && (
                   <Badge variant="success">
                     <Shield className="mr-1 h-3 w-3" />
-                    Verified
+                    تایید شده
                   </Badge>
                 )}
               </div>
@@ -114,7 +114,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
                 />
                 <span className="flex items-center gap-1">
                   <Package className="h-3 w-3" />
-                  {store.productCount} products
+                  {store.productCount} محصول
                 </span>
                 {store.location && (
                   <span className="flex items-center gap-1">
@@ -131,16 +131,16 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_300px]">
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold">Products</h2>
+            <h2 className="text-lg font-semibold">محصولات</h2>
             <Select value={sortBy} onValueChange={setSortBy}>
               <SelectTrigger className="w-[160px]">
-                <SelectValue placeholder="Sort by" />
+                <SelectValue placeholder="مرتب‌سازی" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="newest">Newest</SelectItem>
-                <SelectItem value="price_asc">Price: Low to High</SelectItem>
-                <SelectItem value="price_desc">Price: High to Low</SelectItem>
-                <SelectItem value="popular">Most Popular</SelectItem>
+                <SelectItem value="newest">جدیدترین</SelectItem>
+                <SelectItem value="price_asc">قیمت: کم به زیاد</SelectItem>
+                <SelectItem value="price_desc">قیمت: زیاد به کم</SelectItem>
+                <SelectItem value="popular">محبوب‌ترین</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -161,7 +161,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
           ) : (
             <ProductGrid
               products={productsData?.data || []}
-              emptyMessage="This store has no products yet."
+              emptyMessage="این فروشگاه هنوز محصولی ندارد."
             />
           )}
 
@@ -182,7 +182,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Store Information</CardTitle>
+              <CardTitle className="text-base">اطلاعات فروشگاه</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {store.location && (
@@ -194,8 +194,8 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
               <div className="flex items-center gap-3 text-sm">
                 <Calendar className="h-4 w-4 text-muted-foreground" />
                 <span>
-                  Joined{" "}
-                  {new Date(store.joinedAt).toLocaleDateString("en-US", {
+                  عضو از{" "}
+                  {new Date(store.joinedAt).toLocaleDateString("fa-IR", {
                     month: "long",
                     year: "numeric",
                   })}
@@ -203,7 +203,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
               </div>
               <div className="flex items-center gap-3 text-sm">
                 <Package className="h-4 w-4 text-muted-foreground" />
-                <span>{store.productCount} products listed</span>
+                <span>{store.productCount} محصول لیست شده</span>
               </div>
             </CardContent>
           </Card>
@@ -211,7 +211,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
           {store.description && (
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">About</CardTitle>
+                <CardTitle className="text-base">درباره ما</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -223,7 +223,7 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Rating Summary</CardTitle>
+              <CardTitle className="text-base">خلاصه امتیازات</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-4">
@@ -234,11 +234,11 @@ export function StoreDetailClient({ store }: StoreDetailClientProps) {
                 <Separator orientation="vertical" className="h-12" />
                 <div className="text-sm text-muted-foreground">
                   <p>
-                    Based on{" "}
+                    بر اساس{" "}
                     <span className="font-medium text-foreground">
                       {store.reviewCount}
                     </span>{" "}
-                    reviews
+                    نظر
                   </p>
                 </div>
               </div>

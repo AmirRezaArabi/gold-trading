@@ -36,10 +36,10 @@ const settlementSchema = z.object({
 type SettlementFormValues = output<typeof settlementSchema>;
 
 const statusConfig: Record<string, { icon: React.ReactNode; color: string; label: string }> = {
-  pending: { icon: <Clock className="h-4 w-4" />, color: "bg-amber-500/15 text-amber-700", label: "Pending" },
-  processing: { icon: <AlertCircle className="h-4 w-4" />, color: "bg-blue-500/15 text-blue-700", label: "Processing" },
-  completed: { icon: <CheckCircle className="h-4 w-4" />, color: "bg-emerald-500/15 text-emerald-700", label: "Completed" },
-  failed: { icon: <AlertCircle className="h-4 w-4" />, color: "bg-red-500/15 text-red-700", label: "Failed" },
+  pending: { icon: <Clock className="h-4 w-4" />, color: "bg-amber-500/15 text-amber-700", label: "در انتظار" },
+  processing: { icon: <AlertCircle className="h-4 w-4" />, color: "bg-blue-500/15 text-blue-700", label: "در حال پردازش" },
+  completed: { icon: <CheckCircle className="h-4 w-4" />, color: "bg-emerald-500/15 text-emerald-700", label: "تکمیل شده" },
+  failed: { icon: <AlertCircle className="h-4 w-4" />, color: "bg-red-500/15 text-red-700", label: "ناموفق" },
 };
 
 export default function SellerSettlementsPage() {
@@ -68,11 +68,11 @@ export default function SellerSettlementsPage() {
   const onSubmit = async (formData: SettlementFormValues) => {
     try {
       await requestSettlement.mutateAsync(formData);
-      toast({ title: "Settlement request submitted" });
+      toast({ title: "درخواست تسویه ارسال شد" });
       setDialogOpen(false);
       reset();
     } catch {
-      toast({ title: "Failed to request settlement", variant: "destructive" });
+      toast({ title: "خطا در درخواست تسویه", variant: "destructive" });
     }
   };
 
@@ -82,54 +82,54 @@ export default function SellerSettlementsPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Settlements" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "تسویه حساب" }]} />
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Settlements</h1>
-          <p className="text-muted-foreground">Request payouts and view settlement history.</p>
+          <h1 className="text-2xl font-bold tracking-tight">تسویه حساب</h1>
+          <p className="text-muted-foreground">درخواست پرداخت و مشاهده تاریخچه تسویه حساب.</p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button>
               <CreditCard className="mr-2 h-4 w-4" />
-              Request Settlement
+              درخواست تسویه
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Request Settlement</DialogTitle>
+              <DialogTitle>درخواست تسویه</DialogTitle>
               <DialogDescription>
-                Withdraw your earnings to your bank account. Minimum $10.
+                موجودی خود را به حساب بانکی منتقل کنید. حداقل ۱۰ دلار.
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
-                <Label>Amount ($)</Label>
+                <Label>مبلغ ($)</Label>
                 <Input
                   type="number"
                   step="0.01"
                   min={10}
-                  placeholder="Enter amount"
+                  placeholder="مبلغ را وارد کنید"
                   {...register("amount", { valueAsNumber: true })}
                   error={errors.amount?.message}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Available balance: {formatPrice(wallet?.balance ?? 0)}
+                  موجودی قابل برداشت: {formatPrice(wallet?.balance ?? 0)}
                 </p>
               </div>
               <div className="space-y-2">
-                <Label>Bank Account ID</Label>
+                <Label>شناسه حساب بانکی</Label>
                 <Input
-                  placeholder="Enter bank account ID"
+                  placeholder="شناسه حساب بانکی را وارد کنید"
                   {...register("bankAccountId")}
                   error={errors.bankAccountId?.message}
                 />
               </div>
               <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>لغو</Button>
                 <Button type="submit" disabled={requestSettlement.isPending}>
-                  {requestSettlement.isPending ? "Submitting..." : "Submit Request"}
+                  {requestSettlement.isPending ? "در حال ارسال..." : "ارسال درخواست"}
                 </Button>
               </DialogFooter>
             </form>
@@ -142,7 +142,7 @@ export default function SellerSettlementsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Available Balance</p>
+                <p className="text-sm text-muted-foreground">موجودی قابل برداشت</p>
                 {walletLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold">{formatPrice(wallet?.balance ?? 0)}</p>}
               </div>
               <div className="rounded-lg bg-primary/10 p-3"><DollarSign className="h-5 w-5 text-primary" /></div>
@@ -153,7 +153,7 @@ export default function SellerSettlementsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Pending Settlements</p>
+                <p className="text-sm text-muted-foreground">تسویه‌های در انتظار</p>
                 <p className="mt-1 text-2xl font-bold text-amber-600">{formatPrice(pendingAmount)}</p>
               </div>
               <div className="rounded-lg bg-amber-500/10 p-3"><Clock className="h-5 w-5 text-amber-500" /></div>
@@ -164,7 +164,7 @@ export default function SellerSettlementsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Settled</p>
+                <p className="text-sm text-muted-foreground">مجموع تسویه شده</p>
                 <p className="mt-1 text-2xl font-bold text-emerald-600">
                   {formatPrice(settlements.filter((s) => s.status === "completed").reduce((sum, s) => sum + s.amount, 0))}
                 </p>
@@ -184,8 +184,8 @@ export default function SellerSettlementsPage() {
       ) : settlements.length === 0 ? (
         <EmptyState
           icon={<CreditCard className="h-12 w-12" />}
-          title="No settlements yet"
-          description="Settlement history will appear here once you request your first payout."
+          title="هنوز تسویه‌ای ثبت نشده"
+          description="تاریخچه تسویه حساب پس از اولین درخواست پرداخت اینجا نمایش داده می‌شود."
         />
       ) : (
         <>
@@ -195,12 +195,12 @@ export default function SellerSettlementsPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-muted/50">
-                      <th className="p-3 text-left font-medium">ID</th>
-                      <th className="p-3 text-left font-medium">Amount</th>
-                      <th className="p-3 text-left font-medium">Status</th>
-                      <th className="hidden p-3 text-left font-medium sm:table-cell">Bank Account</th>
-                      <th className="hidden p-3 text-left font-medium md:table-cell">Requested</th>
-                      <th className="hidden p-3 text-left font-medium md:table-cell">Completed</th>
+                      <th className="p-3 text-left font-medium">شناسه</th>
+                      <th className="p-3 text-left font-medium">مبلغ</th>
+                      <th className="p-3 text-left font-medium">وضعیت</th>
+                      <th className="hidden p-3 text-left font-medium sm:table-cell">حساب بانکی</th>
+                      <th className="hidden p-3 text-left font-medium md:table-cell">تاریخ درخواست</th>
+                      <th className="hidden p-3 text-left font-medium md:table-cell">تاریخ تکمیل</th>
                     </tr>
                   </thead>
                   <tbody>

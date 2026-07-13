@@ -49,12 +49,12 @@ export function GoldPricePageContent() {
 
   return (
     <div className="container mx-auto px-4 py-6">
-      <Breadcrumb items={[{ label: "Gold Price" }]} />
+      <Breadcrumb items={[{ label: "قیمت طلا" }]} />
 
       <div className="mt-6">
-        <h1 className="text-2xl font-bold sm:text-3xl">Live Gold Price</h1>
+        <h1 className="text-2xl font-bold sm:text-3xl">قیمت لحظه‌ای طلا</h1>
         <p className="mt-1 text-muted-foreground">
-          Real-time gold prices updated every 30 seconds
+          قیمت طلا به صورت زنده و هر ۳۰ ثانیه به‌روزرسانی می‌شود
         </p>
       </div>
 
@@ -102,19 +102,19 @@ export function GoldPricePageContent() {
                   </div>
                   <div className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
-                    Updated: {new Date(price.updatedAt).toLocaleTimeString()}
+                    به‌روزرسانی: {new Date(price.updatedAt).toLocaleTimeString()}
                   </div>
                 </div>
 
                 <div className="flex gap-4">
                   <div className="text-center">
-                    <p className="text-xs text-muted-foreground">Sell Price</p>
+                    <p className="text-xs text-muted-foreground">قیمت فروش</p>
                     <p className="text-xl font-bold text-primary">
                       ${price.sellPrice.toFixed(2)}
                     </p>
                   </div>
                   <div className="text-center">
-                    <p className="text-xs text-muted-foreground">Spread</p>
+                    <p className="text-xs text-muted-foreground">اختلاف قیمت</p>
                     <p className="text-xl font-bold">
                       ${(price.buyPrice - price.sellPrice).toFixed(2)}
                     </p>
@@ -128,28 +128,28 @@ export function GoldPricePageContent() {
             <Card>
               <CardContent className="p-4 text-center">
                 <DollarSign className="mx-auto mb-1 h-5 w-5 text-primary" />
-                <p className="text-xs text-muted-foreground">Per Gram</p>
+                <p className="text-xs text-muted-foreground">هر گرم</p>
                 <p className="text-lg font-bold">${pricePerGram.toFixed(2)}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <Weight className="mx-auto mb-1 h-5 w-5 text-primary" />
-                <p className="text-xs text-muted-foreground">Per Tola</p>
+                <p className="text-xs text-muted-foreground">هر مثقال</p>
                 <p className="text-lg font-bold">${pricePerTola.toFixed(2)}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <BarChart3 className="mx-auto mb-1 h-5 w-5 text-primary" />
-                <p className="text-xs text-muted-foreground">24h High</p>
+                <p className="text-xs text-muted-foreground">بالاترین ۲۴ ساعته</p>
                 <p className="text-lg font-bold">${price.high24h.toFixed(2)}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <BarChart3 className="mx-auto mb-1 h-5 w-5 text-primary" />
-                <p className="text-xs text-muted-foreground">24h Low</p>
+                <p className="text-xs text-muted-foreground">پایین‌ترین ۲۴ ساعته</p>
                 <p className="text-lg font-bold">${price.low24h.toFixed(2)}</p>
               </CardContent>
             </Card>
@@ -158,7 +158,7 @@ export function GoldPricePageContent() {
           {chartData.length > 1 && (
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Price Chart (Session)</CardTitle>
+                <CardTitle className="text-base">نمودار قیمت (جلسه فعلی)</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="relative h-48 w-full">
@@ -192,27 +192,27 @@ export function GoldPricePageContent() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Price Breakdown</CardTitle>
+              <CardTitle className="text-base">جزئیات قیمت</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">
-                    Gold Price per Ounce (31.1035g)
+                    قیمت طلا به ازای اونس (۳۱.۱۰۳۵ گرم)
                   </span>
                   <span className="font-medium">${pricePerOz.toFixed(2)}</span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">
-                    Gold Price per Gram
+                    قیمت طلا به ازای گرم
                   </span>
                   <span className="font-medium">${pricePerGram.toFixed(2)}</span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">
-                    Gold Price per Tola (11.664g)
+                    قیمت طلا به ازای مثقال (۱۱.۶۶۴ گرم)
                   </span>
                   <span className="font-medium">${pricePerTola.toFixed(2)}</span>
                 </div>
@@ -228,18 +228,18 @@ export function GoldPricePageContent() {
                     <TrendingUp className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Buy Gold</h3>
+                    <h3 className="font-semibold">خرید طلا</h3>
                     <p className="text-sm text-muted-foreground">
-                      Purchase gold at ${price.buyPrice.toFixed(2)}/oz
+                      خرید طلا به قیمت ${price.buyPrice.toFixed(2)}/اونس
                     </p>
                   </div>
                 </div>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Invest in physical gold delivered to your door or stored in our secure vault.
+                  در طلای فیزیکی سرمایه‌گذاری کنید که به درب منزل شما تحویل داده می‌شود یا در خزانه امن ما نگهداری می‌شود.
                 </p>
                 <Button className="w-full" asChild>
                   <Link href="/gold-wallet">
-                    Buy Gold Now
+                    خرید طلا
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -252,18 +252,18 @@ export function GoldPricePageContent() {
                     <TrendingDown className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Sell Gold</h3>
+                    <h3 className="font-semibold">فروش طلا</h3>
                     <p className="text-sm text-muted-foreground">
-                      Sell gold at ${price.sellPrice.toFixed(2)}/oz
+                      فروش طلا به قیمت ${price.sellPrice.toFixed(2)}/اونس
                     </p>
                   </div>
                 </div>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Sell your gold holdings instantly at competitive market rates.
+                  طلای خود را فوراً با نرخ‌های رقابتی بازار بفروشید.
                 </p>
                 <Button variant="outline" className="w-full" asChild>
                   <Link href="/gold-wallet">
-                    Sell Gold
+                    فروش طلا
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -273,22 +273,22 @@ export function GoldPricePageContent() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <Info className="h-4 w-4" />
-                About Gold Investment
-              </CardTitle>
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Info className="h-4 w-4" />
+                  درباره سرمایه‌گذاری در طلا
+                </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="prose max-w-none text-sm text-muted-foreground space-y-3">
                 <p>
-                  Gold has been a store of value for thousands of years. Investing in gold
-                  provides a hedge against inflation and currency fluctuations. Our platform
-                  offers competitive prices based on real-time international gold markets.
+                  طلا هزاران سال است که به عنوان ذخیره ارزش شناخته می‌شود. سرمایه‌گذاری در طلا
+                  محافظتی در برابر تورم و نوسانات ارزی فراهم می‌کند. پلتفرم ما
+                  قیمت‌های رقابتی بر اساس بازارهای بین‌المللی طلا در زمان واقعی ارائه می‌دهد.
                 </p>
                 <p>
-                  You can buy gold in various weights from as little as 0.1 grams. All gold
-                  is authenticated and comes with a certificate of purity. Storage options
-                  include home delivery or secure vault storage.
+                  می‌توانید طلا را در وزن‌های مختلف از ۰.۱ گرم خریداری کنید. تمام طلا
+                  اصالت‌سنجی شده و دارای گواهی خلوص است. گزینه‌های نگهداری شامل
+                  تحویل درب منزل یا نگهداری در خزانه امن است.
                 </p>
               </div>
             </CardContent>
@@ -296,7 +296,7 @@ export function GoldPricePageContent() {
         </div>
       ) : (
         <div className="mt-16 text-center">
-          <p className="text-muted-foreground">Unable to load gold prices</p>
+          <p className="text-muted-foreground">امکان بارگذاری قیمت طلا وجود ندارد</p>
         </div>
       )}
     </div>

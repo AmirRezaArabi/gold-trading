@@ -17,15 +17,15 @@ function OtpContent() {
   if (!email) {
     return (
       <div className="text-center">
-        <h2 className="text-lg font-semibold">No email provided</h2>
+        <h2 className="text-lg font-semibold">ایمیلی وارد نشد</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Please register first to verify your email.
+          لطفا ابتدا ثبت نام کنید تا ایمیل خود را تایید کنید.
         </p>
         <a
           href="/register"
           className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
         >
-          Go to Register
+          رفتن به ثبت نام
         </a>
       </div>
     );

@@ -28,7 +28,7 @@ export default function SellerCustomersPage() {
 
   const handleExportCSV = () => {
     if (!customers.length) return;
-    const headers = ["Name", "Email", "Total Orders", "Total Spent", "Last Order"];
+    const headers = ["نام", "ایمیل", "تعداد سفارشات", "مجموع خرید", "آخرین سفارش"];
     const rows = customers.map((c) => [
       c.name,
       c.email,
@@ -48,23 +48,23 @@ export default function SellerCustomersPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Customers" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "مشتریان" }]} />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Customers</h1>
-          <p className="text-muted-foreground">Customers who purchased from your store.</p>
+          <h1 className="text-2xl font-bold tracking-tight">مشتریان</h1>
+          <p className="text-muted-foreground">مشتریانی که از فروشگاه شما خرید کرده‌اند.</p>
         </div>
         <Button variant="outline" onClick={handleExportCSV} disabled={customers.length === 0}>
           <Download className="mr-2 h-4 w-4" />
-          Export CSV
+          خروجی CSV
         </Button>
       </div>
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          placeholder="Search by name or email..."
+          placeholder="جستجو بر اساس نام یا ایمیل..."
           className="pl-9"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
@@ -84,8 +84,8 @@ export default function SellerCustomersPage() {
       ) : customers.length === 0 ? (
         <EmptyState
           icon={<Users className="h-12 w-12" />}
-          title="No customers found"
-          description="Customers will appear here once they order from your store."
+          title="مشتری یافت نشد"
+          description="مشتریان پس از سفارش از فروشگاه شما اینجا نمایش داده می‌شوند."
         />
       ) : (
         <>
@@ -95,11 +95,11 @@ export default function SellerCustomersPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-muted/50">
-                      <th className="p-3 text-left font-medium">Customer</th>
-                      <th className="hidden p-3 text-left font-medium sm:table-cell">Email</th>
-                      <th className="p-3 text-left font-medium">Orders</th>
-                      <th className="p-3 text-left font-medium">Total Spent</th>
-                      <th className="hidden p-3 text-left font-medium md:table-cell">Last Order</th>
+                      <th className="p-3 text-left font-medium">مشتری</th>
+                      <th className="hidden p-3 text-left font-medium sm:table-cell">ایمیل</th>
+                      <th className="p-3 text-left font-medium">سفارشات</th>
+                      <th className="p-3 text-left font-medium">مجموع خرید</th>
+                      <th className="hidden p-3 text-left font-medium md:table-cell">آخرین سفارش</th>
                     </tr>
                   </thead>
                   <tbody>

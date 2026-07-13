@@ -30,16 +30,16 @@ export function RegisterForm() {
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
+        <CardTitle className="text-2xl font-bold">ایجاد حساب کاربری</CardTitle>
         <CardDescription>
-          Join GoldTrade and start trading gold
+          به GoldTrade بپیوندید و معامله طلا را شروع کنید
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="firstName">First Name</Label>
+              <Label htmlFor="firstName">نام</Label>
               <Input
                 id="firstName"
                 placeholder="John"
@@ -48,7 +48,7 @@ export function RegisterForm() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="lastName">Last Name</Label>
+              <Label htmlFor="lastName">نام خانوادگی</Label>
               <Input
                 id="lastName"
                 placeholder="Doe"
@@ -58,7 +58,7 @@ export function RegisterForm() {
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">ایمیل</Label>
             <Input
               id="email"
               type="email"
@@ -68,7 +68,7 @@ export function RegisterForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="phone">Phone</Label>
+            <Label htmlFor="phone">شماره تلفن</Label>
             <Input
               id="phone"
               type="tel"
@@ -78,7 +78,7 @@ export function RegisterForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">رمز عبور</Label>
             <div className="relative">
               <Input
                 id="password"
@@ -99,7 +99,7 @@ export function RegisterForm() {
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="confirmPassword">Confirm Password</Label>
+            <Label htmlFor="confirmPassword">تکرار رمز عبور</Label>
             <Input
               id="confirmPassword"
               type="password"
@@ -111,13 +111,13 @@ export function RegisterForm() {
           <div className="flex items-start gap-2">
             <input type="checkbox" className="mt-1 rounded" required />
             <span className="text-sm text-muted-foreground">
-              I agree to the{" "}
+              من موافقم با{" "}
               <a href="/terms" className="text-primary hover:underline">
-                Terms of Service
+                شرایط استفاده
               </a>{" "}
-              and{" "}
+              و{" "}
               <a href="/privacy" className="text-primary hover:underline">
-                Privacy Policy
+                حریم خصوصی
               </a>
             </span>
           </div>
@@ -129,10 +129,10 @@ export function RegisterForm() {
             {registerMutation.isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Creating account...
+                در حال ایجاد حساب...
               </>
             ) : (
-              "Create Account"
+              "ایجاد حساب کاربری"
             )}
           </Button>
           {registerMutation.isError && (
@@ -142,9 +142,9 @@ export function RegisterForm() {
           )}
         </form>
         <div className="mt-6 text-center text-sm text-muted-foreground">
-          Already have an account?{" "}
+          قبلا حساب دارید؟{" "}
           <a href="/login" className="text-primary hover:underline font-medium">
-            Sign in
+            ورود
           </a>
         </div>
       </CardContent>

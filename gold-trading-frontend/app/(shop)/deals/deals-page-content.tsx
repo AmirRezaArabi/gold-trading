@@ -53,7 +53,7 @@ export function DealsPageContent() {
 
   return (
     <div className="container mx-auto px-4 py-6">
-      <Breadcrumb items={[{ label: "Deals" }]} />
+      <Breadcrumb items={[{ label: "پیشنهادات ویژه" }]} />
 
       <div className="mt-6">
         <div className="flex items-center gap-3">
@@ -61,9 +61,9 @@ export function DealsPageContent() {
             <Flame className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Today&apos;s Deals</h1>
+            <h1 className="text-2xl font-bold">پیشنهادات امروز</h1>
             <p className="text-muted-foreground">
-              Limited time offers on premium gold products
+              پیشنهادات محدود زمانی روی محصولات ممتاز طلا
             </p>
           </div>
         </div>
@@ -74,7 +74,7 @@ export function DealsPageContent() {
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div className="flex items-center gap-2">
               <Timer className="h-5 w-5 text-destructive" />
-              <span className="text-sm font-medium">Deals end in:</span>
+              <span className="text-sm font-medium">پیشنهادات تمام می‌شود در:</span>
               <div className="flex items-center gap-1 font-mono text-lg font-bold">
                 <span className="rounded bg-muted px-2 py-0.5">
                   {formatTime(countdown.hours)}
@@ -91,7 +91,7 @@ export function DealsPageContent() {
             </div>
             <Badge variant="destructive">
               <Percent className="mr-1 h-3 w-3" />
-              Up to{" "}
+              تا {" "}
               {dealProducts.length > 0
                 ? Math.max(
                     ...dealProducts.map((p) =>
@@ -104,7 +104,7 @@ export function DealsPageContent() {
                     )
                   )
                 : 0}
-              % OFF
+              % تخفیف
             </Badge>
           </div>
         </CardContent>
@@ -130,14 +130,14 @@ export function DealsPageContent() {
               <div className="mb-8">
                 <h2 className="mb-4 text-lg font-semibold flex items-center gap-2">
                   <Flame className="h-5 w-5 text-destructive" />
-                  Featured Deals
+                  پیشنهادات ویژه
                 </h2>
                 <ProductGrid products={featuredDeals} />
               </div>
             )}
 
             <div>
-              <h2 className="mb-4 text-lg font-semibold">All Deals</h2>
+              <h2 className="mb-4 text-lg font-semibold">همه پیشنهادات</h2>
               <ProductGrid products={dealProducts} />
             </div>
           </>
@@ -146,10 +146,10 @@ export function DealsPageContent() {
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-muted">
               <Percent className="h-8 w-8 text-muted-foreground" />
             </div>
-            <h3 className="text-lg font-semibold">No deals available right now</h3>
+            <h3 className="text-lg font-semibold">هنوز پیشنهادی موجود نیست</h3>
             <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto">
-              Check back later for amazing deals on gold products. New deals are
-              added daily.
+              بعداً برای پیشنهادات شگفت‌انگیز طلا برگردید. پیشنهادات جدید
+              روزانه اضافه می‌شوند.
             </p>
           </div>
         )}

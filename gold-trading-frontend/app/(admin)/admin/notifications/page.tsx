@@ -68,18 +68,18 @@ interface NotificationTemplate {
 }
 
 const mockTemplates: NotificationTemplate[] = [
-  { id: "1", name: "Order Confirmation", type: "order_update", subject: "Order Confirmed", body: "Your order {{orderNumber}} has been confirmed." },
-  { id: "2", name: "Gold Price Alert", type: "gold_price_alert", subject: "Gold Price Update", body: "Gold price has changed to {{price}} per gram." },
-  { id: "3", name: "Promotion", type: "promotion", subject: "Special Offer!", body: "Enjoy {{discount}} off your next purchase." },
-  { id: "4", name: "System Maintenance", type: "system", subject: "Scheduled Maintenance", body: "We will be performing maintenance on {{date}}." },
-  { id: "5", name: "Shipping Update", type: "shipping", subject: "Your order has shipped!", body: "Your order {{orderNumber}} is on its way." },
+  { id: "1", name: "تایید سفارش", type: "order_update", subject: "سفارش تایید شد", body: "سفارش {{orderNumber}} شما تایید شده است." },
+  { id: "2", name: "هشدار قیمت طلا", type: "gold_price_alert", subject: "بروزرسانی قیمت طلا", body: "قیمت طلا به {{price}} در هر گرم تغییر کرده است." },
+  { id: "3", name: "تبلیغات", type: "promotion", subject: "پیشنهاد ویژه!", body: "از {{discount}} تخفیف خرید بعدی خود لذت ببرید." },
+  { id: "4", name: "نگهداری سیستم", type: "system", subject: "نگهداری برنامه‌ریزی شده", body: "ما در تاریخ {{date}} نگهداری انجام می‌دهیم." },
+  { id: "5", name: "بروزرسانی ارسال", type: "shipping", subject: "سفارش شما ارسال شد!", body: "سفارش {{orderNumber} شما در راه است." },
 ];
 
 const mockSendHistory = [
-  { id: "1", type: "promotion", title: "Spring Sale 25% Off", audience: "All Users", sent: 2847, delivered: 2801, sentAt: "2024-03-01T10:00:00Z" },
-  { id: "2", type: "system", title: "System Maintenance Notice", audience: "All Users", sent: 2847, delivered: 2789, sentAt: "2024-02-28T14:00:00Z" },
-  { id: "3", type: "gold_price_alert", title: "Gold Price Surge Alert", audience: "Gold Traders", sent: 1200, delivered: 1180, sentAt: "2024-02-27T09:00:00Z" },
-  { id: "4", type: "order_update", title: "Holiday Shipping Reminder", audience: "Active Buyers", sent: 1500, delivered: 1478, sentAt: "2024-02-25T11:00:00Z" },
+  { id: "1", type: "promotion", title: "فروش بهار ۲۵٪ تخفیف", audience: "همه کاربران", sent: 2847, delivered: 2801, sentAt: "2024-03-01T10:00:00Z" },
+  { id: "2", type: "system", title: "اعلامیه نگهداری سیستم", audience: "همه کاربران", sent: 2847, delivered: 2789, sentAt: "2024-02-28T14:00:00Z" },
+  { id: "3", type: "gold_price_alert", title: "هشدار افزایش قیمت طلا", audience: "تجار طلا", sent: 1200, delivered: 1180, sentAt: "2024-02-27T09:00:00Z" },
+  { id: "4", type: "order_update", title: "یادآوری ارسال تعطیلات", audience: "خریداران فعال", sent: 1500, delivered: 1478, sentAt: "2024-02-25T11:00:00Z" },
 ];
 
 const typeIcons: Record<string, React.ElementType> = {
@@ -112,14 +112,14 @@ export default function AdminNotificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Notification Management</h1>
+          <h1 className="text-2xl font-bold">مدیریت اعلانات</h1>
           <p className="text-muted-foreground">
-            Send bulk notifications and manage templates.
+            ارسال اعلان انبوه و مدیریت قالب‌ها.
           </p>
         </div>
         <Button onClick={() => setSendOpen(true)}>
           <Send className="mr-2 h-4 w-4" />
-          Send Notification
+          ارسال اعلان
         </Button>
       </div>
 
@@ -128,7 +128,7 @@ export default function AdminNotificationsPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground">Total Sent</p>
+                <p className="text-xs text-muted-foreground">مجموع ارسال شده</p>
                 <p className="text-xl font-bold">8,394</p>
               </div>
               <Send className="h-5 w-5 text-muted-foreground" />
@@ -139,7 +139,7 @@ export default function AdminNotificationsPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground">Delivered</p>
+                <p className="text-xs text-muted-foreground">تحویل داده شده</p>
                 <p className="text-xl font-bold text-emerald-600">8,248</p>
               </div>
               <CheckCircle className="h-5 w-5 text-emerald-500" />
@@ -150,7 +150,7 @@ export default function AdminNotificationsPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground">Templates</p>
+                <p className="text-xs text-muted-foreground">قالب‌ها</p>
                 <p className="text-xl font-bold">{mockTemplates.length}</p>
               </div>
               <FileText className="h-5 w-5 text-muted-foreground" />
@@ -159,25 +159,25 @@ export default function AdminNotificationsPage() {
         </Card>
       </div>
 
-      <Tabs value={tab} onValueChange={setTab}>
+<Tabs value={tab} onValueChange={setTab}>
         <TabsList>
-          <TabsTrigger value="compose">Compose</TabsTrigger>
-          <TabsTrigger value="templates">Templates</TabsTrigger>
-          <TabsTrigger value="history">Send History</TabsTrigger>
+          <TabsTrigger value="compose">نوشتن</TabsTrigger>
+          <TabsTrigger value="templates">قالب‌ها</TabsTrigger>
+          <TabsTrigger value="history">تاریخچه ارسال</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="compose" className="mt-4">
+<TabsContent value="compose" className="mt-4">
           <Card>
             <CardHeader>
-              <CardTitle>Compose Notification</CardTitle>
+              <CardTitle>نوشتن اعلان</CardTitle>
               <CardDescription>
-                Create and send a new notification to users
+                ایجاد و ارسال اعلان جدید به کاربران
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="max-w-2xl space-y-4">
                 <div className="space-y-2">
-                  <Label>Notification Type</Label>
+                  <Label>نوع اعلان</Label>
                   <Select
                     value={formData.type}
                     onValueChange={(v) =>
@@ -188,19 +188,19 @@ export default function AdminNotificationsPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="system">System</SelectItem>
-                      <SelectItem value="promotion">Promotion</SelectItem>
+                      <SelectItem value="system">سیستم</SelectItem>
+                      <SelectItem value="promotion">تبلیغات</SelectItem>
                       <SelectItem value="gold_price_alert">
-                        Gold Price Alert
+                        هشدار قیمت طلا
                       </SelectItem>
                       <SelectItem value="order_update">
-                        Order Update
+                        بروزرسانی سفارش
                       </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Target Audience</Label>
+                  <Label>مخاطبان هدف</Label>
                   <Select
                     value={formData.audience}
                     onValueChange={(v) =>
@@ -211,25 +211,25 @@ export default function AdminNotificationsPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">All Users</SelectItem>
-                      <SelectItem value="customers">Customers</SelectItem>
-                      <SelectItem value="sellers">Sellers</SelectItem>
+                      <SelectItem value="all">همه کاربران</SelectItem>
+                      <SelectItem value="customers">مشتریان</SelectItem>
+                      <SelectItem value="sellers">فروشندگان</SelectItem>
                       <SelectItem value="gold_traders">
-                        Gold Traders
+                        تجار طلا
                       </SelectItem>
                       <SelectItem value="active_buyers">
-                        Active Buyers (30d)
+                        خریداران فعال (۳۰ روز)
                       </SelectItem>
                       <SelectItem value="inactive">
-                        Inactive Users (90d)
+                        کاربران غیرفعال (۹۰ روز)
                       </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Title</Label>
+                  <Label>عنوان</Label>
                   <Input
-                    placeholder="Notification title"
+                    placeholder="عنوان اعلان"
                     value={formData.title}
                     onChange={(e) =>
                       setFormData({ ...formData, title: e.target.value })
@@ -237,9 +237,9 @@ export default function AdminNotificationsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Message</Label>
+                  <Label>پیام</Label>
                   <Textarea
-                    placeholder="Notification message content..."
+                    placeholder="محتویات پیام اعلان..."
                     rows={5}
                     value={formData.message}
                     onChange={(e) =>
@@ -250,9 +250,9 @@ export default function AdminNotificationsPage() {
                 <div className="flex items-center gap-2">
                   <Button onClick={() => setSendOpen(true)}>
                     <Send className="mr-2 h-4 w-4" />
-                    Send Now
+                    ارسال الان
                   </Button>
-                  <Button variant="outline">Schedule</Button>
+                  <Button variant="outline">زمان‌بندی</Button>
                 </div>
               </div>
             </CardContent>
@@ -264,14 +264,14 @@ export default function AdminNotificationsPage() {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle>Notification Templates</CardTitle>
+                  <CardTitle>قالب‌های اعلان</CardTitle>
                   <CardDescription>
-                    Reusable templates for common notifications
+                    قالب‌های قابل استفاده مجدد برای اعلان‌های رایج
                   </CardDescription>
                 </div>
                 <Button size="sm">
                   <Plus className="mr-2 h-4 w-4" />
-                  New Template
+                  قالب جدید
                 </Button>
               </div>
             </CardHeader>
@@ -313,7 +313,7 @@ export default function AdminNotificationsPage() {
                             setTab("compose");
                           }}
                         >
-                          Use
+                          استفاده
                         </Button>
                       </div>
                     </div>

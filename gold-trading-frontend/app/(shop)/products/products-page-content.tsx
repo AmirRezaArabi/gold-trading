@@ -22,22 +22,22 @@ import { useProducts, useCategories, useBrands } from "@/hooks/use-products";
 import type { ProductSearchParams } from "@/types/product";
 
 const SORT_OPTIONS = [
-  { value: "newest", label: "Newest" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
-  { value: "popular", label: "Most Popular" },
-  { value: "rating", label: "Best Rating" },
-  { value: "weight", label: "Gold Weight" },
+  { value: "newest", label: "جدیدترین" },
+  { value: "price_asc", label: "قیمت: کم به زیاد" },
+  { value: "price_desc", label: "قیمت: زیاد به کم" },
+  { value: "popular", label: "محبوب‌ترین" },
+  { value: "rating", label: "بهترین امتیاز" },
+  { value: "weight", label: "وزن طلا" },
 ];
 
 const KARAT_OPTIONS = ["24K", "22K", "21K", "18K", "14K"];
 
 const WEIGHT_RANGES = [
-  { label: "Under 5g", min: 0, max: 5 },
-  { label: "5g - 10g", min: 5, max: 10 },
-  { label: "10g - 20g", min: 10, max: 20 },
-  { label: "20g - 50g", min: 20, max: 50 },
-  { label: "Over 50g", min: 50, max: undefined },
+  { label: "کمتر از ۵ گرم", min: 0, max: 5 },
+  { label: "۵ تا ۱۰ گرم", min: 5, max: 10 },
+  { label: "۱۰ تا ۲۰ گرم", min: 10, max: 20 },
+  { label: "۲۰ تا ۵۰ گرم", min: 20, max: 50 },
+  { label: "بیش از ۵۰ گرم", min: 50, max: undefined },
 ];
 
 export function ProductsPageContent() {
@@ -168,7 +168,7 @@ export function ProductsPageContent() {
   const FilterSidebar = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-3 text-sm font-semibold">Category</h3>
+        <h3 className="mb-3 text-sm font-semibold">دسته‌بندی</h3>
         <div className="space-y-2">
           <button
             onClick={() => updateFilter("category", undefined)}
@@ -178,7 +178,7 @@ export function ProductsPageContent() {
                 : "text-muted-foreground hover:bg-accent"
             }`}
           >
-            All Categories
+            همه دسته‌بندی‌ها
           </button>
           {categoriesData?.data?.map((cat) => (
             <button
@@ -202,7 +202,7 @@ export function ProductsPageContent() {
       <Separator />
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold">Brand</h3>
+        <h3 className="mb-3 text-sm font-semibold">برند</h3>
         <div className="space-y-2">
           <button
             onClick={() => updateFilter("brand", undefined)}
@@ -212,7 +212,7 @@ export function ProductsPageContent() {
                 : "text-muted-foreground hover:bg-accent"
             }`}
           >
-            All Brands
+            همه برندها
           </button>
           {brandsData?.data?.map((brand) => (
             <button
@@ -236,7 +236,7 @@ export function ProductsPageContent() {
       <Separator />
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold">Gold Karat</h3>
+        <h3 className="mb-3 text-sm font-semibold">عیار طلا</h3>
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => updateFilter("karat", undefined)}
@@ -246,7 +246,7 @@ export function ProductsPageContent() {
                 : "bg-background text-muted-foreground hover:bg-accent"
             }`}
           >
-            All
+            همه
           </button>
           {KARAT_OPTIONS.map((karat) => (
             <button
@@ -267,7 +267,7 @@ export function ProductsPageContent() {
       <Separator />
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold">Gold Weight</h3>
+        <h3 className="mb-3 text-sm font-semibold">وزن طلا</h3>
         <div className="space-y-2">
           {WEIGHT_RANGES.map((range) => {
             const isActive =
@@ -307,11 +307,11 @@ export function ProductsPageContent() {
       <Separator />
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold">Price Range</h3>
+        <h3 className="mb-3 text-sm font-semibold">محدوده قیمت</h3>
         <div className="flex items-center gap-2">
           <Input
             type="number"
-            placeholder="Min"
+            placeholder="حداقل"
             value={minPriceInput}
             onChange={(e) => setMinPriceInput(e.target.value)}
             className="h-8 text-xs"
@@ -319,7 +319,7 @@ export function ProductsPageContent() {
           <span className="text-muted-foreground">-</span>
           <Input
             type="number"
-            placeholder="Max"
+            placeholder="حداکثر"
             value={maxPriceInput}
             onChange={(e) => setMaxPriceInput(e.target.value)}
             className="h-8 text-xs"
@@ -331,14 +331,14 @@ export function ProductsPageContent() {
           className="mt-2 w-full"
           onClick={handlePriceFilter}
         >
-          Apply
+          اعمال
         </Button>
       </div>
 
       <Separator />
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold">Product Type</h3>
+        <h3 className="mb-3 text-sm font-semibold">نوع محصول</h3>
         <div className="space-y-2">
           {["gold_by_gram", "jewelry", "coin", "bar", "accessory"].map(
             (type) => (
@@ -369,16 +369,16 @@ export function ProductsPageContent() {
     <div className="container mx-auto px-4 py-6">
       <Breadcrumb
         items={[
-          { label: "Products" },
+          { label: "محصولات" },
         ]}
       />
 
       <div className="mt-4 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Products</h1>
+          <h1 className="text-2xl font-bold">محصولات</h1>
           {productsData?.meta && (
             <p className="text-sm text-muted-foreground mt-1">
-              {productsData.meta.totalItems} products found
+              {productsData.meta.totalItems} محصول یافت شد
             </p>
           )}
         </div>
@@ -391,7 +391,7 @@ export function ProductsPageContent() {
             onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
           >
             <SlidersHorizontal className="mr-2 h-4 w-4" />
-            Filters
+            فیلترها
           </Button>
 
           <Select
@@ -399,7 +399,7 @@ export function ProductsPageContent() {
             onValueChange={(value) => updateFilter("sort", value)}
           >
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Sort by" />
+              <SelectValue placeholder="مرتب‌سازی" />
             </SelectTrigger>
             <SelectContent>
               {SORT_OPTIONS.map((option) => (
@@ -414,7 +414,7 @@ export function ProductsPageContent() {
 
       {activeFilters.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-sm text-muted-foreground">Active filters:</span>
+          <span className="text-sm text-muted-foreground">فیلترهای فعال:</span>
           {activeFilters.map((filter) => (
             <Badge
               key={filter.key}
@@ -432,7 +432,7 @@ export function ProductsPageContent() {
             onClick={clearAllFilters}
             className="text-xs"
           >
-            Clear all
+            پاک کردن همه
           </Button>
         </div>
       )}
@@ -446,7 +446,7 @@ export function ProductsPageContent() {
             />
             <div className="absolute inset-y-0 left-0 w-80 bg-background p-4 overflow-y-auto">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold">Filters</h2>
+                <h2 className="text-lg font-semibold">فیلترها</h2>
                 <Button
                   variant="ghost"
                   size="icon"
@@ -467,7 +467,7 @@ export function ProductsPageContent() {
         <div className="flex-1">
           <ProductGrid
             products={productsData?.data || []}
-            emptyMessage="No products match your filters. Try adjusting your criteria."
+            emptyMessage="محصولی با فیلترهای شما مطابقت ندارد. معیارهای خود را تغییر دهید."
           />
 
           {productsData?.meta && productsData.meta.totalPages > 1 && (

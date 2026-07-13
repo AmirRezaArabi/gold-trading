@@ -85,31 +85,31 @@ export default function GoldInventoryPage() {
   const handleAddGold = async (data: AddGoldValues) => {
     try {
       await addGold.mutateAsync(data);
-      toast({ title: "Gold inventory updated" });
+      toast({ title: "موجودی طلا بروزرسانی شد" });
       setAddDialogOpen(false);
       addForm.reset();
     } catch {
-      toast({ title: "Failed to add gold", variant: "destructive" });
+      toast({ title: "خطا در افزودن طلا", variant: "destructive" });
     }
   };
 
   const handleReserveGold = async (data: ReserveGoldValues) => {
     try {
       await reserveGold.mutateAsync({ ...data, note: data.note || "" });
-      toast({ title: "Gold reserved for order" });
+      toast({ title: "طلا برای سفارش رزرو شد" });
       setReserveDialogOpen(false);
       reserveForm.reset();
     } catch {
-      toast({ title: "Failed to reserve gold", variant: "destructive" });
+      toast({ title: "خطا در رزرو طلا", variant: "destructive" });
     }
   };
 
   const handleReleaseGold = async (grams: number, orderId: string) => {
     try {
       await releaseGold.mutateAsync({ grams, orderId, note: "Released by seller" });
-      toast({ title: "Gold released" });
+      toast({ title: "طلا آزاد شد" });
     } catch {
-      toast({ title: "Failed to release gold", variant: "destructive" });
+      toast({ title: "خطا در آزادسازی طلا", variant: "destructive" });
     }
   };
 
@@ -129,13 +129,13 @@ export default function GoldInventoryPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Gold Inventory" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "موجودی طلا" }]} />
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Gold Inventory</h1>
+          <h1 className="text-2xl font-bold tracking-tight">موجودی طلا</h1>
           <p className="text-muted-foreground">
-            Manage your gold stock and reservations.
+            مدیریت موجودی و رزروهای طلا.
           </p>
         </div>
         <div className="flex gap-2">
@@ -143,14 +143,14 @@ export default function GoldInventoryPage() {
             <DialogTrigger asChild>
               <Button variant="outline">
                 <Lock className="mr-2 h-4 w-4" />
-                Reserve
+                رزرو
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Reserve Gold for Order</DialogTitle>
+                <DialogTitle>رزرو طلا برای سفارش</DialogTitle>
                 <DialogDescription>
-                  Reserve grams from your available inventory for an order.
+                  گرم طلا از موجودی قابل دسترس برای یک سفارش رزرو کنید.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={reserveForm.handleSubmit(handleReserveGold)} className="space-y-4">
@@ -159,16 +159,16 @@ export default function GoldInventoryPage() {
                   <Input type="number" step="0.01" min={0.1} {...reserveForm.register("grams", { valueAsNumber: true })} error={reserveForm.formState.errors.grams?.message} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Order ID</Label>
-                  <Input placeholder="Order ID" {...reserveForm.register("orderId")} error={reserveForm.formState.errors.orderId?.message} />
+                  <Label>شناسه سفارش</Label>
+                  <Input placeholder="شناسه سفارش" {...reserveForm.register("orderId")} error={reserveForm.formState.errors.orderId?.message} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Note (optional)</Label>
-                  <Input placeholder="Optional note" {...reserveForm.register("note")} />
+                  <Label>یادداشت (اختیاری)</Label>
+                  <Input placeholder="یادداشت اختیاری" {...reserveForm.register("note")} />
                 </div>
                 <DialogFooter>
-                  <Button type="button" variant="outline" onClick={() => setReserveDialogOpen(false)}>Cancel</Button>
-                  <Button type="submit" disabled={reserveGold.isPending}>Reserve</Button>
+                  <Button type="button" variant="outline" onClick={() => setReserveDialogOpen(false)}>لغو</Button>
+                  <Button type="submit" disabled={reserveGold.isPending}>رزرو</Button>
                 </DialogFooter>
               </form>
             </DialogContent>
@@ -178,28 +178,28 @@ export default function GoldInventoryPage() {
             <DialogTrigger asChild>
               <Button>
                 <Plus className="mr-2 h-4 w-4" />
-                Add Gold
+                افزودن طلا
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add Gold to Inventory</DialogTitle>
+                <DialogTitle>افزودن طلا به موجودی</DialogTitle>
                 <DialogDescription>
-                  Add grams to your available inventory.
+                  گرم به موجودی قابل دسترس اضافه کنید.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={addForm.handleSubmit(handleAddGold)} className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Grams</Label>
+                  <Label>گرم</Label>
                   <Input type="number" step="0.01" min={0.1} {...addForm.register("grams", { valueAsNumber: true })} error={addForm.formState.errors.grams?.message} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Note</Label>
-                  <Textarea placeholder="e.g. Purchased from supplier..." {...addForm.register("note")} error={addForm.formState.errors.note?.message} />
+                  <Label>یادداشت</Label>
+                  <Textarea placeholder="مثلاً: خرید از تامین‌کننده..." {...addForm.register("note")} error={addForm.formState.errors.note?.message} />
                 </div>
                 <DialogFooter>
-                  <Button type="button" variant="outline" onClick={() => setAddDialogOpen(false)}>Cancel</Button>
-                  <Button type="submit" disabled={addGold.isPending}>Add Gold</Button>
+                  <Button type="button" variant="outline" onClick={() => setAddDialogOpen(false)}>لغو</Button>
+                  <Button type="submit" disabled={addGold.isPending}>افزودن طلا</Button>
                 </DialogFooter>
               </form>
             </DialogContent>
@@ -212,7 +212,7 @@ export default function GoldInventoryPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Total Inventory</p>
+                <p className="text-sm font-medium text-muted-foreground">کل موجودی</p>
                 {isLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold text-gold-dark">{formatGoldWeight(inventory?.totalGrams ?? 0)}</p>}
               </div>
               <div className="rounded-lg bg-gold/10 p-3"><Coins className="h-5 w-5 text-gold-dark" /></div>
@@ -223,7 +223,7 @@ export default function GoldInventoryPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Available</p>
+                <p className="text-sm font-medium text-muted-foreground">موجود</p>
                 {isLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold text-emerald-600">{formatGoldWeight(inventory?.availableGrams ?? 0)}</p>}
               </div>
               <div className="rounded-lg bg-emerald-500/10 p-3"><Unlock className="h-5 w-5 text-emerald-500" /></div>
@@ -234,7 +234,7 @@ export default function GoldInventoryPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Reserved</p>
+                <p className="text-sm font-medium text-muted-foreground">رزرو شده</p>
                 {isLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold text-amber-600">{formatGoldWeight(inventory?.reservedGrams ?? 0)}</p>}
               </div>
               <div className="rounded-lg bg-amber-500/10 p-3"><Lock className="h-5 w-5 text-amber-500" /></div>
@@ -245,7 +245,7 @@ export default function GoldInventoryPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Current Price</p>
+                <p className="text-sm font-medium text-muted-foreground">قیمت فعلی</p>
                 {goldPriceLoading ? (
                   <Skeleton className="mt-2 h-8 w-24" />
                 ) : (
@@ -267,7 +267,7 @@ export default function GoldInventoryPage() {
 
       <Tabs defaultValue="history">
         <TabsList>
-          <TabsTrigger value="history">Inventory History</TabsTrigger>
+          <TabsTrigger value="history">تاریخچه موجودی</TabsTrigger>
         </TabsList>
         <TabsContent value="history">
           <Card>
@@ -285,7 +285,7 @@ export default function GoldInventoryPage() {
               ) : !inventory?.history?.length ? (
                 <div className="flex flex-col items-center py-12">
                   <Coins className="h-10 w-10 text-muted-foreground mb-3" />
-                  <p className="text-sm text-muted-foreground">No inventory history yet.</p>
+                  <p className="text-sm text-muted-foreground">هنوز تاریخچه‌ای ثبت نشده.</p>
                 </div>
               ) : (
                 <div className="divide-y">
@@ -295,7 +295,9 @@ export default function GoldInventoryPage() {
                         {historyTypeIcons[entry.type] || <Minus className="h-4 w-4" />}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium capitalize">{entry.type} Gold</p>
+                        <p className="text-sm font-medium capitalize">
+                          {entry.type === "add" ? "افزودن" : entry.type === "reserve" ? "رزرو" : entry.type === "release" ? "آزادسازی" : entry.type === "sold" ? "فروش" : entry.type} طلا
+                        </p>
                         <p className="text-xs text-muted-foreground">{entry.note}</p>
                       </div>
                       <div className="text-right">
@@ -313,7 +315,7 @@ export default function GoldInventoryPage() {
                       </div>
                       {entry.type === "reserve" && entry.orderId && (
                         <Button variant="ghost" size="sm" onClick={() => handleReleaseGold(entry.grams, entry.orderId!)}>
-                          <Unlock className="mr-1 h-3 w-3" /> Release
+                          <Unlock className="mr-1 h-3 w-3" /> آزادسازی
                         </Button>
                       )}
                     </div>

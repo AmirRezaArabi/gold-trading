@@ -57,11 +57,11 @@ const productSchema = z.object({
 type ProductFormValues = output<typeof productSchema>;
 
 const steps = [
-  { id: 1, title: "Basic Info" },
-  { id: 2, title: "Gold Details" },
-  { id: 3, title: "Images" },
-  { id: 4, title: "SEO" },
-  { id: 5, title: "Preview" },
+  { id: 1, title: "اطلاعات پایه" },
+  { id: 2, title: "مشخصات طلا" },
+  { id: 3, title: "تصاویر" },
+  { id: 4, title: "سئو" },
+  { id: 5, title: "پیش‌نمایش" },
 ];
 
 export default function NewProductPage() {
@@ -169,10 +169,10 @@ export default function NewProductPage() {
         price: calculatedPrice,
       };
       await createProduct.mutateAsync(productData as never);
-      toast({ title: "Product created successfully" });
+      toast({ title: "محصول با موفقیت ایجاد شد" });
       router.push("/seller/products");
     } catch {
-      toast({ title: "Failed to create product", variant: "destructive" });
+      toast({ title: "خطا در ایجاد محصول", variant: "destructive" });
     }
   };
 
@@ -180,16 +180,16 @@ export default function NewProductPage() {
     <div className="space-y-6">
       <Breadcrumb
         items={[
-          { label: "Seller", href: "/seller" },
-          { label: "Products", href: "/seller/products" },
-          { label: "New Product" },
+          { label: "فروشنده", href: "/seller" },
+          { label: "محصولات", href: "/seller/products" },
+          { label: "محصول جدید" },
         ]}
       />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Add New Product</h1>
+        <h1 className="text-2xl font-bold tracking-tight">افزودن محصول جدید</h1>
         <p className="text-muted-foreground">
-          Create a new product listing for your store.
+          ایجاد لیست محصول جدید برای فروشگاه.
         </p>
       </div>
 
@@ -232,24 +232,24 @@ export default function NewProductPage() {
         {currentStep === 1 && (
           <Card>
             <CardHeader>
-              <CardTitle>Basic Information</CardTitle>
+              <CardTitle>اطلاعات پایه</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Product Name *</Label>
+                <Label htmlFor="name">نام محصول *</Label>
                 <Input
                   id="name"
-                  placeholder="e.g. 24K Gold Ring"
+                  placeholder="مثلاً: انگشتر طلای ۲۴ عیار"
                   error={errors.name?.message}
                   {...register("name")}
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Description *</Label>
+                <Label htmlFor="description">توضیحات *</Label>
                 <Textarea
                   id="description"
-                  placeholder="Describe your product..."
+                  placeholder="محصول خود را توضیح دهید..."
                   rows={4}
                   error={errors.description?.message}
                   {...register("description")}
@@ -257,10 +257,10 @@ export default function NewProductPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="shortDescription">Short Description</Label>
+                <Label htmlFor="shortDescription">توضیح کوتاه</Label>
                 <Textarea
                   id="shortDescription"
-                  placeholder="Brief description (max 200 chars)"
+                  placeholder="توضیح مختصر (حداکثر ۲۰۰ کاراکتر)"
                   rows={2}
                   error={errors.shortDescription?.message}
                   {...register("shortDescription")}
@@ -269,13 +269,13 @@ export default function NewProductPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label>Category *</Label>
+                  <Label>دسته‌بندی *</Label>
                   <Select
                     value={formValues.categoryId}
                     onValueChange={(v) => setValue("categoryId", v)}
                   >
                     <SelectTrigger error={errors.categoryId?.message}>
-                      <SelectValue placeholder="Select category" />
+                      <SelectValue placeholder="انتخاب دسته‌بندی" />
                     </SelectTrigger>
                     <SelectContent>
                       {categories.map((cat) => (
@@ -288,13 +288,13 @@ export default function NewProductPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Brand *</Label>
+                  <Label>برند *</Label>
                   <Select
                     value={formValues.brandId}
                     onValueChange={(v) => setValue("brandId", v)}
                   >
                     <SelectTrigger error={errors.brandId?.message}>
-                      <SelectValue placeholder="Select brand" />
+                      <SelectValue placeholder="انتخاب برند" />
                     </SelectTrigger>
                     <SelectContent>
                       {brands.map((brand) => (
@@ -309,7 +309,7 @@ export default function NewProductPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="space-y-2">
-                  <Label>Product Type *</Label>
+                  <Label>نوع محصول *</Label>
                   <Select
                     value={formValues.type}
                     onValueChange={(v: "gold_bar" | "gold_coin" | "jewelry" | "custom") =>
@@ -320,26 +320,26 @@ export default function NewProductPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="gold_bar">Gold Bar</SelectItem>
-                      <SelectItem value="gold_coin">Gold Coin</SelectItem>
-                      <SelectItem value="jewelry">Jewelry</SelectItem>
-                      <SelectItem value="custom">Custom</SelectItem>
+                      <SelectItem value="gold_bar">شمش طلا</SelectItem>
+                      <SelectItem value="gold_coin">سکه طلا</SelectItem>
+                      <SelectItem value="jewelry">زیورآلات</SelectItem>
+                      <SelectItem value="custom">سفارشی</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="sku">SKU *</Label>
+                  <Label htmlFor="sku">کد کالا *</Label>
                   <Input
                     id="sku"
-                    placeholder="e.g. GR-24K-001"
+                    placeholder="مثلاً: GR-24K-001"
                     error={errors.sku?.message}
                     {...register("sku")}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="stock">Stock *</Label>
+                  <Label htmlFor="stock">موجودی *</Label>
                   <Input
                     id="stock"
                     type="number"
@@ -352,10 +352,10 @@ export default function NewProductPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="tags">Tags (comma separated)</Label>
+                <Label htmlFor="tags">برچسب‌ها (با کاما جدا کنید)</Label>
                 <Input
                   id="tags"
-                  placeholder="e.g. gold, ring, 24k, jewelry"
+                  placeholder="مثلاً: طلا، انگشتر، ۲۴ عیار، زیورآلات"
                   {...register("tags")}
                 />
               </div>
@@ -368,13 +368,13 @@ export default function NewProductPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Coins className="h-5 w-5 text-gold-dark" />
-                Gold Details
+                مشخصات طلا
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="goldWeight">Gold Weight (grams) *</Label>
+                  <Label htmlFor="goldWeight">وزن طلا (گرم) *</Label>
                   <Input
                     id="goldWeight"
                     type="number"
@@ -387,7 +387,7 @@ export default function NewProductPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="goldPurity">Gold Purity (%) *</Label>
+                  <Label htmlFor="goldPurity">خلوص طلا (%) *</Label>
                   <Input
                     id="goldPurity"
                     type="number"
@@ -403,7 +403,7 @@ export default function NewProductPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="space-y-2">
-                  <Label>Karat *</Label>
+                  <Label>عیار *</Label>
                   <Select
                     value={formValues.karat}
                     onValueChange={(v) => setValue("karat", v)}
@@ -423,7 +423,7 @@ export default function NewProductPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="makingFee">Making Fee ($)</Label>
+                  <Label htmlFor="makingFee">اجرت ساخت ($)</Label>
                   <Input
                     id="makingFee"
                     type="number"
@@ -436,7 +436,7 @@ export default function NewProductPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="profitPercent">Profit Margin (%)</Label>
+                  <Label htmlFor="profitPercent">حاشیه سود (%)</Label>
                   <Input
                     id="profitPercent"
                     type="number"
@@ -451,18 +451,18 @@ export default function NewProductPage() {
               </div>
 
               <div className="rounded-lg border bg-muted/50 p-4">
-                <p className="text-sm text-muted-foreground">Price Calculation</p>
+                <p className="text-sm text-muted-foreground">محاسبه قیمت</p>
                 <div className="mt-2 space-y-1 text-sm">
                   <div className="flex justify-between">
-                    <span>Gold base price:</span>
+                    <span>قیمت پایه طلا:</span>
                     <span>{formatPrice((goldPrice?.buyPrice || 0) * formValues.goldWeight)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Making fee:</span>
+                    <span>اجرت ساخت:</span>
                     <span>{formatPrice(formValues.makingFee || 0)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Profit ({formValues.profitPercent || 0}%):</span>
+                    <span>سود ({formValues.profitPercent || 0}%):</span>
                     <span>
                       {formatPrice(
                         ((goldPrice?.buyPrice || 0) * formValues.goldWeight + (formValues.makingFee || 0)) *
@@ -472,7 +472,7 @@ export default function NewProductPage() {
                   </div>
                   <Separator className="my-2" />
                   <div className="flex justify-between text-base font-bold">
-                    <span>Final Price:</span>
+                    <span>قیمت نهایی:</span>
                     <span>{formatPrice(calculatedPrice)}</span>
                   </div>
                 </div>
@@ -484,23 +484,23 @@ export default function NewProductPage() {
         {currentStep === 3 && (
           <Card>
             <CardHeader>
-              <CardTitle>Product Images</CardTitle>
+              <CardTitle>تصاویر محصول</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex gap-2">
                 <Input
-                  placeholder="Paste image URL and press Add"
+                  placeholder="آدرس تصویر را وارد کرده و افزودن را بزنید"
                   value={imageInput}
                   onChange={(e) => setImageInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addImage())}
                 />
                 <Button type="button" onClick={addImage} variant="outline">
                   <Upload className="mr-2 h-4 w-4" />
-                  Add
+                  افزودن
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Enter image URLs and click Add. The first image will be the primary image.
+                آدرس تصاویر را وارد کرده و افزودن را بزنید. تصویر اول به عنوان تصویر اصلی نمایش داده می‌شود.
               </p>
 
               {images.length > 0 ? (
@@ -526,7 +526,7 @@ export default function NewProductPage() {
                       </button>
                       {index === 0 && (
                         <Badge variant="default" className="absolute left-1 top-1 text-xs">
-                          Primary
+                          اصلی
                         </Badge>
                       )}
                     </div>
@@ -535,9 +535,9 @@ export default function NewProductPage() {
               ) : (
                 <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-12">
                   <Upload className="h-10 w-10 text-muted-foreground" />
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    No images added yet. Paste image URLs above.
-                  </p>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      هنوز تصویری اضافه نشده. آدرس تصاویر را در بالا وارد کنید.
+                    </p>
                 </div>
               )}
             </CardContent>
@@ -547,14 +547,14 @@ export default function NewProductPage() {
         {currentStep === 4 && (
           <Card>
             <CardHeader>
-              <CardTitle>SEO Settings</CardTitle>
+              <CardTitle>تنظیمات سئو</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="metaTitle">Meta Title</Label>
+                <Label htmlFor="metaTitle">عنوان متا</Label>
                 <Input
                   id="metaTitle"
-                  placeholder="SEO title (max 60 characters)"
+                  placeholder="عنوان سئو (حداکثر ۶۰ کاراکتر)"
                   maxLength={60}
                   error={errors.metaTitle?.message}
                   {...register("metaTitle")}
@@ -565,10 +565,10 @@ export default function NewProductPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="metaDescription">Meta Description</Label>
+                <Label htmlFor="metaDescription">توضیحات متا</Label>
                 <Textarea
                   id="metaDescription"
-                  placeholder="SEO description (max 160 characters)"
+                  placeholder="توضیحات سئو (حداکثر ۱۶۰ کاراکتر)"
                   maxLength={160}
                   rows={3}
                   error={errors.metaDescription?.message}
@@ -580,10 +580,10 @@ export default function NewProductPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="metaKeywords">Keywords (comma separated)</Label>
+                <Label htmlFor="metaKeywords">کلمات کلیدی (با کاما جدا کنید)</Label>
                 <Input
                   id="metaKeywords"
-                  placeholder="e.g. gold ring, 24k gold, jewelry"
+                  placeholder="مثلاً: انگشتر طلا، طلای ۲۴ عیار، زیورآلات"
                   {...register("metaKeywords")}
                 />
               </div>
@@ -594,7 +594,7 @@ export default function NewProductPage() {
         {currentStep === 5 && (
           <Card>
             <CardHeader>
-              <CardTitle>Product Preview</CardTitle>
+              <CardTitle>پیش‌نمایش محصول</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid gap-6 sm:grid-cols-2">
@@ -609,7 +609,7 @@ export default function NewProductPage() {
                     </div>
                   ) : (
                     <div className="flex aspect-square items-center justify-center rounded-lg border bg-muted">
-                      <span className="text-sm text-muted-foreground">No image</span>
+                      <span className="text-sm text-muted-foreground">بدون تصویر</span>
                     </div>
                   )}
                   {images.length > 1 && (
@@ -630,7 +630,7 @@ export default function NewProductPage() {
 
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-xl font-bold">{formValues.name || "Untitled Product"}</h3>
+                    <h3 className="text-xl font-bold">{formValues.name || "محصول بدون عنوان"}</h3>
                     <p className="mt-1 text-2xl font-bold text-primary">
                       {formatPrice(calculatedPrice)}
                     </p>
@@ -640,39 +640,39 @@ export default function NewProductPage() {
 
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Category</span>
+                      <span className="text-muted-foreground">دسته‌بندی</span>
                       <span>
                         {categories.find((c) => c.id === formValues.categoryId)?.name || "-"}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Brand</span>
+                      <span className="text-muted-foreground">برند</span>
                       <span>
                         {brands.find((b) => b.id === formValues.brandId)?.name || "-"}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Type</span>
+                      <span className="text-muted-foreground">نوع</span>
                       <span>{formValues.type?.replace("_", " ")                    .replace(/\b\w/g, (l: string) => l.toUpperCase())}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Gold Weight</span>
+                      <span className="text-muted-foreground">وزن طلا</span>
                       <span>{formValues.goldWeight}g</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Purity</span>
+                      <span className="text-muted-foreground">خلوص</span>
                       <span>{formValues.goldPurity}%</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Karat</span>
+                      <span className="text-muted-foreground">عیار</span>
                       <span>{formValues.karat}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Stock</span>
+                      <span className="text-muted-foreground">موجودی</span>
                       <span>{formValues.stock}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">SKU</span>
+                      <span className="text-muted-foreground">کد کالا</span>
                       <span>{formValues.sku}</span>
                     </div>
                   </div>
@@ -680,9 +680,9 @@ export default function NewProductPage() {
                   <Separator />
 
                   <div>
-                    <p className="text-sm font-medium">Description</p>
+                    <p className="text-sm font-medium">توضیحات</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      {formValues.description || "No description"}
+                      {formValues.description || "بدون توضیحات"}
                     </p>
                   </div>
                 </div>
@@ -699,17 +699,17 @@ export default function NewProductPage() {
             disabled={currentStep === 1}
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Previous
+            قبلی
           </Button>
 
           {currentStep < steps.length ? (
             <Button type="button" onClick={handleNext}>
-              Next
+              بعدی
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           ) : (
             <Button type="submit" disabled={createProduct.isPending}>
-              {createProduct.isPending ? "Creating..." : "Create Product"}
+              {createProduct.isPending ? "در حال ایجاد..." : "ایجاد محصول"}
             </Button>
           )}
         </div>

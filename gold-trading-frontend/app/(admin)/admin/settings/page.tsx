@@ -65,7 +65,7 @@ interface PlatformSettings {
 
 const mockSettings: PlatformSettings = {
   platformName: "GoldTrade",
-  platformDescription: "Premium gold trading platform",
+  platformDescription: "پلتفرم پرمیوم معاملات طلا",
   contactEmail: "support@goldtrade.com",
   contactPhone: "+1 (555) 123-4567",
   supportUrl: "https://support.goldtrade.com",
@@ -102,10 +102,10 @@ export default function AdminSettingsPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Settings updated successfully" });
+      toast({ title: "تنظیمات با موفقیت بروزرسانی شد" });
     },
     onError: () => {
-      toast({ title: "Failed to update settings", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی تنظیمات", variant: "destructive" });
     },
   });
 
@@ -117,9 +117,9 @@ export default function AdminSettingsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Platform Settings</h1>
+          <h1 className="text-2xl font-bold">تنظیمات پلتفرم</h1>
           <p className="text-muted-foreground">
-            Configure platform settings, tax, and integrations.
+            پیکربندی تنظیمات، مالیات و اتصالات پلتفرم.
           </p>
         </div>
         <Button onClick={handleSave} disabled={updateSettings.isPending}>
@@ -128,7 +128,7 @@ export default function AdminSettingsPage() {
           ) : (
             <Save className="mr-2 h-4 w-4" />
           )}
-          Save Changes
+          ذخیره تغییرات
         </Button>
       </div>
 
@@ -136,38 +136,38 @@ export default function AdminSettingsPage() {
         <TabsList className="flex-wrap">
           <TabsTrigger value="general" className="gap-1">
             <Globe className="h-3 w-3" />
-            General
+            عمومی
           </TabsTrigger>
           <TabsTrigger value="tax" className="gap-1">
             <CreditCard className="h-3 w-3" />
-            Tax & Commission
+            مالیات و کمیسیون
           </TabsTrigger>
           <TabsTrigger value="gold" className="gap-1">
             <Coins className="h-3 w-3" />
-            Gold Settings
+            تنظیمات طلا
           </TabsTrigger>
           <TabsTrigger value="email" className="gap-1">
             <Mail className="h-3 w-3" />
-            Email / SMS
+            ایمیل / پیامک
           </TabsTrigger>
           <TabsTrigger value="api" className="gap-1">
             <Key className="h-3 w-3" />
-            API Keys
+            کلیدهای API
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="general" className="mt-4">
           <Card>
             <CardHeader>
-              <CardTitle>General Settings</CardTitle>
+              <CardTitle>تنظیمات عمومی</CardTitle>
               <CardDescription>
-                Basic platform configuration and contact information
+                پیکربندی اصلی پلتفرم و اطلاعات تماس
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label>Platform Name</Label>
+                  <Label>نام پلتفرم</Label>
                   <Input
                     value={settings.platformName}
                     onChange={(e) =>
@@ -176,7 +176,7 @@ export default function AdminSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Default Currency</Label>
+                  <Label>ارز پیش‌فرض</Label>
                   <Select
                     value={settings.defaultCurrency}
                     onValueChange={(v) =>
@@ -187,17 +187,17 @@ export default function AdminSettingsPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="USD">USD - US Dollar</SelectItem>
-                      <SelectItem value="EUR">EUR - Euro</SelectItem>
-                      <SelectItem value="GBP">GBP - British Pound</SelectItem>
-                      <SelectItem value="SAR">SAR - Saudi Riyal</SelectItem>
-                      <SelectItem value="AED">AED - UAE Dirham</SelectItem>
+                      <SelectItem value="USD">دلار آمریکا - USD</SelectItem>
+                      <SelectItem value="EUR">یورو - EUR</SelectItem>
+                      <SelectItem value="GBP">پوند انگلیس - GBP</SelectItem>
+                      <SelectItem value="SAR">ریال عربستان - SAR</SelectItem>
+                      <SelectItem value="AED">درهم امارات - AED</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Platform Description</Label>
+                <Label>توضیحات پلتفرم</Label>
                 <Textarea
                   value={settings.platformDescription}
                   onChange={(e) =>
@@ -212,11 +212,11 @@ export default function AdminSettingsPage() {
               <Separator />
               <h3 className="font-semibold flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                Contact Information
+                اطلاعات تماس
               </h3>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label>Contact Email</Label>
+                  <Label>ایمیل تماس</Label>
                   <Input
                     type="email"
                     value={settings.contactEmail}
@@ -229,7 +229,7 @@ export default function AdminSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Contact Phone</Label>
+                  <Label>تلفن تماس</Label>
                   <Input
                     value={settings.contactPhone}
                     onChange={(e) =>
@@ -241,7 +241,7 @@ export default function AdminSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Support URL</Label>
+                  <Label>آدرس پشتیبانی</Label>
                   <Input
                     value={settings.supportUrl}
                     onChange={(e) =>
@@ -257,9 +257,9 @@ export default function AdminSettingsPage() {
         <TabsContent value="tax" className="mt-4">
           <Card>
             <CardHeader>
-              <CardTitle>Tax & Commission Settings</CardTitle>
+              <CardTitle>تنظیمات مالیات و کمیسیون</CardTitle>
               <CardDescription>
-                Configure VAT/tax rates and platform commission
+                پیکربندی نرخ مالیات و کمیسیون پلتفرم
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -267,17 +267,16 @@ export default function AdminSettingsPage() {
                 <AlertTriangle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
                 <div className="text-sm">
                   <p className="font-medium text-amber-800">
-                    Important: Tax Configuration
+                    مهم: پیکربندی مالیات
                   </p>
                   <p className="text-amber-700">
-                    Changes to tax rates will affect all future orders. Consult
-                    with your tax advisor before making changes.
+                    تغییرات نرخ مالیات بر تمام سفارشات آینده تاثیر می‌گذارد. قبل از تغییر با مشاور مالیاتی خود مشورت کنید.
                   </p>
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label>VAT / Tax Rate (%)</Label>
+                  <Label>نرخ مالیات بر ارزش افزوده (%)</Label>
                   <Input
                     type="number"
                     min="0"
@@ -292,11 +291,11 @@ export default function AdminSettingsPage() {
                     }
                   />
                   <p className="text-xs text-muted-foreground">
-                    Applied to all orders at checkout
+                    اعمال شده به تمام سفارشات در مرحله پرداخت
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <Label>Platform Commission Rate (%)</Label>
+                  <Label>نرخ کمیسیون پلتفرم (%)</Label>
                   <Input
                     type="number"
                     min="0"
@@ -311,36 +310,36 @@ export default function AdminSettingsPage() {
                     }
                   />
                   <p className="text-xs text-muted-foreground">
-                    Platform fee deducted from each seller sale
+                    کارمزد پلتفرم از هر فروش فروشنده کسر می‌شود
                   </p>
                 </div>
               </div>
               <div className="rounded-lg border p-4">
-                <p className="text-sm font-medium mb-2">Preview</p>
+                <p className="text-sm font-medium mb-2">پیش‌نمایش</p>
                 <div className="space-y-1 text-sm text-muted-foreground">
                   <div className="flex justify-between">
-                    <span>Order Amount</span>
+                    <span>مبلغ سفارش</span>
                     <span>$100.00</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Tax ({settings.taxRate}%)</span>
+                    <span>مالیات ({settings.taxRate}%)</span>
                     <span>${(100 * settings.taxRate / 100).toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Customer Pays</span>
+                    <span>مبلغ پرداختی مشتری</span>
                     <span className="font-medium text-foreground">
                       ${(100 + 100 * settings.taxRate / 100).toFixed(2)}
                     </span>
                   </div>
                   <Separator className="my-2" />
                   <div className="flex justify-between">
-                    <span>Seller Receives</span>
+                    <span>مبلغ دریافتی فروشنده</span>
                     <span>
                       ${(100 - 100 * settings.commissionRate / 100).toFixed(2)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Platform Commission</span>
+                    <span>کمیسیون پلتفرم</span>
                     <span>
                       ${(100 * settings.commissionRate / 100).toFixed(2)}
                     </span>
@@ -354,14 +353,14 @@ export default function AdminSettingsPage() {
         <TabsContent value="gold" className="mt-4">
           <Card>
             <CardHeader>
-              <CardTitle>Gold Price Settings</CardTitle>
+              <CardTitle>تنظیمات قیمت طلا</CardTitle>
               <CardDescription>
-                Configure gold price update frequency and sources
+                پیکربندی فرکانس و منابع بروزرسانی قیمت طلا
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label>Price Update Interval (seconds)</Label>
+                <Label>فاصله بروزرسانی قیمت (ثانیه)</Label>
                 <Select
                   value={String(settings.goldPriceUpdateInterval)}
                   onValueChange={(v) =>
@@ -375,25 +374,25 @@ export default function AdminSettingsPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="15">Every 15 seconds</SelectItem>
-                    <SelectItem value="30">Every 30 seconds</SelectItem>
-                    <SelectItem value="60">Every 1 minute</SelectItem>
-                    <SelectItem value="300">Every 5 minutes</SelectItem>
-                    <SelectItem value="600">Every 10 minutes</SelectItem>
+                    <SelectItem value="15">هر ۱۵ ثانیه</SelectItem>
+                    <SelectItem value="30">هر ۳۰ ثانیه</SelectItem>
+                    <SelectItem value="60">هر ۱ دقیقه</SelectItem>
+                    <SelectItem value="300">هر ۵ دقیقه</SelectItem>
+                    <SelectItem value="600">هر ۱۰ دقیقه</SelectItem>
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted-foreground">
-                  How often the platform fetches updated gold prices
+                  دفعات دریافت قیمت جدید طلا توسط پلتفرم
                 </p>
               </div>
               <Separator />
               <div className="space-y-4">
-                <h3 className="font-semibold">Price Sources</h3>
+                <h3 className="font-semibold">منابع قیمت</h3>
                 <div className="space-y-3">
                   {[
-                    { name: "Gold API", status: "active", url: "https://api.goldapi.io" },
-                    { name: "Manual Admin Entry", status: "active", url: "N/A" },
-                    { name: "Market Feed", status: "inactive", url: "https://feed.goldmarket.com" },
+                    { name: "API طلا", status: "active", url: "https://api.goldapi.io" },
+                    { name: "ورود دستی مدیر", status: "active", url: "N/A" },
+                    { name: "فید بازار", status: "inactive", url: "https://feed.goldmarket.com" },
                   ].map((source) => (
                     <div
                       key={source.name}
@@ -410,7 +409,7 @@ export default function AdminSettingsPage() {
                           source.status === "active" ? "success" : "secondary"
                         }
                       >
-                        {source.status}
+                        {source.status === "active" ? "فعال" : "غیرفعال"}
                       </Badge>
                     </div>
                   ))}
@@ -423,15 +422,15 @@ export default function AdminSettingsPage() {
         <TabsContent value="email" className="mt-4 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Email Settings (SMTP)</CardTitle>
+              <CardTitle>تنظیمات ایمیل (SMTP)</CardTitle>
               <CardDescription>
-                Configure email delivery settings
+                پیکربندی تنظیمات ارسال ایمیل
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label>SMTP Host</Label>
+                  <Label>هاست SMTP</Label>
                   <Input
                     value={settings.smtpHost}
                     onChange={(e) =>
@@ -440,7 +439,7 @@ export default function AdminSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>SMTP Port</Label>
+                  <Label>پورت SMTP</Label>
                   <Input
                     value={settings.smtpPort}
                     onChange={(e) =>
@@ -449,7 +448,7 @@ export default function AdminSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>SMTP Username</Label>
+                  <Label>نام کاربری SMTP</Label>
                   <Input
                     value={settings.smtpUser}
                     onChange={(e) =>
@@ -458,7 +457,7 @@ export default function AdminSettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>SMTP Password</Label>
+                  <Label>رمز عبور SMTP</Label>
                   <div className="relative">
                     <Input
                       type={showPassword ? "text" : "password"}
@@ -487,22 +486,22 @@ export default function AdminSettingsPage() {
               </div>
               <Button variant="outline" size="sm">
                 <Mail className="mr-2 h-4 w-4" />
-                Send Test Email
+                ارسال ایمیل آزمایشی
               </Button>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>SMS Settings</CardTitle>
+              <CardTitle>تنظیمات پیامک</CardTitle>
               <CardDescription>
-                Configure SMS notification delivery
+                پیکربندی ارسال اعلان پیامک
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label>SMS Provider</Label>
+                  <Label>ارائه‌دهنده پیامک</Label>
                   <Select
                     value={settings.smsProvider}
                     onValueChange={(v) =>
@@ -520,7 +519,7 @@ export default function AdminSettingsPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>API Key</Label>
+                  <Label>کلید API</Label>
                   <Input
                     type="password"
                     value={settings.smsApiKey}
@@ -532,7 +531,7 @@ export default function AdminSettingsPage() {
               </div>
               <Button variant="outline" size="sm">
                 <Phone className="mr-2 h-4 w-4" />
-                Send Test SMS
+                ارسال پیامک آزمایشی
               </Button>
             </CardContent>
           </Card>
@@ -543,14 +542,14 @@ export default function AdminSettingsPage() {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle>API Keys</CardTitle>
+                  <CardTitle>کلیدهای API</CardTitle>
                   <CardDescription>
-                    Manage platform API keys for integrations
+                    مدیریت کلیدهای API پلتفرم برای اتصالات
                   </CardDescription>
                 </div>
                 <Button size="sm">
                   <Key className="mr-2 h-4 w-4" />
-                  Generate New Key
+                  ایجاد کلید جدید
                 </Button>
               </div>
             </CardHeader>
@@ -567,7 +566,7 @@ export default function AdminSettingsPage() {
                         <Badge
                           variant={apiKey.isActive ? "success" : "secondary"}
                         >
-                          {apiKey.isActive ? "Active" : "Inactive"}
+                          {apiKey.isActive ? "فعال" : "غیرفعال"}
                         </Badge>
                       </div>
                       <div className="flex items-center gap-2">
@@ -580,21 +579,21 @@ export default function AdminSettingsPage() {
                           className="h-6 w-6"
                           onClick={() => {
                             navigator.clipboard.writeText(apiKey.key);
-                            toast({ title: "API key copied" });
+                            toast({ title: "کلید API کپی شد" });
                           }}
                         >
                           <Copy className="h-3 w-3" />
                         </Button>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        Last used:{" "}
+                        آخرین استفاده:{" "}
                         {new Date(apiKey.lastUsed).toLocaleDateString()}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Button variant="ghost" size="sm">
                         <Shield className="mr-2 h-4 w-4" />
-                        {apiKey.isActive ? "Revoke" : "Enable"}
+                        {apiKey.isActive ? "لغو" : "فعال کردن"}
                       </Button>
                     </div>
                   </div>
@@ -604,9 +603,7 @@ export default function AdminSettingsPage() {
                 <div className="flex items-start gap-2">
                   <Shield className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                   <p className="text-xs text-muted-foreground">
-                    Keep your API keys secure. Never share them publicly or
-                    commit them to version control. If a key is compromised,
-                    revoke it immediately and generate a new one.
+                    کلیدهای API خود را ایمن نگه دارید. هرگز آنها را به طور عمومی به اشتراک نگذارید یا در کنترل نسخه ذخیره نکنید. در صورت نفوذ کلید، فورا آن را لغو و کلید جدید ایجاد کنید.
                   </p>
                 </div>
               </div>

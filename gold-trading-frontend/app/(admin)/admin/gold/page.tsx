@@ -148,7 +148,7 @@ export default function AdminGoldPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Gold price updated successfully" });
+      toast({ title: "قیمت طلا با موفقیت بروزرسانی شد" });
       queryClient.invalidateQueries({ queryKey: ["gold", "price"] });
       queryClient.invalidateQueries({ queryKey: ["admin", "gold", "history"] });
       setUpdateOpen(false);
@@ -157,7 +157,7 @@ export default function AdminGoldPage() {
       setPriceNotes("");
     },
     onError: () => {
-      toast({ title: "Failed to update gold price", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی قیمت طلا", variant: "destructive" });
     },
   });
 
@@ -174,9 +174,9 @@ export default function AdminGoldPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Gold Price Management</h1>
+          <h1 className="text-2xl font-bold">مدیریت قیمت طلا</h1>
           <p className="text-muted-foreground">
-            Monitor and manage gold prices across the platform.
+            نظارت و مدیریت قیمت طلا در پلتفرم.
           </p>
         </div>
         <Button onClick={() => {
@@ -185,7 +185,7 @@ export default function AdminGoldPage() {
           setUpdateOpen(true);
         }}>
           <Edit className="mr-2 h-4 w-4" />
-          Update Price
+          بروزرسانی قیمت
         </Button>
       </div>
 
@@ -194,9 +194,9 @@ export default function AdminGoldPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Coins className="h-5 w-5 text-gold" />
-              Current Gold Price
+              قیمت فعلی طلا
             </CardTitle>
-            <CardDescription>Real-time gold price display</CardDescription>
+            <CardDescription>نمایش لحظه‌ای قیمت طلا</CardDescription>
           </CardHeader>
           <CardContent>
             {priceLoading ? (
@@ -208,7 +208,7 @@ export default function AdminGoldPage() {
               <div className="space-y-4">
                 <div className="rounded-xl bg-gold/10 p-6">
                   <p className="text-sm text-muted-foreground">
-                    Buy Price (per gram)
+                    قیمت خرید (هر گرم)
                   </p>
                   <p className="mt-1 text-4xl font-bold text-gold-dark">
                     {formatPrice(currentBuy)}
@@ -218,20 +218,20 @@ export default function AdminGoldPage() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div className="rounded-lg border p-4">
                     <p className="text-xs text-muted-foreground">
-                      Sell Price
+                      قیمت فروش
                     </p>
                     <p className="text-lg font-semibold">
                       {formatPrice(currentSell)}
                     </p>
                   </div>
                   <div className="rounded-lg border p-4">
-                    <p className="text-xs text-muted-foreground">24h High</p>
+                    <p className="text-xs text-muted-foreground">بالاترین ۲۴ ساعته</p>
                     <p className="text-lg font-semibold text-emerald-600">
                       {formatPrice(high24h)}
                     </p>
                   </div>
                   <div className="rounded-lg border p-4">
-                    <p className="text-xs text-muted-foreground">24h Low</p>
+                    <p className="text-xs text-muted-foreground">پایین‌ترین ۲۴ ساعته</p>
                     <p className="text-lg font-semibold text-red-600">
                       {formatPrice(low24h)}
                     </p>
@@ -239,7 +239,7 @@ export default function AdminGoldPage() {
                 </div>
                 <div className="rounded-lg border p-4">
                   <p className="text-xs text-muted-foreground mb-1">
-                    Spread (Buy - Sell)
+                    اسپرد (خرید - فروش)
                   </p>
                   <p className="text-sm font-medium">
                     {formatPrice(currentBuy - currentSell)} (
@@ -257,28 +257,28 @@ export default function AdminGoldPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <BarChart3 className="h-4 w-4" />
-                Trading Volume
+                حجم معاملات
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="rounded-lg border p-4">
                   <p className="text-xs text-muted-foreground">
-                    Total Inventory
+                    موجودی کل
                   </p>
                   <p className="text-xl font-bold">
                     {formatGoldWeight(totalInventory)}
                   </p>
                 </div>
                 <div className="rounded-lg border p-4">
-                  <p className="text-xs text-muted-foreground">Total Value</p>
+                    <p className="text-xs text-muted-foreground">ارزش کل</p>
                   <p className="text-xl font-bold">
                     {formatPrice(totalValue)}
                   </p>
                 </div>
                 <div className="rounded-lg border p-4">
                   <p className="text-xs text-muted-foreground">
-                    Active Sellers
+                    فروشندگان فعال
                   </p>
                   <p className="text-xl font-bold">{mockInventory.length}</p>
                 </div>
@@ -290,16 +290,16 @@ export default function AdminGoldPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Activity className="h-4 w-4" />
-                Quick Stats
+                آمار سریع
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
                 {[
-                  { label: "Gold Bought Today", value: "12.5g", trend: "up" },
-                  { label: "Gold Sold Today", value: "8.3g", trend: "down" },
-                  { label: "Pending Trades", value: "4", trend: "neutral" },
-                  { label: "Last Updated", value: "2 min ago", trend: "neutral" },
+                  { label: "طلای خریداری شده امروز", value: "12.5g", trend: "up" },
+                  { label: "طلای فروخته شده امروز", value: "8.3g", trend: "down" },
+                  { label: "معاملات در انتظار", value: "4", trend: "neutral" },
+                  { label: "آخرین بروزرسانی", value: "۲ دقیقه پیش", trend: "neutral" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">
@@ -319,9 +319,9 @@ export default function AdminGoldPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Gold Inventory by Seller</CardTitle>
+                <CardTitle>موجودی طلا بر اساس فروشنده</CardTitle>
                 <CardDescription>
-                  Gold distribution across all sellers
+                  توزیع طلا در تمام فروشندگان
                 </CardDescription>
               </div>
             </div>
@@ -331,10 +331,10 @@ export default function AdminGoldPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Seller</TableHead>
-                    <TableHead>Products</TableHead>
-                    <TableHead>Weight</TableHead>
-                    <TableHead className="text-right">Value</TableHead>
+                    <TableHead>فروشنده</TableHead>
+                    <TableHead>محصولات</TableHead>
+                    <TableHead>وزن</TableHead>
+                    <TableHead className="text-right">ارزش</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -352,20 +352,20 @@ export default function AdminGoldPage() {
                   ))}
                 </TableBody>
               </Table>
-            </div>
-          </CardContent>
-        </Card>
+</div>
+            </CardContent>
+          </Card>
 
-        <Card>
+          <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Price History</CardTitle>
-                <CardDescription>Recent gold price changes</CardDescription>
+                <CardTitle>تاریخچه قیمت</CardTitle>
+                <CardDescription>تغییرات اخیر قیمت طلا</CardDescription>
               </div>
               <Button variant="outline" size="sm">
                 <Download className="mr-2 h-4 w-4" />
-                Export
+                خروجی
               </Button>
             </div>
           </CardHeader>
@@ -381,9 +381,9 @@ export default function AdminGoldPage() {
                 {[
                   { time: "10:30 AM", buy: 68.5, sell: 67.2, change: 0.3, source: "API" },
                   { time: "09:15 AM", buy: 68.2, sell: 66.9, change: -0.1, source: "Admin" },
-                  { time: "Yesterday", buy: 68.3, sell: 67.0, change: 0.5, source: "API" },
-                  { time: "Yesterday", buy: 67.8, sell: 66.5, change: 0.2, source: "API" },
-                  { time: "2 days ago", buy: 67.6, sell: 66.3, change: -0.3, source: "Admin" },
+                  { time: "دیروز", buy: 68.3, sell: 67.0, change: 0.5, source: "API" },
+                  { time: "دیروز", buy: 67.8, sell: 66.5, change: 0.2, source: "API" },
+                  { time: "۲ روز پیش", buy: 67.6, sell: 66.3, change: -0.3, source: "Admin" },
                 ].map((entry, i) => (
                   <div
                     key={i}
@@ -400,7 +400,7 @@ export default function AdminGoldPage() {
                         </Badge>
                       </div>
                       <p className="text-sm font-medium mt-1">
-                        Buy: {formatPrice(entry.buy)} / Sell:{" "}
+                        خرید: {formatPrice(entry.buy)} / فروش:{" "}
                         {formatPrice(entry.sell)}
                       </p>
                     </div>
@@ -424,21 +424,21 @@ export default function AdminGoldPage() {
       <Dialog open={updateOpen} onOpenChange={setUpdateOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Update Gold Price</DialogTitle>
+            <DialogTitle>بروزرسانی قیمت طلا</DialogTitle>
             <DialogDescription>
-              Set new gold prices. Changes take effect immediately.
+              قیمت جدید طلا را تنظیم کنید. تغییرات فورا اعمال می‌شود.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="rounded-lg bg-gold/10 p-4">
-              <p className="text-xs text-muted-foreground">Current Price</p>
+              <p className="text-xs text-muted-foreground">قیمت فعلی</p>
               <p className="text-lg font-bold">
-                Buy: {formatPrice(currentBuy)} / Sell: {formatPrice(currentSell)}
+                خرید: {formatPrice(currentBuy)} / فروش: {formatPrice(currentSell)}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>New Buy Price (per gram)</Label>
+                <Label>قیمت جدید خرید (هر گرم)</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -448,7 +448,7 @@ export default function AdminGoldPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label>New Sell Price (per gram)</Label>
+                <Label>قیمت جدید فروش (هر گرم)</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -459,7 +459,7 @@ export default function AdminGoldPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Source</Label>
+              <Label>منبع</Label>
               <div className="flex gap-2">
                 <Button
                   type="button"
@@ -467,7 +467,7 @@ export default function AdminGoldPage() {
                   size="sm"
                   onClick={() => setPriceSource("admin")}
                 >
-                  Manual
+                  دستی
                 </Button>
                 <Button
                   type="button"
@@ -475,14 +475,14 @@ export default function AdminGoldPage() {
                   size="sm"
                   onClick={() => setPriceSource("api")}
                 >
-                  API Feed
+                  خوراک API
                 </Button>
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Notes (optional)</Label>
+              <Label>یادداشت‌ها (اختیاری)</Label>
               <Textarea
-                placeholder="Reason for price change..."
+                placeholder="دلیل تغییر قیمت..."
                 value={priceNotes}
                 onChange={(e) => setPriceNotes(e.target.value)}
                 rows={2}
@@ -490,13 +490,13 @@ export default function AdminGoldPage() {
             </div>
             {newBuyPrice && newSellPrice && (
               <div className="rounded-lg bg-muted p-3">
-                <p className="text-xs text-muted-foreground mb-1">Preview</p>
+                <p className="text-xs text-muted-foreground mb-1">پیش‌نمایش</p>
                 <p className="text-sm">
-                  New spread:{" "}
+                  اسپرد جدید:{" "}
                   {formatPrice(Number(newBuyPrice) - Number(newSellPrice))}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Change:{" "}
+                  تغییر:{" "}
                   <span
                     className={
                       Number(newBuyPrice) >= currentBuy
@@ -518,7 +518,7 @@ export default function AdminGoldPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setUpdateOpen(false)}>
-              Cancel
+              لغو
             </Button>
             <Button
               onClick={() => {
@@ -542,10 +542,10 @@ export default function AdminGoldPage() {
               {updatePrice.isPending ? (
                 <>
                   <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                  Updating...
+                  در حال بروزرسانی...
                 </>
               ) : (
-                "Update Price"
+                "بروزرسانی قیمت"
               )}
             </Button>
           </DialogFooter>

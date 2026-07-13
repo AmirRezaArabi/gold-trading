@@ -17,14 +17,14 @@ import { formatPrice, cn } from "@/lib/utils";
 import { BarChart3, TrendingUp, TrendingDown, ShoppingCart, Users, Coins, ArrowUpRight } from "lucide-react";
 
 const periods = [
-  { value: "7d", label: "Last 7 days" },
-  { value: "30d", label: "Last 30 days" },
-  { value: "90d", label: "Last 90 days" },
-  { value: "1y", label: "Last year" },
+  { value: "7d", label: "۷ روز اخیر" },
+  { value: "30d", label: "۳۰ روز اخیر" },
+  { value: "90d", label: "۹۰ روز اخیر" },
+  { value: "1y", label: "سال گذشته" },
 ];
 
 function BarChartSimple({ data, valueKey, labelKey, color }: { data: Record<string, string | number>[]; valueKey: string; labelKey: string; color?: string }) {
-  if (!data.length) return <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">No data</div>;
+  if (!data.length) return <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">داده‌ای موجود نیست</div>;
   const maxVal = Math.max(...data.map((d) => Number(d[valueKey]) || 0));
   return (
     <div className="flex h-48 items-end gap-1">
@@ -58,12 +58,12 @@ export default function SellerAnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Analytics" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "تحلیل‌ها" }]} />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Analytics</h1>
-          <p className="text-muted-foreground">Track your store performance and sales.</p>
+          <h1 className="text-2xl font-bold tracking-tight">تحلیل‌ها</h1>
+          <p className="text-muted-foreground">پیگیری عملکرد و فروش فروشگاه شما.</p>
         </div>
         <Select value={period} onValueChange={setPeriod}>
           <SelectTrigger className="w-full sm:w-44">
@@ -82,7 +82,7 @@ export default function SellerAnalyticsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Revenue</p>
+                <p className="text-sm text-muted-foreground">درآمد کل</p>
                 {isLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold">{formatPrice(totalRevenue)}</p>}
               </div>
               <div className="rounded-lg bg-primary/10 p-3"><BarChart3 className="h-5 w-5 text-primary" /></div>
@@ -93,7 +93,7 @@ export default function SellerAnalyticsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Orders</p>
+                <p className="text-sm text-muted-foreground">تعداد سفارشات</p>
                 {isLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold">{totalOrders}</p>}
               </div>
               <div className="rounded-lg bg-primary/10 p-3"><ShoppingCart className="h-5 w-5 text-primary" /></div>
@@ -104,7 +104,7 @@ export default function SellerAnalyticsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Gold Sold</p>
+                <p className="text-sm text-muted-foreground">طلای فروخته شده</p>
                 {isLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold">{(analytics?.goldSalesByGram ?? 0).toFixed(2)}g</p>}
               </div>
               <div className="rounded-lg bg-gold/10 p-3"><Coins className="h-5 w-5 text-gold-dark" /></div>
@@ -115,7 +115,7 @@ export default function SellerAnalyticsPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Conversion Rate</p>
+                <p className="text-sm text-muted-foreground">نرخ تبدیل</p>
                 {isLoading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1 text-2xl font-bold">{(analytics?.conversionRate ?? 0).toFixed(1)}%</p>}
               </div>
               <div className="rounded-lg bg-emerald-500/10 p-3"><ArrowUpRight className="h-5 w-5 text-emerald-500" /></div>
@@ -127,7 +127,7 @@ export default function SellerAnalyticsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Revenue</CardTitle>
+            <CardTitle className="text-base">درآمد</CardTitle>
           </CardHeader>
           <CardContent>
             {isLoading ? <Skeleton className="h-48 w-full" /> : (
@@ -137,7 +137,7 @@ export default function SellerAnalyticsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Orders</CardTitle>
+            <CardTitle className="text-base">سفارشات</CardTitle>
           </CardHeader>
           <CardContent>
             {isLoading ? <Skeleton className="h-48 w-full" /> : (
@@ -149,7 +149,7 @@ export default function SellerAnalyticsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Top Products</CardTitle>
+          <CardTitle className="text-base">محصولات برتر</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -157,15 +157,15 @@ export default function SellerAnalyticsPage() {
               {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
             </div>
           ) : !analytics?.topProducts?.length ? (
-            <p className="text-sm text-muted-foreground py-8 text-center">No data available yet.</p>
+            <p className="text-sm text-muted-foreground py-8 text-center">هنوز داده‌ای موجود نیست.</p>
           ) : (
             <div className="rounded-xl border overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b bg-muted/50">
-                    <th className="p-3 text-left font-medium">Product</th>
-                    <th className="p-3 text-left font-medium">Quantity Sold</th>
-                    <th className="p-3 text-left font-medium">Revenue</th>
+                    <th className="p-3 text-left font-medium">محصول</th>
+                    <th className="p-3 text-left font-medium">تعداد فروخته شده</th>
+                    <th className="p-3 text-left font-medium">درآمد</th>
                   </tr>
                 </thead>
                 <tbody>

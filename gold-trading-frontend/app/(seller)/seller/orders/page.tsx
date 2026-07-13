@@ -95,10 +95,10 @@ export default function SellerOrdersPage() {
   const handleStatusUpdate = async (orderId: string, status: OrderStatus) => {
     try {
       await updateStatus.mutateAsync({ id: orderId, status });
-      toast({ title: `Order status updated to ${status}` });
+      toast({ title: `وضعیت سفارش به ${status} بروزرسانی شد` });
       setDetailOpen(false);
     } catch {
-      toast({ title: "Failed to update status", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی وضعیت", variant: "destructive" });
     }
   };
 
@@ -143,18 +143,18 @@ export default function SellerOrdersPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Orders" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "سفارشات" }]} />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Orders</h1>
-        <p className="text-muted-foreground">Manage and fulfill customer orders.</p>
+        <h1 className="text-2xl font-bold tracking-tight">سفارشات</h1>
+        <p className="text-muted-foreground">مدیریت و پردازش سفارشات مشتریان.</p>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search orders..."
+            placeholder="جستجوی سفارشات..."
             className="pl-9"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
@@ -164,11 +164,11 @@ export default function SellerOrdersPage() {
 
       <Tabs value={tab} onValueChange={(v) => { setTab(v); setPage(1); }}>
         <TabsList>
-          <TabsTrigger value="all">All</TabsTrigger>
-          <TabsTrigger value="new">New</TabsTrigger>
-          <TabsTrigger value="processing">Processing</TabsTrigger>
-          <TabsTrigger value="shipped">Shipped</TabsTrigger>
-          <TabsTrigger value="delivered">Delivered</TabsTrigger>
+          <TabsTrigger value="all">همه</TabsTrigger>
+          <TabsTrigger value="new">جدید</TabsTrigger>
+          <TabsTrigger value="processing">در حال پردازش</TabsTrigger>
+          <TabsTrigger value="shipped">ارسال شده</TabsTrigger>
+          <TabsTrigger value="delivered">تحویل شده</TabsTrigger>
         </TabsList>
 
         <TabsContent value={tab}>
@@ -190,8 +190,8 @@ export default function SellerOrdersPage() {
           ) : orders.length === 0 ? (
             <EmptyState
               icon={<Package className="h-12 w-12" />}
-              title="No orders found"
-              description="There are no orders matching your filters."
+              title="سفارشی یافت نشد"
+              description="سفارشی مطابق فیلترهای شما یافت نشد."
             />
           ) : (
             <>
@@ -199,13 +199,13 @@ export default function SellerOrdersPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-muted/50">
-                      <th className="p-3 text-left font-medium">Order #</th>
-                      <th className="p-3 text-left font-medium">Customer</th>
-                      <th className="hidden p-3 text-left font-medium md:table-cell">Items</th>
-                      <th className="p-3 text-left font-medium">Total</th>
-                      <th className="p-3 text-left font-medium">Status</th>
-                      <th className="hidden p-3 text-left font-medium sm:table-cell">Date</th>
-                      <th className="p-3 text-right font-medium">Actions</th>
+                      <th className="p-3 text-left font-medium">شماره سفارش</th>
+                      <th className="p-3 text-left font-medium">مشتری</th>
+                      <th className="hidden p-3 text-left font-medium md:table-cell">اقلام</th>
+                      <th className="p-3 text-left font-medium">مجموع</th>
+                      <th className="p-3 text-left font-medium">وضعیت</th>
+                      <th className="hidden p-3 text-left font-medium sm:table-cell">تاریخ</th>
+                      <th className="p-3 text-right font-medium">عملیات</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -235,7 +235,7 @@ export default function SellerOrdersPage() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem onClick={() => { setSelectedOrder(order); setDetailOpen(true); }}>
-                                <Eye className="mr-2 h-4 w-4" /> View Details
+                                <Eye className="mr-2 h-4 w-4" /> مشاهده جزئیات
                               </DropdownMenuItem>
                               {nextStatusMap[order.status] && (
                                 <DropdownMenuItem onClick={() => handleStatusUpdate(order.id, nextStatusMap[order.status]!)}>
@@ -247,11 +247,11 @@ export default function SellerOrdersPage() {
                                 </DropdownMenuItem>
                               )}
                               <DropdownMenuItem onClick={() => handlePrintInvoice(order)}>
-                                <Printer className="mr-2 h-4 w-4" /> Print Invoice
+                                <Printer className="mr-2 h-4 w-4" /> چاپ فاکتور
                               </DropdownMenuItem>
                               {order.status !== "cancelled" && order.status !== "delivered" && (
                                 <DropdownMenuItem className="text-destructive" onClick={() => handleStatusUpdate(order.id, "cancelled")}>
-                                  <XCircle className="mr-2 h-4 w-4" /> Cancel Order
+                                  <XCircle className="mr-2 h-4 w-4" /> لغو سفارش
                                 </DropdownMenuItem>
                               )}
                             </DropdownMenuContent>
@@ -291,7 +291,7 @@ export default function SellerOrdersPage() {
                 </div>
 
                 <div>
-                  <h4 className="mb-2 text-sm font-medium">Items</h4>
+                  <h4 className="mb-2 text-sm font-medium">اقلام</h4>
                   <div className="space-y-2">
                     {selectedOrder.items.map((item) => (
                       <div key={item.id} className="flex items-center gap-3 rounded-lg border p-3">
@@ -315,16 +315,16 @@ export default function SellerOrdersPage() {
                 <Separator />
 
                 <div className="space-y-1 text-sm">
-                  <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span>{formatPrice(selectedOrder.subtotal)}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Shipping</span><span>{formatPrice(selectedOrder.shippingCost)}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Tax</span><span>{formatPrice(selectedOrder.tax)}</span></div>
-                  {selectedOrder.discount > 0 && <div className="flex justify-between text-emerald-600"><span>Discount</span><span>-{formatPrice(selectedOrder.discount)}</span></div>}
+                  <div className="flex justify-between"><span className="text-muted-foreground">جمع جزئی</span><span>{formatPrice(selectedOrder.subtotal)}</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">ارسال</span><span>{formatPrice(selectedOrder.shippingCost)}</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">مالیات</span><span>{formatPrice(selectedOrder.tax)}</span></div>
+                  {selectedOrder.discount > 0 && <div className="flex justify-between text-emerald-600"><span>تخفیف</span><span>-{formatPrice(selectedOrder.discount)}</span></div>}
                   <Separator />
-                  <div className="flex justify-between text-base font-bold"><span>Total</span><span>{formatPrice(selectedOrder.total)}</span></div>
+                  <div className="flex justify-between text-base font-bold"><span>مجموع</span><span>{formatPrice(selectedOrder.total)}</span></div>
                 </div>
 
                 <div>
-                  <h4 className="mb-1 text-sm font-medium">Shipping Address</h4>
+                  <h4 className="mb-1 text-sm font-medium">آدرس ارسال</h4>
                   <p className="text-sm text-muted-foreground">
                     {selectedOrder.shippingAddress.firstName} {selectedOrder.shippingAddress.lastName}<br />
                     {selectedOrder.shippingAddress.street}<br />
@@ -335,7 +335,7 @@ export default function SellerOrdersPage() {
               </div>
               <DialogFooter className="flex-row gap-2 sm:flex-row">
                 <Button variant="outline" onClick={() => handlePrintInvoice(selectedOrder)}>
-                  <Printer className="mr-2 h-4 w-4" /> Print Invoice
+                  <Printer className="mr-2 h-4 w-4" /> چاپ فاکتور
                 </Button>
                 {nextStatusMap[selectedOrder.status] && (
                   <Button onClick={() => handleStatusUpdate(selectedOrder.id, nextStatusMap[selectedOrder.status]!)}>

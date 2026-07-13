@@ -83,27 +83,27 @@ const paymentStatusConfig: Record<
   { label: string; variant: string; color: string }
 > = {
   pending: {
-    label: "Pending",
+    label: "در انتظار",
     variant: "warning",
     color: "bg-amber-100 text-amber-800",
   },
   paid: {
-    label: "Paid",
+    label: "پرداخت شده",
     variant: "success",
     color: "bg-emerald-100 text-emerald-800",
   },
   failed: {
-    label: "Failed",
+    label: "ناموفق",
     variant: "destructive",
     color: "bg-red-100 text-red-800",
   },
   refunded: {
-    label: "Refunded",
+    label: "بازپرداخت شده",
     variant: "secondary",
     color: "bg-gray-100 text-gray-800",
   },
   partially_refunded: {
-    label: "Partial Refund",
+    label: "بازپرداخت جزئی",
     variant: "warning",
     color: "bg-orange-100 text-orange-800",
   },
@@ -151,7 +151,7 @@ export default function AdminPaymentsPage() {
       );
     },
     onSuccess: () => {
-      toast({ title: "Refund processed successfully" });
+      toast({ title: "بازپرداخت با موفقیت پردازش شد" });
       queryClient.invalidateQueries({ queryKey: ["admin", "payments"] });
       setRefundOpen(false);
       setSelectedPayment(null);
@@ -159,7 +159,7 @@ export default function AdminPaymentsPage() {
       setRefundReason("");
     },
     onError: () => {
-      toast({ title: "Failed to process refund", variant: "destructive" });
+      toast({ title: "خطا در پردازش بازپرداخت", variant: "destructive" });
     },
   });
 
@@ -185,14 +185,14 @@ export default function AdminPaymentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Payment Management</h1>
+          <h1 className="text-2xl font-bold">مدیریت پرداخت‌ها</h1>
           <p className="text-muted-foreground">
-            Track transactions, process refunds, and manage settlements.
+            پیگیری تراکنش‌ها، پردازش بازپرداخت‌ها و مدیریت تسویه‌ها.
           </p>
         </div>
         <Button variant="outline">
           <Download className="mr-2 h-4 w-4" />
-          Export Transactions
+          خروجی تراکنش‌ها
         </Button>
       </div>
 
@@ -201,7 +201,7 @@ export default function AdminPaymentsPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground">Total Paid</p>
+                <p className="text-xs text-muted-foreground">مجموع پرداخت شده</p>
                 <p className="text-xl font-bold text-emerald-600">
                   {formatPrice(totalPaid)}
                 </p>
@@ -216,7 +216,7 @@ export default function AdminPaymentsPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground">Total Refunded</p>
+                <p className="text-xs text-muted-foreground">مجموع بازپرداخت شده</p>
                 <p className="text-xl font-bold text-red-600">
                   {formatPrice(totalRefunded)}
                 </p>
@@ -231,7 +231,7 @@ export default function AdminPaymentsPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground">Pending</p>
+                <p className="text-xs text-muted-foreground">در انتظار</p>
                 <p className="text-xl font-bold text-amber-600">
                   {formatPrice(pendingAmount)}
                 </p>
@@ -246,9 +246,9 @@ export default function AdminPaymentsPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground">
-                  Total Transactions
-                </p>
+<p className="text-xs text-muted-foreground">
+                    تعداد تراکنش‌ها
+                  </p>
                 <p className="text-xl font-bold">{meta.totalItems}</p>
               </div>
               <div className="rounded-lg bg-primary/10 p-2">
@@ -263,16 +263,16 @@ export default function AdminPaymentsPage() {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Transactions</CardTitle>
-              <CardDescription>
-                All payment transactions across the platform
-              </CardDescription>
+              <CardTitle>تراکنش‌ها</CardTitle>
+<CardDescription>
+                  تمام تراکنش‌های پرداخت پلتفرم
+                </CardDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative">
                 <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search transactions..."
+                  placeholder="جستجوی تراکنش‌ها..."
                   className="pl-9 sm:w-64"
                   value={search}
                   onChange={(e) => {
@@ -290,14 +290,14 @@ export default function AdminPaymentsPage() {
               >
                 <SelectTrigger className="w-full sm:w-36">
                   <Filter className="mr-2 h-4 w-4" />
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder="وضعیت" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="paid">Paid</SelectItem>
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="failed">Failed</SelectItem>
-                  <SelectItem value="refunded">Refunded</SelectItem>
+                  <SelectItem value="all">همه وضعیت‌ها</SelectItem>
+                  <SelectItem value="paid">پرداخت شده</SelectItem>
+                  <SelectItem value="pending">در انتظار</SelectItem>
+                  <SelectItem value="failed">ناموفق</SelectItem>
+                  <SelectItem value="refunded">بازپرداخت شده</SelectItem>
                 </SelectContent>
               </Select>
               <Select
@@ -308,13 +308,13 @@ export default function AdminPaymentsPage() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-40">
-                  <SelectValue placeholder="Method" />
+                  <SelectValue placeholder="روش" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Methods</SelectItem>
-                  <SelectItem value="card">Card</SelectItem>
-                  <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
-                  <SelectItem value="wallet">Wallet</SelectItem>
+                  <SelectItem value="all">همه روش‌ها</SelectItem>
+                  <SelectItem value="card">کارت</SelectItem>
+                  <SelectItem value="bank_transfer">انتقال بانکی</SelectItem>
+                  <SelectItem value="wallet">کیف پول</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -329,20 +329,20 @@ export default function AdminPaymentsPage() {
             </div>
           ) : payments.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">
-              No transactions found.
+              تراکنشی یافت نشد.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Transaction ID</TableHead>
-                    <TableHead>Order</TableHead>
-                    <TableHead>Method</TableHead>
-                    <TableHead>Amount</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>شناسه تراکنش</TableHead>
+                    <TableHead>سفارش</TableHead>
+                    <TableHead>روش</TableHead>
+                    <TableHead>مبلغ</TableHead>
+                    <TableHead>وضعیت</TableHead>
+                    <TableHead>تاریخ</TableHead>
+                    <TableHead className="text-right">عملیات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -392,7 +392,7 @@ export default function AdminPaymentsPage() {
                                 onClick={() => setSelectedPayment(payment)}
                               >
                                 <Eye className="mr-2 h-4 w-4" />
-                                View Details
+                                مشاهده جزئیات
                               </DropdownMenuItem>
                               {payment.status === "paid" && (
                                 <DropdownMenuItem
@@ -404,7 +404,7 @@ export default function AdminPaymentsPage() {
                                   }}
                                 >
                                   <Undo2 className="mr-2 h-4 w-4" />
-                                  Process Refund
+                                  پردازش بازپرداخت
                                 </DropdownMenuItem>
                               )}
                             </DropdownMenuContent>
@@ -439,12 +439,12 @@ export default function AdminPaymentsPage() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Transaction Details</DialogTitle>
+            <DialogTitle>جزئیات تراکنش</DialogTitle>
           </DialogHeader>
           {selectedPayment && (
             <div className="space-y-4">
               <div className="rounded-lg bg-muted p-4">
-                <p className="text-xs text-muted-foreground">Amount</p>
+                <p className="text-xs text-muted-foreground">مبلغ</p>
                 <p className="text-2xl font-bold">
                   {formatPrice(selectedPayment.amount)}{" "}
                   {selectedPayment.currency}
@@ -452,7 +452,7 @@ export default function AdminPaymentsPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-muted-foreground">Status</p>
+                  <p className="text-xs text-muted-foreground">وضعیت</p>
                   <Badge
                     className={`${
                       paymentStatusConfig[selectedPayment.status]?.color || ""
@@ -462,25 +462,25 @@ export default function AdminPaymentsPage() {
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Method</p>
+                  <p className="text-xs text-muted-foreground">روش</p>
                   <p className="text-sm capitalize">
                     {selectedPayment.method.replace("_", " ")}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Transaction ID</p>
+                  <p className="text-xs text-muted-foreground">شناسه تراکنش</p>
                   <p className="text-xs font-mono break-all">
                     {selectedPayment.transactionId || "N/A"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Order ID</p>
+                  <p className="text-xs text-muted-foreground">شناسه سفارش</p>
                   <p className="text-xs font-mono">
                     {selectedPayment.orderId}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Created</p>
+                  <p className="text-xs text-muted-foreground">تاریخ ایجاد</p>
                   <p className="text-sm">
                     {new Date(selectedPayment.createdAt).toLocaleString()}
                   </p>
@@ -497,7 +497,7 @@ export default function AdminPaymentsPage() {
                   }}
                 >
                   <Undo2 className="mr-2 h-4 w-4" />
-                  Process Refund
+                  پردازش بازپرداخت
                 </Button>
               )}
             </div>
@@ -517,9 +517,9 @@ export default function AdminPaymentsPage() {
       >
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Process Refund</DialogTitle>
+            <DialogTitle>پردازش بازپرداخت</DialogTitle>
             <DialogDescription>
-              Refund payment of{" "}
+              بازپرداخت مبلغ{" "}
               {selectedPayment
                 ? formatPrice(selectedPayment.amount)
                 : ""}
@@ -529,12 +529,11 @@ export default function AdminPaymentsPage() {
             <div className="rounded-lg bg-destructive/10 p-3 flex items-start gap-2">
               <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
               <p className="text-sm text-destructive">
-                This will process a refund to the customer&apos;s original
-                payment method.
+                این بازپرداخت به روش پرداخت اصلی مشتری پردازش خواهد شد.
               </p>
             </div>
             <div className="space-y-2">
-              <Label>Refund Amount</Label>
+              <Label>مبلغ بازپرداخت</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -545,9 +544,9 @@ export default function AdminPaymentsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Reason</Label>
+              <Label>دلیل</Label>
               <Textarea
-                placeholder="Enter reason for refund..."
+                placeholder="دلیل بازپرداخت را وارد کنید..."
                 value={refundReason}
                 onChange={(e) => setRefundReason(e.target.value)}
                 rows={3}
@@ -562,7 +561,7 @@ export default function AdminPaymentsPage() {
                 setSelectedPayment(null);
               }}
             >
-              Cancel
+              لغو
             </Button>
             <Button
               variant="destructive"
@@ -582,7 +581,7 @@ export default function AdminPaymentsPage() {
                 processRefund.isPending
               }
             >
-              {processRefund.isPending ? "Processing..." : "Process Refund"}
+              {processRefund.isPending ? "در حال پردازش..." : "پردازش بازپرداخت"}
             </Button>
           </DialogFooter>
         </DialogContent>

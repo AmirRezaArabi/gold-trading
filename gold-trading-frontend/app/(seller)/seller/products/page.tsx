@@ -86,20 +86,20 @@ export default function SellerProductsPage() {
     if (!selectedProductId) return;
     try {
       await deleteProduct.mutateAsync(selectedProductId);
-      toast({ title: "Product deleted successfully" });
+      toast({ title: "محصول با موفقیت حذف شد" });
       setDeleteDialogOpen(false);
       setSelectedProductId(null);
     } catch {
-      toast({ title: "Failed to delete product", variant: "destructive" });
+      toast({ title: "خطا در حذف محصول", variant: "destructive" });
     }
   };
 
   const handleToggleStatus = async (id: string, currentStatus: boolean) => {
     try {
       await updateStatus.mutateAsync({ id, isActive: !currentStatus });
-      toast({ title: `Product ${currentStatus ? "deactivated" : "activated"}` });
+      toast({ title: `محصول ${currentStatus ? "غیرفعال" : "فعال"} شد` });
     } catch {
-      toast({ title: "Failed to update status", variant: "destructive" });
+      toast({ title: "خطا در بروزرسانی وضعیت", variant: "destructive" });
     }
   };
 
@@ -125,25 +125,25 @@ export default function SellerProductsPage() {
         await updateStatus.mutateAsync({ id, isActive: action === "activate" });
       }
     }
-    toast({ title: `Bulk ${action} completed` });
+    toast({ title: `عملیات ${action === "activate" ? "فعال‌سازی" : action === "deactivate" ? "غیرفعال‌سازی" : "حذف"} انجام شد` });
     setSelectedIds([]);
   };
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Products" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "محصولات" }]} />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Products</h1>
+          <h1 className="text-2xl font-bold tracking-tight">محصولات</h1>
           <p className="text-muted-foreground">
-            Manage your product listings.
+            مدیریت لیست محصولات.
           </p>
         </div>
         <Button asChild>
           <Link href="/seller/products/new">
             <Plus className="mr-2 h-4 w-4" />
-            Add Product
+            افزودن محصول
           </Link>
         </Button>
       </div>
@@ -152,7 +152,7 @@ export default function SellerProductsPage() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search products..."
+            placeholder="جستجوی محصولات..."
             className="pl-9"
             value={search}
             onChange={(e) => {
@@ -163,26 +163,26 @@ export default function SellerProductsPage() {
         </div>
         <Select value={category} onValueChange={(v) => { setCategory(v); setPage(1); }}>
           <SelectTrigger className="w-full sm:w-40">
-            <SelectValue placeholder="Category" />
+            <SelectValue placeholder="دسته‌بندی" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Categories</SelectItem>
-            <SelectItem value="rings">Rings</SelectItem>
-            <SelectItem value="necklaces">Necklaces</SelectItem>
-            <SelectItem value="bracelets">Bracelets</SelectItem>
-            <SelectItem value="earrings">Earrings</SelectItem>
-            <SelectItem value="coins">Coins</SelectItem>
-            <SelectItem value="bars">Bars</SelectItem>
+            <SelectItem value="all">همه دسته‌بندی‌ها</SelectItem>
+            <SelectItem value="rings">انگشتر</SelectItem>
+            <SelectItem value="necklaces">گردنبند</SelectItem>
+            <SelectItem value="bracelets">دستبند</SelectItem>
+            <SelectItem value="earrings">گوشواره</SelectItem>
+            <SelectItem value="coins">سکه</SelectItem>
+            <SelectItem value="bars">شمش</SelectItem>
           </SelectContent>
         </Select>
         <Select value={status} onValueChange={(v) => { setStatus(v); setPage(1); }}>
           <SelectTrigger className="w-full sm:w-36">
-            <SelectValue placeholder="Status" />
+            <SelectValue placeholder="وضعیت" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Status</SelectItem>
-            <SelectItem value="active">Active</SelectItem>
-            <SelectItem value="inactive">Inactive</SelectItem>
+            <SelectItem value="all">همه وضعیت‌ها</SelectItem>
+            <SelectItem value="active">فعال</SelectItem>
+            <SelectItem value="inactive">غیرفعال</SelectItem>
           </SelectContent>
         </Select>
         <div className="flex gap-1">
@@ -207,19 +207,19 @@ export default function SellerProductsPage() {
 
       {selectedIds.length > 0 && (
         <div className="flex items-center gap-3 rounded-lg border bg-muted/50 px-4 py-2">
-          <span className="text-sm font-medium">{selectedIds.length} selected</span>
+          <span className="text-sm font-medium">{selectedIds.length} انتخاب شده</span>
           <Separator orientation="vertical" className="h-4" />
           <Button variant="ghost" size="sm" onClick={() => handleBulkAction("activate")}>
-            <Eye className="mr-1 h-4 w-4" /> Activate
+            <Eye className="mr-1 h-4 w-4" /> فعال‌سازی
           </Button>
           <Button variant="ghost" size="sm" onClick={() => handleBulkAction("deactivate")}>
-            <EyeOff className="mr-1 h-4 w-4" /> Deactivate
+            <EyeOff className="mr-1 h-4 w-4" /> غیرفعال‌سازی
           </Button>
           <Button variant="ghost" size="sm" className="text-destructive" onClick={() => handleBulkAction("delete")}>
-            <Trash2 className="mr-1 h-4 w-4" /> Delete
+            <Trash2 className="mr-1 h-4 w-4" /> حذف
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setSelectedIds([])}>
-            <X className="mr-1 h-4 w-4" /> Clear
+            <X className="mr-1 h-4 w-4" /> پاک کردن
           </Button>
         </div>
       )}
@@ -256,10 +256,10 @@ export default function SellerProductsPage() {
       ) : products.length === 0 ? (
         <EmptyState
           icon={<Package className="h-12 w-12" />}
-          title="No products found"
-          description="Start by adding your first product to your store."
+          title="محصولی یافت نشد"
+          description="اولین محصول خود را به فروشگاه اضافه کنید."
           action={{
-            label: "Add Product",
+            label: "افزودن محصول",
             href: "/seller/products/new",
           }}
         />
@@ -278,13 +278,13 @@ export default function SellerProductsPage() {
                     )}
                   </button>
                 </th>
-                <th className="p-3 text-left font-medium">Product</th>
-                <th className="hidden p-3 text-left font-medium md:table-cell">Category</th>
-                <th className="p-3 text-left font-medium">Price</th>
-                <th className="hidden p-3 text-left font-medium sm:table-cell">Stock</th>
-                <th className="hidden p-3 text-left font-medium md:table-cell">Rating</th>
-                <th className="p-3 text-left font-medium">Status</th>
-                <th className="p-3 text-right font-medium">Actions</th>
+                <th className="p-3 text-left font-medium">محصول</th>
+                <th className="hidden p-3 text-left font-medium md:table-cell">دسته‌بندی</th>
+                <th className="p-3 text-left font-medium">قیمت</th>
+                <th className="hidden p-3 text-left font-medium sm:table-cell">موجودی</th>
+                <th className="hidden p-3 text-left font-medium md:table-cell">امتیاز</th>
+                <th className="p-3 text-left font-medium">وضعیت</th>
+                <th className="p-3 text-right font-medium">عملیات</th>
               </tr>
             </thead>
             <tbody>
@@ -337,7 +337,7 @@ export default function SellerProductsPage() {
                   </td>
                   <td className="p-3">
                     <Badge variant={product.isActive ? "success" : "secondary"}>
-                      {product.isActive ? "Active" : "Inactive"}
+                      {product.isActive ? "فعال" : "غیرفعال"}
                     </Badge>
                   </td>
                   <td className="p-3 text-right">
@@ -351,7 +351,7 @@ export default function SellerProductsPage() {
                         <DropdownMenuItem asChild>
                           <Link href={`/seller/products/${product.id}/edit`}>
                             <Pencil className="mr-2 h-4 w-4" />
-                            Edit
+                            ویرایش
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem
@@ -377,8 +377,8 @@ export default function SellerProductsPage() {
                             setDeleteDialogOpen(true);
                           }}
                         >
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          Delete
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            حذف
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -408,7 +408,7 @@ export default function SellerProductsPage() {
                   variant={product.isActive ? "success" : "secondary"}
                   className="absolute left-2 top-2"
                 >
-                  {product.isActive ? "Active" : "Inactive"}
+                  {product.isActive ? "فعال" : "غیرفعال"}
                 </Badge>
               </div>
               <CardContent className="p-4 space-y-2">
@@ -418,11 +418,11 @@ export default function SellerProductsPage() {
                   <span className="font-bold">{formatPrice(product.price)}</span>
                   <Rating value={product.rating} size="sm" />
                 </div>
-                <p className="text-xs text-muted-foreground">Stock: {product.stock}</p>
+                <p className="text-xs text-muted-foreground">موجودی: {product.stock}</p>
                 <div className="flex gap-2 pt-1">
                   <Button asChild variant="outline" size="sm" className="flex-1">
                     <Link href={`/seller/products/${product.id}/edit`}>
-                      <Pencil className="mr-1 h-3 w-3" /> Edit
+                      <Pencil className="mr-1 h-3 w-3" /> ویرایش
                     </Link>
                   </Button>
                   <Button
@@ -454,17 +454,17 @@ export default function SellerProductsPage() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Product</DialogTitle>
+            <DialogTitle>حذف محصول</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete this product? This action cannot be undone.
+              آیا از حذف این محصول مطمئن هستید؟ این عمل قابل بازگشت نیست.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
-              Cancel
+              لغو
             </Button>
             <Button variant="destructive" onClick={handleDelete} disabled={deleteProduct.isPending}>
-              {deleteProduct.isPending ? "Deleting..." : "Delete"}
+              {deleteProduct.isPending ? "در حال حذف..." : "حذف"}
             </Button>
           </DialogFooter>
         </DialogContent>

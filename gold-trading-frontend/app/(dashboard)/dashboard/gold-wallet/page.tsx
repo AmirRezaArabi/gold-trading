@@ -34,10 +34,10 @@ import {
 } from "lucide-react";
 
 const txTypeStyles: Record<string, { label: string; badge: string }> = {
-  buy: { label: "Buy", badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
-  sell: { label: "Sell", badge: "bg-red-500/15 text-red-700 dark:text-red-400" },
-  deposit: { label: "Deposit", badge: "bg-blue-500/15 text-blue-700 dark:text-blue-400" },
-  withdrawal: { label: "Withdrawal", badge: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
+  buy: { label: "خرید", badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
+  sell: { label: "فروش", badge: "bg-red-500/15 text-red-700 dark:text-red-400" },
+  deposit: { label: "واریز", badge: "bg-blue-500/15 text-blue-700 dark:text-blue-400" },
+  withdrawal: { label: "برداشت", badge: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
 };
 
 export default function GoldWalletPage() {
@@ -64,18 +64,18 @@ export default function GoldWalletPage() {
   const handleBuy = async () => {
     const grams = parseFloat(buyGrams);
     if (isNaN(grams) || grams <= 0) {
-      toast({ title: "Please enter a valid weight", variant: "destructive" });
+      toast({ title: "لطفاً وزن معتبر وارد کنید", variant: "destructive" });
       return;
     }
     try {
       await buyGold.mutateAsync({ grams });
-      toast({ title: "Gold purchased successfully" });
+      toast({ title: "طلای شما با موفقیت خریداری شد" });
       setBuyOpen(false);
       setBuyGrams("");
     } catch (err) {
       toast({
-        title: "Purchase failed",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در خرید",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -84,22 +84,22 @@ export default function GoldWalletPage() {
   const handleSell = async () => {
     const grams = parseFloat(sellGrams);
     if (isNaN(grams) || grams <= 0) {
-      toast({ title: "Please enter a valid weight", variant: "destructive" });
+      toast({ title: "لطفاً وزن معتبر وارد کنید", variant: "destructive" });
       return;
     }
     if (grams > (goldWallet?.balance ?? 0)) {
-      toast({ title: "Insufficient gold balance", variant: "destructive" });
+      toast({ title: "موجودی طلا کافی نیست", variant: "destructive" });
       return;
     }
     try {
       await sellGold.mutateAsync({ grams });
-      toast({ title: "Gold sold successfully" });
+      toast({ title: "طلای شما با موفقیت فروخته شد" });
       setSellOpen(false);
       setSellGrams("");
     } catch (err) {
       toast({
-        title: "Sale failed",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: "خطا در فروش",
+        description: err instanceof Error ? err.message : "لطفاً دوباره تلاش کنید.",
         variant: "destructive",
       });
     }
@@ -111,9 +111,9 @@ export default function GoldWalletPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Gold Wallet</h1>
+        <h1 className="text-2xl font-bold tracking-tight">کیف پول طلا</h1>
         <p className="text-muted-foreground">
-          Manage your gold holdings and transactions.
+          مدیریت طلای خریداری شده و تراکنش‌ها.
         </p>
       </div>
 
@@ -123,7 +123,7 @@ export default function GoldWalletPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Gold Balance
+                  موجودی طلا
                 </p>
                 {walletLoading ? (
                   <Skeleton className="mt-2 h-10 w-36" />
@@ -144,7 +144,7 @@ export default function GoldWalletPage() {
           <CardContent className="p-6">
             <div>
               <p className="text-sm font-medium text-muted-foreground">
-                Current Buy Price
+                قیمت خرید فعلی
               </p>
               {priceLoading ? (
                 <Skeleton className="mt-2 h-8 w-32" />
@@ -161,7 +161,7 @@ export default function GoldWalletPage() {
           <CardContent className="p-6">
             <div>
               <p className="text-sm font-medium text-muted-foreground">
-                Total Value
+                مجموع ارزش
               </p>
               {walletLoading || priceLoading ? (
                 <Skeleton className="mt-2 h-8 w-32" />
@@ -185,7 +185,7 @@ export default function GoldWalletPage() {
       <div className="flex gap-3">
         <Button onClick={() => setBuyOpen(true)}>
           <ArrowDownToLine className="mr-2 h-4 w-4" />
-          Buy Gold
+          خرید طلا
         </Button>
         <Button
           variant="outline"
@@ -193,13 +193,13 @@ export default function GoldWalletPage() {
           disabled={(goldWallet?.balance ?? 0) <= 0}
         >
           <ArrowUpFromLine className="mr-2 h-4 w-4" />
-          Sell Gold
+          فروش طلا
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Gold Transaction History</CardTitle>
+          <CardTitle className="text-base">تاریخچه تراکنش‌های طلا</CardTitle>
         </CardHeader>
         <CardContent>
           {historyLoading ? (
@@ -218,8 +218,8 @@ export default function GoldWalletPage() {
           ) : transactions.length === 0 ? (
             <EmptyState
               icon={<Coins className="h-12 w-12" />}
-              title="No gold transactions yet"
-              description="Your gold transaction history will appear here."
+              title="هنوز تراکنش طلایی ثبت نشده"
+              description="تاریخچه تراکنش‌های طلای شما اینجا نمایش داده می‌شود."
             />
           ) : (
             <>
@@ -258,7 +258,7 @@ export default function GoldWalletPage() {
                         </div>
                         <p className="text-xs text-muted-foreground">
                           {formatPrice(tx.pricePerGram)}/g &middot;{" "}
-                          {new Date(tx.createdAt).toLocaleDateString("en-US", {
+                          {new Date(tx.createdAt).toLocaleDateString("fa-IR", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
@@ -301,14 +301,14 @@ export default function GoldWalletPage() {
       <Dialog open={buyOpen} onOpenChange={setBuyOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Buy Gold</DialogTitle>
+            <DialogTitle>خرید طلا</DialogTitle>
             <DialogDescription>
-              Purchase gold at the current market price.
+              خرید طلا به قیمت بازار فعلی.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="buy-grams">Weight (grams)</Label>
+              <Label htmlFor="buy-grams">مقدار (گرم)</Label>
               <Input
                 id="buy-grams"
                 type="number"
@@ -322,11 +322,11 @@ export default function GoldWalletPage() {
             {goldPrice && (
               <div className="rounded-lg bg-muted p-4 space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Price per gram</span>
+                  <span className="text-muted-foreground">قیمت هر گرم</span>
                   <span>{formatPrice(goldPrice.buyPrice)}/g</span>
                 </div>
                 <div className="flex justify-between text-sm font-semibold">
-                  <span>Total Cost</span>
+                  <span>هزینه کل</span>
                   <span>{formatPrice(buyTotal)}</span>
                 </div>
               </div>
@@ -334,10 +334,10 @@ export default function GoldWalletPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setBuyOpen(false)}>
-              Cancel
+              لغو
             </Button>
             <Button onClick={handleBuy} disabled={buyGold.isPending}>
-              {buyGold.isPending ? "Processing..." : "Buy Gold"}
+              {buyGold.isPending ? "در حال خرید..." : "خرید طلا"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -346,14 +346,14 @@ export default function GoldWalletPage() {
       <Dialog open={sellOpen} onOpenChange={setSellOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Sell Gold</DialogTitle>
+            <DialogTitle>فروش طلا</DialogTitle>
             <DialogDescription>
-              Sell your gold at the current market sell price.
+              فروش طلا به قیمت بازار فعلی.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="sell-grams">Weight (grams)</Label>
+              <Label htmlFor="sell-grams">مقدار (گرم)</Label>
               <Input
                 id="sell-grams"
                 type="number"
@@ -365,17 +365,17 @@ export default function GoldWalletPage() {
                 onChange={(e) => setSellGrams(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                Available: {formatGoldWeight(goldWallet?.balance ?? 0)}
+                در دسترس: {formatGoldWeight(goldWallet?.balance ?? 0)}
               </p>
             </div>
             {goldPrice && (
               <div className="rounded-lg bg-muted p-4 space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Sell price per gram</span>
+                  <span className="text-muted-foreground">قیمت فروش هر گرم</span>
                   <span>{formatPrice(goldPrice.sellPrice)}/g</span>
                 </div>
                 <div className="flex justify-between text-sm font-semibold">
-                  <span>Total Value</span>
+                  <span>ارزش کل</span>
                   <span>{formatPrice(sellTotal)}</span>
                 </div>
               </div>
@@ -383,10 +383,10 @@ export default function GoldWalletPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setSellOpen(false)}>
-              Cancel
+              لغو
             </Button>
             <Button onClick={handleSell} disabled={sellGold.isPending}>
-              {sellGold.isPending ? "Processing..." : "Sell Gold"}
+              {sellGold.isPending ? "در حال فروش..." : "فروش طلا"}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -357,9 +357,9 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
+          <h1 className="text-2xl font-bold">پنل مدیریت</h1>
           <p className="text-muted-foreground">
-            Welcome back. Here&apos;s what&apos;s happening with your platform.
+            خوش آمدید. اینجا وضعیت پلتفرم شما نمایش داده می‌شود.
           </p>
         </div>
         <div className="hidden sm:flex items-center gap-2">
@@ -371,7 +371,7 @@ export default function AdminDashboardPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard
-          title="Total Users"
+          title="تعداد کاربران"
           value={stats.totalUsers.toLocaleString()}
           icon={Users}
           trend="up"
@@ -380,7 +380,7 @@ export default function AdminDashboardPage() {
           loading={statsLoading}
         />
         <StatCard
-          title="Total Sellers"
+          title="تعداد فروشندگان"
           value={stats.totalSellers.toLocaleString()}
           icon={Store}
           trend="up"
@@ -389,7 +389,7 @@ export default function AdminDashboardPage() {
           loading={statsLoading}
         />
         <StatCard
-          title="Total Orders"
+          title="تعداد سفارشات"
           value={stats.totalOrders.toLocaleString()}
           icon={ShoppingCart}
           trend="up"
@@ -398,7 +398,7 @@ export default function AdminDashboardPage() {
           loading={statsLoading}
         />
         <StatCard
-          title="Revenue"
+          title="درآمد"
           value={formatPrice(stats.totalRevenue)}
           icon={DollarSign}
           trend="up"
@@ -407,7 +407,7 @@ export default function AdminDashboardPage() {
           loading={statsLoading}
         />
         <StatCard
-          title="Gold Price"
+          title="قیمت طلا"
           value={goldLoading ? "..." : formatPrice(goldPrice?.buyPrice || 0)}
           icon={Coins}
           trend={(goldPrice?.changePercent24h ?? 0) >= 0 ? "up" : "down"}
@@ -418,7 +418,7 @@ export default function AdminDashboardPage() {
           loading={goldLoading}
         />
         <StatCard
-          title="Active Products"
+          title="محصولات فعال"
           value={stats.activeProducts.toLocaleString()}
           icon={Package}
           trend="up"
@@ -433,9 +433,9 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Revenue Overview</CardTitle>
+                <CardTitle>نمای کلی درآمد</CardTitle>
                 <CardDescription>
-                  Last 30 days revenue trend
+                  روند درآمد ۳۰ روز اخیر
                 </CardDescription>
               </div>
               <Badge variant="gold" className="text-sm">
@@ -451,8 +451,8 @@ export default function AdminDashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Order Status</CardTitle>
-            <CardDescription>Distribution of orders</CardDescription>
+            <CardTitle>وضعیت سفارشات</CardTitle>
+            <CardDescription>توزیع سفارشات</CardDescription>
           </CardHeader>
           <CardContent>
             <OrderStatusChart data={mockOrderStatuses} />
@@ -465,11 +465,11 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Recent Orders</CardTitle>
-                <CardDescription>Latest orders across platform</CardDescription>
+                <CardTitle>سفارشات اخیر</CardTitle>
+                <CardDescription>آخرین سفارشات پلتفرم</CardDescription>
               </div>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/admin/orders">View All</Link>
+                <Link href="/admin/orders">مشاهده همه</Link>
               </Button>
             </div>
           </CardHeader>
@@ -576,13 +576,13 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>New Seller Registrations</CardTitle>
+                <CardTitle>ثبت نام فروشندگان جدید</CardTitle>
                 <CardDescription>
-                  Pending verification requests
+                  درخواست‌های تایید در انتظار
                 </CardDescription>
               </div>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/admin/sellers">View All</Link>
+                <Link href="/admin/sellers">مشاهده همه</Link>
               </Button>
             </div>
           </CardHeader>
@@ -649,7 +649,7 @@ export default function AdminDashboardPage() {
                     <div>
                       <p className="text-sm font-medium">{seller.name}</p>
                       <p className="text-xs text-muted-foreground">
-                        Joined{" "}
+                        عضویت{" "}
                         {new Date(seller.joinedAt).toLocaleDateString()}
                       </p>
                     </div>
@@ -658,7 +658,7 @@ export default function AdminDashboardPage() {
                     variant={seller.isVerified ? "success" : "warning"}
                     className="text-xs"
                   >
-                    {seller.isVerified ? "Verified" : "Pending"}
+                    {seller.isVerified ? "تایید شده" : "در انتظار"}
                   </Badge>
                 </div>
               ))}
@@ -672,38 +672,38 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Activity className="h-4 w-4" />
-              Platform Health
+              سلامت پلتفرم
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {[
                 {
-                  label: "API Response Time",
+                  label: "زمان پاسخ API",
                   value: "45ms",
                   status: "good",
                   icon: CheckCircle2,
                 },
                 {
-                  label: "Uptime",
+                  label: "آپتایم",
                   value: "99.9%",
                   status: "good",
                   icon: CheckCircle2,
                 },
                 {
-                  label: "Error Rate",
+                  label: "نرخ خطا",
                   value: "0.12%",
                   status: "good",
                   icon: CheckCircle2,
                 },
                 {
-                  label: "Pending Reviews",
+                  label: "نظرات در انتظار",
                   value: "18",
                   status: "warning",
                   icon: AlertTriangle,
                 },
                 {
-                  label: "Failed Payments",
+                  label: "پرداخت‌های ناموفق",
                   value: "3",
                   status: "error",
                   icon: XCircle,
@@ -736,7 +736,7 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Coins className="h-4 w-4" />
-              Gold Price Quick Access
+              دسترسی سریع قیمت طلا
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -745,7 +745,7 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">
-                      Current Buy Price
+                      قیمت خرید فعلی
                     </p>
                     <p className="text-2xl font-bold text-gold-dark">
                       {formatPrice(goldPrice?.buyPrice || 68.5)}
@@ -769,20 +769,20 @@ export default function AdminDashboardPage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-lg border p-3">
-                  <p className="text-xs text-muted-foreground">24h High</p>
+                  <p className="text-xs text-muted-foreground">بالاترین ۲۴ ساعته</p>
                   <p className="text-sm font-medium">
                     {formatPrice(goldPrice?.high24h || 69.2)}
                   </p>
                 </div>
                 <div className="rounded-lg border p-3">
-                  <p className="text-xs text-muted-foreground">24h Low</p>
+                  <p className="text-xs text-muted-foreground">پایین‌ترین ۲۴ ساعته</p>
                   <p className="text-sm font-medium">
                     {formatPrice(goldPrice?.low24h || 67.8)}
                   </p>
                 </div>
               </div>
               <Button asChild className="w-full">
-                <Link href="/admin/gold">Manage Gold Prices</Link>
+                <Link href="/admin/gold">مدیریت قیمت طلا</Link>
               </Button>
             </div>
           </CardContent>
@@ -792,39 +792,39 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-4 w-4" />
-              Quick Actions
+              عملیات سریع
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
               {[
                 {
-                  label: "Update Gold Price",
+                  label: "بروزرسانی قیمت طلا",
                   href: "/admin/gold",
                   icon: Coins,
                 },
                 {
-                  label: "Process Orders",
+                  label: "پردازش سفارشات",
                   href: "/admin/orders",
                   icon: ShoppingCart,
                 },
                 {
-                  label: "Review Sellers",
+                  label: "بررسی فروشندگان",
                   href: "/admin/sellers",
                   icon: Store,
                 },
                 {
-                  label: "Manage Coupons",
+                  label: "مدیریت کوپن‌ها",
                   href: "/admin/coupons",
                   icon: Ticket,
                 },
                 {
-                  label: "View Reports",
+                  label: "مشاهده گزارش‌ها",
                   href: "/admin/reports",
                   icon: BarChart3,
                 },
                 {
-                  label: "Platform Settings",
+                  label: "تنظیمات پلتفرم",
                   href: "/admin/settings",
                   icon: Settings,
                 },

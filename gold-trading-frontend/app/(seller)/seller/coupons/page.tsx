@@ -139,14 +139,14 @@ export default function SellerCouponsPage() {
       };
       if (editingId) {
         await updateCoupon.mutateAsync({ id: editingId, data: payload });
-        toast({ title: "Coupon updated" });
+        toast({ title: "کوپن بروزرسانی شد" });
       } else {
         await createCoupon.mutateAsync(payload);
-        toast({ title: "Coupon created" });
+        toast({ title: "کوپن ایجاد شد" });
       }
       setDialogOpen(false);
     } catch {
-      toast({ title: "Failed to save coupon", variant: "destructive" });
+      toast({ title: "خطا در ذخیره کوپن", variant: "destructive" });
     }
   };
 
@@ -154,31 +154,31 @@ export default function SellerCouponsPage() {
     if (!deleteId) return;
     try {
       await deleteCoupon.mutateAsync(deleteId);
-      toast({ title: "Coupon deleted" });
+      toast({ title: "کوپن حذف شد" });
       setDeleteDialogOpen(false);
       setDeleteId(null);
     } catch {
-      toast({ title: "Failed to delete coupon", variant: "destructive" });
+      toast({ title: "خطا در حذف کوپن", variant: "destructive" });
     }
   };
 
   const handleCopyCode = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast({ title: "Coupon code copied" });
+    toast({ title: "کد کوپن کپی شد" });
   };
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={[{ label: "Seller" }, { label: "Coupons" }]} />
+      <Breadcrumb items={[{ label: "فروشنده" }, { label: "کوپن‌ها" }]} />
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Coupons</h1>
-          <p className="text-muted-foreground">Create and manage discount coupons.</p>
+          <h1 className="text-2xl font-bold tracking-tight">کوپن‌ها</h1>
+          <p className="text-muted-foreground">ایجاد و مدیریت کوپن‌های تخفیف.</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="mr-2 h-4 w-4" />
-          Create Coupon
+          ایجاد کوپن
         </Button>
       </div>
 
@@ -191,23 +191,23 @@ export default function SellerCouponsPage() {
       ) : coupons.length === 0 ? (
         <EmptyState
           icon={<Ticket className="h-12 w-12" />}
-          title="No coupons yet"
-          description="Create your first coupon to offer discounts to customers."
-          action={{ label: "Create Coupon", onClick: openCreate }}
+          title="هنوز کوپنی ایجاد نشده"
+          description="اولین کوپن خود را برای ارائه تخفیف به مشتریان ایجاد کنید."
+          action={{ label: "ایجاد کوپن", onClick: openCreate }}
         />
       ) : (
         <div className="rounded-xl border overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-muted/50">
-                <th className="p-3 text-left font-medium">Code</th>
-                <th className="p-3 text-left font-medium">Type</th>
-                <th className="p-3 text-left font-medium">Value</th>
-                <th className="hidden p-3 text-left font-medium sm:table-cell">Min Purchase</th>
-                <th className="hidden p-3 text-left font-medium md:table-cell">Usage</th>
-                <th className="hidden p-3 text-left font-medium md:table-cell">Expires</th>
-                <th className="p-3 text-left font-medium">Status</th>
-                <th className="p-3 text-right font-medium">Actions</th>
+                <th className="p-3 text-left font-medium">کد</th>
+                <th className="p-3 text-left font-medium">نوع</th>
+                <th className="p-3 text-left font-medium">مقدار</th>
+                <th className="hidden p-3 text-left font-medium sm:table-cell">حداقل خرید</th>
+                <th className="hidden p-3 text-left font-medium md:table-cell">استفاده</th>
+                <th className="hidden p-3 text-left font-medium md:table-cell">انقضا</th>
+                <th className="p-3 text-left font-medium">وضعیت</th>
+                <th className="p-3 text-right font-medium">عملیات</th>
               </tr>
             </thead>
             <tbody>
@@ -241,7 +241,7 @@ export default function SellerCouponsPage() {
                   </td>
                   <td className="p-3">
                     <Badge variant={coupon.isActive ? "success" : "secondary"}>
-                      {coupon.isActive ? "Active" : "Inactive"}
+                      {coupon.isActive ? "فعال" : "غیرفعال"}
                     </Badge>
                   </td>
                   <td className="p-3 text-right">
@@ -253,14 +253,14 @@ export default function SellerCouponsPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem onClick={() => openEdit(coupon)}>
-                          <Pencil className="mr-2 h-4 w-4" /> Edit
+                          <Pencil className="mr-2 h-4 w-4" /> ویرایش
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           className="text-destructive"
                           onClick={() => { setDeleteId(coupon.id); setDeleteDialogOpen(true); }}
                         >
-                          <Trash2 className="mr-2 h-4 w-4" /> Delete
+                          <Trash2 className="mr-2 h-4 w-4" /> حذف
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -275,63 +275,63 @@ export default function SellerCouponsPage() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>{editingId ? "Edit Coupon" : "Create Coupon"}</DialogTitle>
+            <DialogTitle>{editingId ? "ویرایش کوپن" : "ایجاد کوپن"}</DialogTitle>
             <DialogDescription>
-              {editingId ? "Update the coupon details." : "Create a new discount coupon."}
+              {editingId ? "بروزرسانی اطلاعات کوپن." : "ایجاد کوپن تخفیف جدید."}
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
-              <Label>Code *</Label>
-              <Input placeholder="e.g. SUMMER20" {...register("code")} error={errors.code?.message} />
+              <Label>کد *</Label>
+              <Input placeholder="مثلاً: SUMMER20" {...register("code")} error={errors.code?.message} />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Type *</Label>
+                <Label>نوع *</Label>
                 <Select value={watch("type")} onValueChange={(v: "percentage" | "fixed") => setValue("type", v)}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="percentage">Percentage</SelectItem>
-                    <SelectItem value="fixed">Fixed Amount</SelectItem>
+                    <SelectItem value="percentage">درصدی</SelectItem>
+                    <SelectItem value="fixed">مبلغ ثابت</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Value *</Label>
+                <Label>مقدار *</Label>
                 <Input type="number" step="0.01" min={0.01} {...register("value", { valueAsNumber: true })} error={errors.value?.message} />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Min Purchase</Label>
+                <Label>حداقل خرید</Label>
                 <Input type="number" step="0.01" min={0} {...register("minPurchase", { valueAsNumber: true })} />
               </div>
               <div className="space-y-2">
-                <Label>Usage Limit *</Label>
+                <Label>حد استفاده *</Label>
                 <Input type="number" min={1} {...register("usageLimit", { valueAsNumber: true })} error={errors.usageLimit?.message} />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Per User Limit *</Label>
+                <Label>حد استفاده هر کاربر *</Label>
                 <Input type="number" min={1} {...register("perUserLimit", { valueAsNumber: true })} error={errors.perUserLimit?.message} />
               </div>
               <div className="space-y-2" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Start Date *</Label>
+                <Label>تاریخ شروع *</Label>
                 <Input type="date" {...register("startsAt")} error={errors.startsAt?.message} />
               </div>
               <div className="space-y-2">
-                <Label>End Date *</Label>
+                <Label>تاریخ پایان *</Label>
                 <Input type="date" {...register("expiresAt")} error={errors.expiresAt?.message} />
               </div>
             </div>
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>لغو</Button>
               <Button type="submit" disabled={createCoupon.isPending || updateCoupon.isPending}>
-                {editingId ? "Update" : "Create"}
+                {editingId ? "بروزرسانی" : "ایجاد"}
               </Button>
             </DialogFooter>
           </form>
@@ -341,13 +341,13 @@ export default function SellerCouponsPage() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Coupon</DialogTitle>
-            <DialogDescription>Are you sure you want to delete this coupon?</DialogDescription>
+            <DialogTitle>حذف کوپن</DialogTitle>
+            <DialogDescription>آیا از حذف این کوپن مطمئن هستید؟</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>لغو</Button>
             <Button variant="destructive" onClick={handleDelete} disabled={deleteCoupon.isPending}>
-              {deleteCoupon.isPending ? "Deleting..." : "Delete"}
+              {deleteCoupon.isPending ? "در حال حذف..." : "حذف"}
             </Button>
           </DialogFooter>
         </DialogContent>
