@@ -2,25 +2,38 @@ from .base import *  # noqa: F401,F403
 
 DEBUG = True
 
-INSTALLED_APPS = INSTALLED_APPS + [  # noqa: F405
-    "debug_toolbar",
-    "extensions",
-]
+ALLOWED_HOSTS = ALLOWED_HOSTS + ["testserver", "localhost", "127.0.0.1", "192.168.113.93"]
 
-MIDDLEWARE = ["debug_toolbar.middleware.DebugToolbarMiddleware"] + MIDDLEWARE  # noqa: F405
-
-INTERNAL_IPS = ["127.0.0.1", "localhost"]
-
-DEBUG_TOOLBAR_CONFIG = {
-    "SHOW_TOOLBAR_CALLBACK": lambda request: True,
+# Database - SQLite (no PostgreSQL)
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
 }
 
-DEFAULT_RENDERER_CLASSES = (  # noqa: F405
-    "rest_framework.renderers.JSONRenderer",
-    "rest_framework.renderers.BrowsableAPIRenderer",
-)
+# Redis -> InMemory
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    },
+}
 
-REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = DEFAULT_RENDERER_CLASSES  # noqa: F405
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+    },
+}
+
+# Celery -> sync (no RabbitMQ, no Redis)
+CELERY_BROKER_URL = "memory://"
+CELERY_RESULT_BACKEND = "cache+memory://"
+CELERY_TASK_ALWAYS_EAGER = True
+CELERY_TASK_EAGER_PROPAGATES = True
+CELERY_BEAT_SCHEDULER = None
+
+# File storage -> local (no MinIO/S3)
+DEFAULT_FILE_STORAGE = "django.core.files.storage.FileSystemStorage"
 
 # CORS - Allow all origins in development
 CORS_ALLOW_ALL_ORIGINS = True
