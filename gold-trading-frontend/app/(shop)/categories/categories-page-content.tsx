@@ -4,11 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { Breadcrumb } from "@/components/common/breadcrumb";
-import { useCategoryTree } from "@/hooks/use-products";
+import {useCategories, useCategoryTree} from "@/hooks/use-products";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function CategoriesPageContent() {
-  const { data: categoryTree, isLoading } = useCategoryTree();
+  const { data: categoryTree, isLoading } = useCategories();
 
   const categories = categoryTree?.data || [];
 

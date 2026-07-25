@@ -37,7 +37,7 @@ import { getInitials } from "@/lib/utils";
 const navLinks = [
   { href: "/", label: "خانه" },
   { href: "/categories", label: "دسته‌بندی‌ها" },
-  { href: "/gold", label: "قیمت طلا" },
+  { href: "/gold-price", label: "قیمت طلا" },
   { href: "/deals", label: "پیشنهادات ویژه" },
   { href: "/sellers", label: "فروشندگان" },
 ];
@@ -156,7 +156,7 @@ export function Header() {
               <Input
                 ref={searchInputRef}
                 type="search"
-                placeholder="Search gold, jewelry..."
+                placeholder="جستجو"
                 className="pl-10 pr-16"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

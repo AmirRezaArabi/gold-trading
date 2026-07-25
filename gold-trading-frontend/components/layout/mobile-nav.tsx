@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { href: "/", label: "خانه", icon: Home },
   { href: "/categories", label: "دسته‌بندی‌ها", icon: LayoutGrid },
-  { href: "/gold", label: "قیمت طلا", icon: TrendingUp },
+  { href: "/gold-price", label: "قیمت طلا", icon: TrendingUp },
   { href: "/deals", label: "پیشنهادات ویژه", icon: Tag },
   { href: "/sellers", label: "فروشندگان", icon: Store },
 ];

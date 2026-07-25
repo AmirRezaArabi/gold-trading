@@ -1,6 +1,30 @@
 globalThis.__BUILD_MANIFEST = {
   "pages": {
-    "/_app": []
+    "/_app": [
+      "static/chunks/1pzs_next_dist_compiled_0bnyt7b._.js",
+      "static/chunks/1pzs_next_dist_shared_lib_07e3uy3._.js",
+      "static/chunks/1pzs_next_dist_client_1jhb_sm._.js",
+      "static/chunks/1pzs_next_dist_06nmlew._.js",
+      "static/chunks/1pzs_next_app_0dqluq9.js",
+      "static/chunks/[next]_entry_page-loader_ts_0m60jep._.js",
+      "static/chunks/1pzs_react-dom_1p6l2yg._.js",
+      "static/chunks/1pzs_09zgzvm._.js",
+      "static/chunks/[root-of-the-server]__1tu-ob8._.js",
+      "static/chunks/IdeaProjects_gold-trading_gold-trading-frontend_pages__app_0du2_q-._.js",
+      "static/chunks/turbopack-IdeaProjects_gold-trading_gold-trading-frontend_pages__app_12ya0i9._.js"
+    ],
+    "/_error": [
+      "static/chunks/1pzs_next_dist_compiled_0bnyt7b._.js",
+      "static/chunks/1pzs_next_dist_shared_lib_023n1cu._.js",
+      "static/chunks/1pzs_next_dist_client_1jhb_sm._.js",
+      "static/chunks/1pzs_next_dist_1fpqffu._.js",
+      "static/chunks/[next]_entry_page-loader_ts_1yj57vz._.js",
+      "static/chunks/1pzs_react-dom_1p6l2yg._.js",
+      "static/chunks/1pzs_09zgzvm._.js",
+      "static/chunks/[root-of-the-server]__1gav4xl._.js",
+      "static/chunks/IdeaProjects_gold-trading_gold-trading-frontend_pages__error_0du2_q-._.js",
+      "static/chunks/turbopack-IdeaProjects_gold-trading_gold-trading-frontend_pages__error_08u7q0r._.js"
+    ]
   },
   "devFiles": [],
   "polyfillFiles": [

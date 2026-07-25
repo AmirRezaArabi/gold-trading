@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 
 const quickLinks = [
   { href: "/categories", label: "دسته‌بندی‌ها" },
-  { href: "/gold", label: "قیمت طلا" },
+  { href: "/gold-price", label: "قیمت طلا" },
   { href: "/deals", label: "پیشنهادات امروز" },
   { href: "/sellers", label: "فروشندگان ما" },
   { href: "/about", label: "درباره ما" },

@@ -130,7 +130,7 @@ export default function HomePage() {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <Link href="/gold">مشاهده قیمت طلا</Link>
+                  <Link href="/gold-price">مشاهده قیمت طلا</Link>
                 </Button>
               </motion.div>
               <motion.div

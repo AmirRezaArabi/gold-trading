@@ -38,3 +38,11 @@ DEFAULT_FILE_STORAGE = "django.core.files.storage.FileSystemStorage"
 # CORS - Allow all origins in development
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
+
+# Disable authentication/permissions for development
+REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] = (
+    "core.dev_middleware.DevAuth",
+)
+REST_FRAMEWORK["DEFAULT_PERMISSION_CLASSES"] = (
+    "rest_framework.permissions.AllowAny",
+)
