@@ -55,6 +55,10 @@ WALLET_TRANSACTION_TYPE_CHOICES = [
     ("refund", "Refund"),
     ("transfer", "Transfer"),
     ("settlement", "Settlement"),
+    ("gold_buy", "Gold Buy"),
+    ("gold_sell", "Gold Sell"),
+    ("gold_purchase", "Gold Purchase"),
+    ("gold_refund", "Gold Refund"),
 ]
 
 NOTIFICATION_TYPE_CHOICES = [

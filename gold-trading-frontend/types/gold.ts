@@ -39,3 +39,13 @@ export interface GoldBuyRequest {
 export interface GoldSellRequest {
   grams: number;
 }
+
+export interface BuyGoldWithCashRequest {
+  amount_irr?: number;
+  grams?: number;
+}
+
+export interface SellGoldForCashRequest {
+  grams: number;
+  keep_minimum_balance?: boolean;
+}

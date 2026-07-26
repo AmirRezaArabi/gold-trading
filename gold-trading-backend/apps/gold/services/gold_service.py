@@ -191,3 +191,145 @@ class GoldService:
         if not wallet:
             raise NotFoundError("Gold wallet not found.")
         return GoldWalletTransactionRepository.get_by_wallet(wallet)
+
+    @staticmethod
+    @transaction.atomic
+    def buy_with_cash(user, amount_irr: Decimal = None, grams: Decimal = None):
+        price = GoldService.get_current_price()
+
+        if grams is not None:
+            grams = Decimal(str(grams))
+            GoldCalculationService.validate_quantity(grams)
+            total_cost = grams * price.price_per_gram
+        elif amount_irr is not None:
+            amount_irr = Decimal(str(amount_irr))
+            if amount_irr <= 0:
+                raise ValidationError("Amount must be positive.")
+            grams = (amount_irr / price.price_per_gram).quantize(Decimal("0.001"))
+            if grams <= 0:
+                raise ValidationError("Amount too small to buy any gold.")
+            total_cost = amount_irr
+
+        # Debit cash wallet
+        from apps.wallets.models import Wallet
+        from apps.wallets.repositories.wallet_repository import WalletRepository
+        wallet_repo = WalletRepository()
+        cash_wallet = wallet_repo.get_by_user_for_update(user)
+        if not cash_wallet:
+            raise NotFoundError("Cash wallet not found.")
+
+        if cash_wallet.balance < total_cost:
+            from core.exceptions import InsufficientFundsError
+            raise InsufficientFundsError(
+                f"Insufficient cash balance. Need {total_cost}, have {cash_wallet.balance}"
+            )
+
+        cash_wallet.balance -= total_cost
+        cash_wallet.save(update_fields=["balance", "updated_at"])
+
+        wallet_repo.create_transaction(
+            wallet=cash_wallet,
+            amount=total_cost,
+            transaction_type="gold_buy",
+            balance_after=cash_wallet.balance,
+            description=f"Buy {grams}g gold at {price.price_per_gram}/{price.currency}",
+            status="completed",
+        )
+
+        # Credit gold wallet
+        gold_wallet = GoldWalletRepository.get_by_user_for_update(user)
+        if not gold_wallet:
+            gold_wallet = GoldWalletRepository.create(user=user, balance_grams=Decimal("0.000"))
+
+        new_balance = gold_wallet.balance_grams + grams
+        gold_wallet.balance_grams = new_balance
+        gold_wallet.save(update_fields=["balance_grams", "updated_at"])
+
+        ref_id = uuid.uuid4()
+        GoldWalletTransactionRepository.create(
+            wallet=gold_wallet,
+            amount_grams=grams,
+            transaction_type="buy",
+            balance_after=new_balance,
+            reference_id=ref_id,
+            description=f"Bought {grams}g using cash wallet - {total_cost} IRR at {price.price_per_gram}/g",
+        )
+
+        return {
+            "grams": str(grams),
+            "total_cost": str(total_cost),
+            "price_per_gram": str(price.price_per_gram),
+            "cash_balance": str(cash_wallet.balance),
+            "gold_balance": str(new_balance),
+        }
+
+    @staticmethod
+    @transaction.atomic
+    def sell_for_cash(user, grams: Decimal, keep_minimum_balance: bool = False):
+        grams = Decimal(str(grams))
+        GoldCalculationService.validate_quantity(grams)
+
+        price = GoldService.get_current_price()
+
+        # Check gold wallet balance
+        gold_wallet = GoldWalletRepository.get_by_user_for_update(user)
+        if not gold_wallet:
+            raise NotFoundError("Gold wallet not found.")
+
+        minimum_balance = Decimal("0.001") if keep_minimum_balance else Decimal("0")
+        available_for_sale = gold_wallet.balance_grams - minimum_balance
+
+        if available_for_sale < grams:
+            from core.exceptions import InsufficientGoldError
+            raise InsufficientGoldError(
+                f"Gold wallet has {gold_wallet.balance_grams}g available for sale, "
+                f"but {grams}g requested."
+            )
+
+        # Debit gold wallet
+        new_gold_balance = gold_wallet.balance_grams - grams
+        gold_wallet.balance_grams = new_gold_balance
+        gold_wallet.save(update_fields=["balance_grams", "updated_at"])
+
+        cash_amount = grams * price.price_per_gram * Decimal("0.97")  # 3% platform fee
+        cash_amount = cash_amount.quantize(Decimal("0.01"))
+
+        ref_id = uuid.uuid4()
+        GoldWalletTransactionRepository.create(
+            wallet=gold_wallet,
+            amount_grams=-grams,
+            transaction_type="sell",
+            balance_after=new_gold_balance,
+            reference_id=ref_id,
+            description=f"Sold {grams}g for {cash_amount} IRR at {price.price_per_gram}/g (3% fee deducted)",
+        )
+
+        # Credit cash wallet
+        from apps.wallets.repositories.wallet_repository import WalletRepository
+        wallet_repo = WalletRepository()
+        cash_wallet = wallet_repo.get_by_user_for_update(user)
+        if not cash_wallet:
+            raise NotFoundError("Cash wallet not found.")
+
+        new_cash_balance = cash_wallet.balance + cash_amount
+        cash_wallet.balance = new_cash_balance
+        cash_wallet.save(update_fields=["balance", "updated_at"])
+
+        wallet_repo.create_transaction(
+            wallet=cash_wallet,
+            amount=cash_amount,
+            transaction_type="gold_sell",
+            balance_after=new_cash_balance,
+            description=f"Sold {grams}g gold - {cash_amount} IRR credited",
+            status="completed",
+        )
+
+        return {
+            "grams": str(grams),
+            "cash_amount": str(cash_amount),
+            "platform_fee": str(grams * price.price_per_gram * Decimal("0.03")),
+            "fee_percentage": "3",
+            "price_per_gram": str(price.price_per_gram),
+            "cash_balance": str(new_cash_balance),
+            "gold_balance": str(new_gold_balance),
+        }

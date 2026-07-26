@@ -214,6 +214,78 @@ class WalletService:
             return self.wallet_repo.get_transactions_by_type(wallet, transaction_type)
         return self.wallet_repo.get_transactions(wallet)
 
+    @db_transaction.atomic
+    def create_withdrawal_request(
+        self,
+        user,
+        amount: Decimal,
+        bank_account_id: str,
+        description: str = "",
+    ):
+        if amount <= 0:
+            raise ValidationError("Withdrawal amount must be positive.")
+
+        wallet = self.wallet_repo.get_or_create(user)
+        entity = WalletEntity(
+            user_id=str(user.id),
+            balance=wallet.balance,
+            currency=wallet.currency,
+            is_active=wallet.is_active,
+            id=str(wallet.id),
+        )
+
+        if not entity.is_active:
+            raise ApplicationError("Wallet is inactive.", code="wallet_inactive")
+
+        if not entity.can_debit(amount):
+            raise InsufficientFundsError(
+                f"Insufficient funds. Available: {wallet.balance} {wallet.currency}"
+            )
+
+        # Hold the amount by debiting immediately; refund if cancelled/rejected
+        new_balance = entity.debit(amount)
+
+        wallet.balance = new_balance
+        wallet.save(update_fields=["balance", "updated_at"])
+
+        self.wallet_repo.create_transaction(
+            wallet=wallet,
+            amount=amount,
+            transaction_type="withdrawal",
+            balance_after=new_balance,
+            description=f"Withdrawal request - {description}",
+            status="pending",
+        )
+
+        from apps.wallets.models import WithdrawalRequest
+        withdrawal = WithdrawalRequest.objects.create(
+            user=user,
+            amount=amount,
+            bank_account_id=bank_account_id,
+            description=description,
+            status="pending",
+        )
+
+        return withdrawal
+
+    def refund_withdrawal_hold(self, withdrawal):
+        user = withdrawal.user
+        amount = withdrawal.amount
+
+        wallet = self.wallet_repo.get_or_create(user)
+        new_balance = wallet.balance + amount
+        wallet.balance = new_balance
+        wallet.save(update_fields=["balance", "updated_at"])
+
+        self.wallet_repo.create_transaction(
+            wallet=wallet,
+            amount=amount,
+            transaction_type="refund",
+            balance_after=new_balance,
+            description=f"Refund for cancelled withdrawal #{withdrawal.id}",
+            status="completed",
+        )
+
 
 class CartService:
     def __init__(self):

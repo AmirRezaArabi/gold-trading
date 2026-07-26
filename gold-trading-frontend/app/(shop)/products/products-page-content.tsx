@@ -149,8 +149,8 @@ export function ProductsPageContent() {
   };
 
   const activeFilters = [
-    currentCategory && { key: "category", label: categoriesData?.data?.find(c => c.slug === currentCategory)?.name || currentCategory },
-    currentBrand && { key: "brand", label: brandsData?.data?.find(b => b.slug === currentBrand)?.name || currentBrand },
+    currentCategory && { key: "category", label: categoriesData?.find(c => c.slug === currentCategory)?.name || currentCategory },
+    currentBrand && { key: "brand", label: brandsData?.find(b => b.slug === currentBrand)?.name || currentBrand },
     currentKarat && { key: "karat", label: currentKarat },
     currentMinWeight && { key: "minWeight", label: `Min: ${currentMinWeight}g` },
     currentMaxWeight && { key: "maxWeight", label: `Max: ${currentMaxWeight}g` },
@@ -180,7 +180,7 @@ export function ProductsPageContent() {
           >
             همه دسته‌بندی‌ها
           </button>
-          {categoriesData?.data?.map((cat) => (
+          {categoriesData?.map((cat) => (
             <button
               key={cat.id}
               onClick={() => updateFilter("category", cat.slug)}
@@ -214,7 +214,7 @@ export function ProductsPageContent() {
           >
             همه برندها
           </button>
-          {brandsData?.data?.map((brand) => (
+          {brandsData?.map((brand) => (
             <button
               key={brand.id}
               onClick={() => updateFilter("brand", brand.slug)}

@@ -76,8 +76,8 @@ export default function NewProductPage() {
   const { data: brandsData } = useBrands();
   const { data: goldPriceResponse } = useGoldPrice();
 
-  const categories = categoriesData?.data || [];
-  const brands = brandsData?.data || [];
+  const categories = categoriesData || [];
+  const brands = brandsData || [];
   const goldPrice = goldPriceResponse?.data;
 
   const {

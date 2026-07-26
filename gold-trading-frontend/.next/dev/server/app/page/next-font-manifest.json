@@ -1,10 +1,8 @@
 {
   "pages": {},
   "app": {
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ]
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/page": []
   },
-  "appUsingSizeAdjust": true,
+  "appUsingSizeAdjust": false,
   "pagesUsingSizeAdjust": false
 }

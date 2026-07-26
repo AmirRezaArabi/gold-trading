@@ -51,3 +51,31 @@ export function useSellGold() {
     },
   });
 }
+
+export function useBuyWithCash() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: { amount_irr?: number; grams?: number }) => goldApi.buyWithCash(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["gold", "wallet"] });
+      queryClient.invalidateQueries({ queryKey: ["gold", "wallet", "history"] });
+      queryClient.invalidateQueries({ queryKey: ["gold", "price"] });
+      queryClient.invalidateQueries({ queryKey: ["wallet", "balance"] });
+    },
+  });
+}
+
+export function useSellForCash() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: { grams: number; keep_minimum_balance?: boolean }) => goldApi.sellForCash(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["gold", "wallet"] });
+      queryClient.invalidateQueries({ queryKey: ["gold", "wallet", "history"] });
+      queryClient.invalidateQueries({ queryKey: ["gold", "price"] });
+      queryClient.invalidateQueries({ queryKey: ["wallet", "balance"] });
+    },
+  });
+}

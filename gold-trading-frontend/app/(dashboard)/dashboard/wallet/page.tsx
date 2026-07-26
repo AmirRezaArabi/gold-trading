@@ -4,11 +4,14 @@ import { useState } from "react";
 import {
   useWalletBalance,
   useWalletTransactions,
-  useDeposit,
-  useWithdraw,
+  useDepositRequest,
+  useWithdrawalRequest,
+  useListDeposits,
+  useListWithdrawals,
 } from "@/hooks/use-wallet";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +24,12 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -31,7 +40,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Pagination } from "@/components/common/pagination";
 import { EmptyState } from "@/components/common/empty-state";
 import { formatPrice } from "@/lib/utils";
-import { Wallet, ArrowDownToLine, ArrowUpFromLine, CreditCard, Landmark } from "lucide-react";
+import { Wallet, ArrowDownToLine, ArrowUpFromLine, CreditCard, XCircle } from "lucide-react";
 
 const transactionTypeStyles: Record<string, { badge: string; prefix: string }> = {
   deposit: { badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400", prefix: "+" },
@@ -39,6 +48,21 @@ const transactionTypeStyles: Record<string, { badge: string; prefix: string }> =
   purchase: { badge: "bg-blue-500/15 text-blue-700 dark:text-blue-400", prefix: "-" },
   refund: { badge: "bg-amber-500/15 text-amber-700 dark:text-amber-400", prefix: "+" },
   earning: { badge: "bg-violet-500/15 text-violet-700 dark:text-violet-400", prefix: "+" },
+};
+
+const depositStatusConfig: Record<string, { label: string; color: string }> = {
+  pending: { label: "در انتظار تایید", color: "bg-amber-100 text-amber-800" },
+  paid: { label: "پرداخت شده", color: "bg-emerald-100 text-emerald-800" },
+  expired: { label: "منقضی شده", color: "bg-gray-100 text-gray-800" },
+  cancelled: { label: "لغو شده", color: "bg-red-100 text-red-800" },
+};
+
+const withdrawalStatusConfig: Record<string, { label: string; color: string }> = {
+  pending: { label: "در انتظار تایید", color: "bg-amber-100 text-amber-800" },
+  approved: { label: "تایید شده", color: "bg-blue-100 text-blue-800" },
+  rejected: { label: "رد شده", color: "bg-red-100 text-red-800" },
+  completed: { label: "تکمیل شده", color: "bg-emerald-100 text-emerald-800" },
+  cancelled: { label: "لغو شده", color: "bg-gray-100 text-gray-800" },
 };
 
 export default function WalletPage() {
@@ -50,8 +74,8 @@ export default function WalletPage() {
   const { data: txResponse, isLoading: txLoading } = useWalletTransactions({ page, limit: 10 });
 
   const wallet = walletResponse?.data;
-  const deposit = useDeposit();
-  const withdraw = useWithdraw();
+  const deposit = useDepositRequest();
+  const withdraw = useWithdrawalRequest();
   const { toast } = useToast();
 
   const [depositAmount, setDepositAmount] = useState("");
@@ -107,6 +131,12 @@ export default function WalletPage() {
   const transactions = txResponse?.data ?? [];
   const meta = txResponse?.meta;
 
+  const { data: depositsResponse, isLoading: depositsLoading } = useListDeposits();
+  const { data: withdrawalsResponse, isLoading: withdrawalsLoading } = useListWithdrawals();
+
+  const depositRequests = depositsResponse?.data ?? [];
+  const withdrawalRequests = withdrawalsResponse?.data ?? [];
+
   return (
     <div className="space-y-6">
       <div>
@@ -154,106 +184,191 @@ export default function WalletPage() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">تاریخچه تراکنش‌ها</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {txLoading ? (
-            <div className="space-y-3">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="flex items-center gap-4">
-                  <Skeleton className="h-10 w-10 rounded-full" />
-                  <div className="flex-1 space-y-2">
-                    <Skeleton className="h-4 w-48" />
-                    <Skeleton className="h-3 w-32" />
-                  </div>
-                  <Skeleton className="h-5 w-20" />
-                </div>
-              ))}
-            </div>
-          ) : transactions.length === 0 ? (
-            <EmptyState
-              icon={<Wallet className="h-12 w-12" />}
-              title="هنوز تراکنشی ثبت نشده"
-              description="تاریخچه تراکنش‌های شما اینجا نمایش داده می‌شود."
-            />
-          ) : (
-            <>
-              <div className="space-y-1">
-                {transactions.map((tx) => {
-                  const style = transactionTypeStyles[tx.type] || {
-                    badge: "bg-muted text-muted-foreground",
-                    prefix: "",
-                  };
-                  return (
-                    <div
-                      key={tx.id}
-                      className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-muted/50"
-                    >
-                      <div
-                        className={`flex h-10 w-10 items-center justify-center rounded-full ${
-                          tx.type === "deposit" || tx.type === "refund" || tx.type === "earning"
-                            ? "bg-emerald-500/10"
-                            : "bg-red-500/10"
-                        }`}
-                      >
-                        {tx.type === "deposit" ? (
-                          <ArrowDownToLine className="h-4 w-4 text-emerald-600" />
-                        ) : tx.type === "withdrawal" ? (
-                          <ArrowUpFromLine className="h-4 w-4 text-red-600" />
-                        ) : tx.type === "purchase" ? (
-                          <CreditCard className="h-4 w-4 text-blue-600" />
-                        ) : (
-                          <Wallet className="h-4 w-4 text-violet-600" />
-                        )}
+      <Tabs defaultValue="transactions" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="transactions">تاریخچه تراکنش‌ها</TabsTrigger>
+          <TabsTrigger value="requests">درخواست‌های من</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="transactions">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">تراکنش‌ها</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {txLoading ? (
+                <div className="space-y-3">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <div key={i} className="flex items-center gap-4">
+                      <Skeleton className="h-10 w-10 rounded-full" />
+                      <div className="flex-1 space-y-2">
+                        <Skeleton className="h-4 w-48" />
+                        <Skeleton className="h-3 w-32" />
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="truncate text-sm font-medium">
-                          {tx.description}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {new Date(tx.createdAt).toLocaleDateString("fa-IR", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p
-                          className={`text-sm font-semibold ${
-                            tx.type === "deposit" || tx.type === "refund" || tx.type === "earning"
-                              ? "text-emerald-600"
-                              : "text-red-600"
-                          }`}
-                        >
-                          {style.prefix}
-                          {formatPrice(tx.amount)}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          موجودی: {formatPrice(tx.balance)}
-                        </p>
-                      </div>
+                      <Skeleton className="h-5 w-20" />
                     </div>
-                  );
-                })}
-              </div>
-              {meta && meta.totalPages > 1 && (
-                <div className="mt-4">
-                  <Pagination
-                    currentPage={meta.currentPage}
-                    totalPages={meta.totalPages}
-                    onPageChange={setPage}
-                  />
+                  ))}
                 </div>
+              ) : transactions.length === 0 ? (
+                <EmptyState
+                  icon={<Wallet className="h-12 w-12" />}
+                  title="هنوز تراکنشی ثبت نشده"
+                  description="تاریخچه تراکنش‌های شما اینجا نمایش داده می‌شود."
+                />
+              ) : (
+                <>
+                  <div className="space-y-1">
+                    {transactions.map((tx) => {
+                      const style = transactionTypeStyles[tx.type] || {
+                        badge: "bg-muted text-muted-foreground",
+                        prefix: "",
+                      };
+                      return (
+                        <div
+                          key={tx.id}
+                          className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-muted/50"
+                        >
+                          <div
+                            className={`flex h-10 w-10 items-center justify-center rounded-full ${
+                              tx.type === "deposit" || tx.type === "refund" || tx.type === "earning"
+                                ? "bg-emerald-500/10"
+                                : "bg-red-500/10"
+                            }`}
+                          >
+                            {tx.type === "deposit" ? (
+                              <ArrowDownToLine className="h-4 w-4 text-emerald-600" />
+                            ) : tx.type === "withdrawal" ? (
+                              <ArrowUpFromLine className="h-4 w-4 text-red-600" />
+                            ) : tx.type === "purchase" ? (
+                              <CreditCard className="h-4 w-4 text-blue-600" />
+                            ) : (
+                              <Wallet className="h-4 w-4 text-violet-600" />
+                            )}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="truncate text-sm font-medium">
+                              {tx.description}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {new Date(tx.createdAt).toLocaleDateString("fa-IR", {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <p
+                              className={`text-sm font-semibold ${
+                                tx.type === "deposit" || tx.type === "refund" || tx.type === "earning"
+                                  ? "text-emerald-600"
+                                  : "text-red-600"
+                              }`}
+                            >
+                              {style.prefix}
+                              {formatPrice(tx.amount)}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              موجودی: {formatPrice(tx.balance)}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {meta && meta.totalPages > 1 && (
+                    <div className="mt-4">
+                      <Pagination
+                        currentPage={meta.currentPage}
+                        totalPages={meta.totalPages}
+                        onPageChange={setPage}
+                      />
+                    </div>
+                  )}
+                </>
               )}
-            </>
-          )}
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="requests">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">درخواست‌های واریز و برداشت</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div>
+                <h3 className="text-sm font-medium text-muted-foreground mb-3">درخواست‌های واریز</h3>
+                {depositsLoading ? (
+                  <div className="space-y-2">
+                    {Array.from({ length: 3 }).map((_, i) => (
+                      <Skeleton key={i} className="h-12 w-full" />
+                    ))}
+                  </div>
+                ) : depositRequests.length === 0 ? (
+                  <p className="text-sm text-muted-foreground py-4 text-center">درخواست واریزی ثبت نشده.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {depositRequests.map((req) => {
+                      const cfg = depositStatusConfig[req.status] || depositStatusConfig.pending;
+                      return (
+                        <div key={req.id} className="flex items-center justify-between rounded-lg border p-3">
+                          <div>
+                            <p className="text-sm font-medium">{formatPrice(req.amount)}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {new Date(req.createdAt).toLocaleDateString("fa-IR")}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge className={`${cfg.color} border-none`}>{cfg.label}</Badge>
+                            {req.status === "pending" && (
+                              <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500">
+                                <XCircle className="h-4 w-4" />
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <h3 className="text-sm font-medium text-muted-foreground mb-3">درخواست‌های برداشت</h3>
+                {withdrawalsLoading ? (
+                  <div className="space-y-2">
+                    {Array.from({ length: 3 }).map((_, i) => (
+                      <Skeleton key={i} className="h-12 w-full" />
+                    ))}
+                  </div>
+                ) : withdrawalRequests.length === 0 ? (
+                  <p className="text-sm text-muted-foreground py-4 text-center">درخواست برداشتی ثبت نشده.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {withdrawalRequests.map((req) => {
+                      const cfg = withdrawalStatusConfig[req.status] || withdrawalStatusConfig.pending;
+                      return (
+                        <div key={req.id} className="flex items-center justify-between rounded-lg border p-3">
+                          <div>
+                            <p className="text-sm font-medium">{formatPrice(req.amount)}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {new Date(req.createdAt).toLocaleDateString("fa-IR")}
+                            </p>
+                          </div>
+                          <Badge className={`${cfg.color} border-none`}>{cfg.label}</Badge>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
 
       <Dialog open={depositOpen} onOpenChange={setDepositOpen}>
         <DialogContent>

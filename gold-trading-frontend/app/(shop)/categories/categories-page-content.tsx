@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function CategoriesPageContent() {
   const { data: categoryTree, isLoading } = useCategories();
 
-  const categories = categoryTree?.data || [];
+  const categories = categoryTree || [];
 
   return (
     <div className="container mx-auto px-4 py-6">

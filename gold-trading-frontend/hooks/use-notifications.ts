@@ -20,7 +20,9 @@ export function useUnreadCount() {
     queryKey: ["notifications", "unread-count"],
     queryFn: async () => {
       const response = await notificationsApi.unreadCount();
-      return response.data.count;
+      // Handle different response formats: { data: { count } } or { count }
+      const data = response?.data?.count ?? (response as unknown as { count?: number })?.count ?? 0;
+      return typeof data === "number" ? data : 0;
     },
     refetchInterval: 60000,
   });

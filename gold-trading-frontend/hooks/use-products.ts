@@ -85,5 +85,6 @@ export function useBrands() {
     queryKey: ["brands"],
     queryFn: () => brandsApi.list(),
     staleTime: 30 * 60 * 1000,
+    select: (data) => data.data,
   });
 }

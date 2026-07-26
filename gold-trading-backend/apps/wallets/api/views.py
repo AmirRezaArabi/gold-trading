@@ -1,4 +1,5 @@
 from decimal import Decimal
+from django.utils.timezone import now
 
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
@@ -7,20 +8,142 @@ from rest_framework.response import Response
 
 from core.exceptions import ApplicationError
 from core.pagination import StandardResultsPagination
-from core.permissions import IsCustomer
+from core.permissions import IsAdmin, IsCustomer
 
 from apps.wallets.api.serializers import (
     CartItemAddSerializer,
     CartItemSerializer,
     CartItemUpdateSerializer,
     CartSerializer,
+    DepositRequestCreateSerializer,
+    DepositRequestSerializer,
     WalletDepositSerializer,
     WalletSerializer,
     WalletTransactionSerializer,
     WalletTransferSerializer,
     WalletWithdrawSerializer,
+    WithdrawalRequestAdminSerializer,
+    WithdrawalRequestCreateSerializer,
+    WithdrawalRequestSerializer,
 )
+from apps.wallets.models import DepositRequest, Wallet, WithdrawalRequest
 from apps.wallets.services.wallet_service import CartService, WalletService
+
+
+class AdminWalletViewSet(viewsets.GenericViewSet):
+    permission_classes = [IsAuthenticated, IsAdmin]
+    pagination_class = StandardResultsPagination
+
+    @action(detail=False, methods=["get"], url_path="deposits")
+    def list_deposits(self, request):
+        queryset = DepositRequest.objects.select_related("user").all()
+        status_filter = request.query_params.get("status")
+        if status_filter:
+            queryset = queryset.filter(status=status_filter)
+        queryset = queryset.order_by("-created_at")
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = DepositRequestSerializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = DepositRequestSerializer(queryset, many=True)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=True, methods=["post"], url_path="confirm-deposit")
+    def confirm_deposit(self, request, pk=None):
+        deposit = DepositRequest.objects.filter(id=pk).first()
+        if not deposit:
+            return Response(
+                {"success": False, "error": {"code": "not_found", "message": "Deposit request not found."}},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        if deposit.status != "pending":
+            return Response(
+                {"success": False, "error": {"code": "invalid_status", "message": "Only pending deposits can be confirmed."}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        service = WalletService()
+        service.deposit(
+            user=deposit.user,
+            amount=deposit.amount,
+            description=f"Deposit request #{deposit.id} confirmed",
+        )
+        deposit.status = "paid"
+        deposit.save(update_fields=["status"])
+        serializer = DepositRequestSerializer(deposit)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=True, methods=["post"], url_path="cancel-deposit")
+    def cancel_deposit(self, request, pk=None):
+        deposit = DepositRequest.objects.filter(id=pk).first()
+        if not deposit:
+            return Response(
+                {"success": False, "error": {"code": "not_found", "message": "Deposit request not found."}},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        if deposit.status != "pending":
+            return Response(
+                {"success": False, "error": {"code": "invalid_status", "message": "Only pending deposits can be cancelled."}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        deposit.status = "cancelled"
+        deposit.save(update_fields=["status"])
+        serializer = DepositRequestSerializer(deposit)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=False, methods=["get"], url_path="withdrawals")
+    def list_withdrawals(self, request):
+        queryset = WithdrawalRequest.objects.select_related("user", "processed_by").all()
+        status_filter = request.query_params.get("status")
+        if status_filter:
+            queryset = queryset.filter(status=status_filter)
+        queryset = queryset.order_by("-created_at")
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = WithdrawalRequestSerializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = WithdrawalRequestSerializer(queryset, many=True)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=True, methods=["post"], url_path="process-withdrawal")
+    def process_withdrawal(self, request, pk=None):
+        withdrawal = WithdrawalRequest.objects.filter(id=pk).first()
+        if not withdrawal:
+            return Response(
+                {"success": False, "error": {"code": "not_found", "message": "Withdrawal request not found."}},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        serializer = WithdrawalRequestAdminSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        action_value = serializer.validated_data["action"]
+        service = WalletService()
+
+        if action_value == "approve":
+            if withdrawal.status != "pending":
+                return Response(
+                    {"success": False, "error": {"code": "invalid_status", "message": "Only pending withdrawals can be approved."}},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            withdrawal.status = "approved"
+            withdrawal.processed_by = request.user
+            withdrawal.processed_at = now()
+            withdrawal.save(update_fields=["status", "processed_by", "processed_at"])
+        elif action_value == "reject":
+            if withdrawal.status not in ("pending", "approved"):
+                return Response(
+                    {"success": False, "error": {"code": "invalid_status", "message": "This withdrawal cannot be rejected."}},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            rejection_reason = serializer.validated_data.get("rejection_reason", "")
+            withdrawal.status = "rejected"
+            withdrawal.rejection_reason = rejection_reason
+            withdrawal.processed_by = request.user
+            withdrawal.processed_at = now()
+            withdrawal.save(update_fields=["status", "rejection_reason", "processed_by", "processed_at"])
+            service.refund_withdrawal_hold(withdrawal)
+
+        out_serializer = WithdrawalRequestSerializer(withdrawal)
+        return Response({"success": True, "data": out_serializer.data})
 
 
 class WalletViewSet(viewsets.GenericViewSet):
@@ -237,3 +360,137 @@ class CartViewSet(viewsets.GenericViewSet):
                 },
             }
         )
+
+
+class DepositRequestViewSet(viewsets.GenericViewSet):
+    permission_classes = [IsAuthenticated, IsCustomer]
+
+    def get_queryset(self):
+        return DepositRequest.objects.filter(user=self.request.user)
+
+    @action(detail=False, methods=["get"], url_path="list")
+    def list_deposits(self, request):
+        queryset = self.get_queryset()
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = DepositRequestSerializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = DepositRequestSerializer(queryset, many=True)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=False, methods=["post"], url_path="create")
+    def create_deposit(self, request):
+        serializer = DepositRequestCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        deposit = DepositRequest.objects.create(
+            user=request.user,
+            amount=serializer.validated_data["amount"],
+            payment_method=serializer.validated_data["payment_method"],
+            description=serializer.validated_data.get("description", ""),
+        )
+
+        out_serializer = DepositRequestSerializer(deposit)
+        return Response(
+            {"success": True, "data": out_serializer.data},
+            status=status.HTTP_201_CREATED,
+        )
+
+    @action(detail=True, methods=["get"], url_path="detail")
+    def detail_deposit(self, request, pk=None):
+        deposit = self.get_object()
+        serializer = DepositRequestSerializer(deposit)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=True, methods=["post"], url_path="cancel")
+    def cancel_deposit(self, request, pk=None):
+        deposit = self.get_object()
+        if deposit.status != "pending":
+            return Response(
+                {
+                    "success": False,
+                    "error": {
+                        "code": "invalid_status",
+                        "message": "Only pending deposits can be cancelled.",
+                    },
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        deposit.status = "cancelled"
+        deposit.save(update_fields=["status"])
+        serializer = DepositRequestSerializer(deposit)
+        return Response({"success": True, "data": serializer.data})
+
+
+class WithdrawalRequestViewSet(viewsets.GenericViewSet):
+    permission_classes = [IsAuthenticated, IsCustomer]
+
+    def get_queryset(self):
+        return WithdrawalRequest.objects.filter(user=self.request.user)
+
+    @action(detail=False, methods=["get"], url_path="list")
+    def list_withdrawals(self, request):
+        queryset = self.get_queryset()
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = WithdrawalRequestSerializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = WithdrawalRequestSerializer(queryset, many=True)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=False, methods=["post"], url_path="create")
+    def create_withdrawal(self, request):
+        serializer = WithdrawalRequestCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        service = WalletService()
+        try:
+            withdrawal = service.create_withdrawal_request(
+                user=request.user,
+                amount=serializer.validated_data["amount"],
+                bank_account_id=serializer.validated_data["bank_account_id"],
+                description=serializer.validated_data.get("description", ""),
+            )
+        except ApplicationError as e:
+            return Response(
+                {
+                    "success": False,
+                    "error": {"code": e.code, "message": str(e)},
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        out_serializer = WithdrawalRequestSerializer(withdrawal)
+        return Response(
+            {"success": True, "data": out_serializer.data},
+            status=status.HTTP_201_CREATED,
+        )
+
+    @action(detail=True, methods=["get"], url_path="detail")
+    def detail_withdrawal(self, request, pk=None):
+        withdrawal = self.get_object()
+        serializer = WithdrawalRequestSerializer(withdrawal)
+        return Response({"success": True, "data": serializer.data})
+
+    @action(detail=True, methods=["post"], url_path="cancel")
+    def cancel_withdrawal(self, request, pk=None):
+        withdrawal = self.get_object()
+        if withdrawal.status not in ("pending", "approved"):
+            return Response(
+                {
+                    "success": False,
+                    "error": {
+                        "code": "invalid_status",
+                        "message": "This withdrawal cannot be cancelled.",
+                    },
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        withdrawal.status = "cancelled"
+        # If previously approved, refund the hold
+        if withdrawal.status == "approved":
+            service = WalletService()
+            service.refund_withdrawal_hold(withdrawal)
+        withdrawal.save(update_fields=["status"])
+        serializer = WithdrawalRequestSerializer(withdrawal)
+        return Response({"success": True, "data": serializer.data})

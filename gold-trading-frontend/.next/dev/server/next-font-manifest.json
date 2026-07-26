@@ -1,28 +1,14 @@
 {
   "app": {
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(auth)/login/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ],
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(auth)/register/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ],
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/categories/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ],
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/deals/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ],
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/gold-price/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ],
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/_not-found/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ],
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/page": [
-      "static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2"
-    ]
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/categories/[slug]/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/categories/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/deals/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/gold-price/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/products/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/_not-found/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/page": []
   },
-  "appUsingSizeAdjust": true,
+  "appUsingSizeAdjust": false,
   "pages": {},
   "pagesUsingSizeAdjust": false
 }

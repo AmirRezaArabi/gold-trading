@@ -171,3 +171,29 @@ class SellGoldGramSerializer(serializers.Serializer):
         except User.DoesNotExist:
             raise serializers.ValidationError("Invalid seller ID.")
         return value
+
+
+class BuyGoldWithCashSerializer(serializers.Serializer):
+    amount_irr = serializers.DecimalField(max_digits=15, decimal_places=2, required=False)
+    grams = serializers.DecimalField(max_digits=12, decimal_places=3, required=False)
+
+    def validate(self, data):
+        if not data.get("amount_irr") and not data.get("grams"):
+            raise serializers.ValidationError("Either amount_irr or grams must be provided.")
+        if data.get("amount_irr") and data.get("grams"):
+            raise serializers.ValidationError("Provide only one of amount_irr or grams, not both.")
+        if data.get("amount_irr") and data["amount_irr"] <= 0:
+            raise serializers.ValidationError("Amount must be positive.")
+        if data.get("grams") and data["grams"] <= 0:
+            raise serializers.ValidationError("Grams must be positive.")
+        return data
+
+
+class SellGoldForCashSerializer(serializers.Serializer):
+    grams = serializers.DecimalField(max_digits=12, decimal_places=3, min_value=0.001)
+    keep_minimum_balance = serializers.BooleanField(default=False, required=False)
+
+    def validate_grams(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("Grams must be positive.")
+        return value

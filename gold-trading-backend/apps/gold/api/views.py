@@ -9,12 +9,14 @@ from core.permissions import IsAdmin, IsSeller, IsSellerOrAdmin
 
 from apps.gold.api.serializers import (
     BuyGoldGramSerializer,
+    BuyGoldWithCashSerializer,
     GoldGramOrderSerializer,
     GoldInventorySerializer,
     GoldPriceCreateSerializer,
     GoldPriceSerializer,
     GoldWalletSerializer,
     GoldWalletTransactionSerializer,
+    SellGoldForCashSerializer,
     SellGoldGramSerializer,
 )
 from apps.gold.models import (
@@ -191,6 +193,10 @@ class GoldWalletViewSet(viewsets.GenericViewSet):
             return SellGoldGramSerializer
         if self.action == "history":
             return GoldWalletTransactionSerializer
+        if self.action == "buy_with_cash":
+            return BuyGoldWithCashSerializer
+        if self.action == "sell_for_cash":
+            return SellGoldForCashSerializer
         return GoldWalletSerializer
 
     @action(detail=False, methods=["get"], url_path="balance")
@@ -246,6 +252,52 @@ class GoldWalletViewSet(viewsets.GenericViewSet):
         serializer = self.get_serializer(transactions, many=True)
         return Response(
             {"success": True, "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    @action(detail=False, methods=["post"], url_path="buy-with-cash")
+    def buy_with_cash(self, request):
+        serializer = BuyGoldWithCashSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            result = GoldService.buy_with_cash(
+                user=request.user,
+                amount_irr=serializer.validated_data.get("amount_irr"),
+                grams=serializer.validated_data.get("grams"),
+            )
+        except ApplicationError as e:
+            return Response(
+                {
+                    "success": False,
+                    "error": {"code": e.code, "message": str(e)},
+                },
+                status=getattr(e, "status_code", status.HTTP_400_BAD_REQUEST),
+            )
+        return Response(
+            {"success": True, "data": result},
+            status=status.HTTP_200_OK,
+        )
+
+    @action(detail=False, methods=["post"], url_path="sell-for-cash")
+    def sell_for_cash(self, request):
+        serializer = SellGoldForCashSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            result = GoldService.sell_for_cash(
+                user=request.user,
+                grams=serializer.validated_data["grams"],
+                keep_minimum_balance=serializer.validated_data.get("keep_minimum_balance", False),
+            )
+        except ApplicationError as e:
+            return Response(
+                {
+                    "success": False,
+                    "error": {"code": e.code, "message": str(e)},
+                },
+                status=getattr(e, "status_code", status.HTTP_400_BAD_REQUEST),
+            )
+        return Response(
+            {"success": True, "data": result},
             status=status.HTTP_200_OK,
         )
 

@@ -2,7 +2,14 @@ from decimal import Decimal
 
 from rest_framework import serializers
 
-from apps.wallets.models import Cart, CartItem, Wallet, WalletTransaction
+from apps.wallets.models import (
+    Cart,
+    CartItem,
+    DepositRequest,
+    Wallet,
+    WalletTransaction,
+    WithdrawalRequest,
+)
 
 
 class WalletSerializer(serializers.ModelSerializer):
@@ -206,3 +213,99 @@ class CartSerializer(serializers.ModelSerializer):
             return str(summary.subtotal)
         except Exception:
             return "0.00"
+
+
+class DepositRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = DepositRequest
+        fields = [
+            "id",
+            "user",
+            "amount",
+            "payment_method",
+            "status",
+            "reference_id",
+            "description",
+            "created_at",
+            "updated_at",
+            "paid_at",
+        ]
+        read_only_fields = [
+            "id",
+            "user",
+            "status",
+            "reference_id",
+            "created_at",
+            "updated_at",
+            "paid_at",
+        ]
+
+
+class DepositRequestCreateSerializer(serializers.Serializer):
+    amount = serializers.DecimalField(max_digits=15, decimal_places=2, min_value=Decimal("0.01"))
+    payment_method = serializers.ChoiceField(choices=DepositRequest.PAYMENT_METHOD_CHOICES)
+    description = serializers.CharField(max_length=255, required=False, default="Deposit")
+
+
+class WithdrawalRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WithdrawalRequest
+        fields = [
+            "id",
+            "user",
+            "amount",
+            "bank_account_id",
+            "status",
+            "description",
+            "rejection_reason",
+            "created_at",
+            "updated_at",
+            "processed_at",
+        ]
+        read_only_fields = [
+            "id",
+            "user",
+            "status",
+            "rejection_reason",
+            "created_at",
+            "updated_at",
+            "processed_at",
+        ]
+
+
+class WithdrawalRequestCreateSerializer(serializers.Serializer):
+    amount = serializers.DecimalField(max_digits=15, decimal_places=2, min_value=Decimal("0.01"))
+    bank_account_id = serializers.CharField(max_length=100)
+    description = serializers.CharField(max_length=255, required=False, default="Withdrawal")
+
+
+class WithdrawalRequestAdminSerializer(serializers.ModelSerializer):
+    action = serializers.ChoiceField(choices=["approve", "reject"], write_only=True)
+    rejection_reason = serializers.CharField(max_length=255, required=False, allow_blank=True)
+
+    class Meta:
+        model = WithdrawalRequest
+        fields = [
+            "id",
+            "user",
+            "amount",
+            "bank_account_id",
+            "status",
+            "description",
+            "rejection_reason",
+            "created_at",
+            "updated_at",
+            "processed_at",
+            "action",
+        ]
+        read_only_fields = [
+            "id",
+            "user",
+            "amount",
+            "bank_account_id",
+            "description",
+            "status",
+            "created_at",
+            "updated_at",
+            "processed_at",
+        ]

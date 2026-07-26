@@ -189,7 +189,7 @@ export default function HomePage() {
         )}
 
         {/* Categories Section */}
-        {categoriesData && categoriesData.data.length > 0 && (
+        {categoriesData && categoriesData.length > 0 && (
           <section className="py-16">
             <div className="container mx-auto px-4">
               <div className="flex items-center justify-between mb-8">
@@ -207,7 +207,7 @@ export default function HomePage() {
               </Button>
               </div>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                {categoriesData.data.slice(0, 6).map((category) => (
+                {categoriesData.slice(0, 6).map((category) => (
                   <Link
                     key={category.id}
                     href={`/categories/${category.slug}`}

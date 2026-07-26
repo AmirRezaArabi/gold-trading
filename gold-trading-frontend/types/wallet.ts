@@ -17,6 +17,36 @@ export interface WalletTransaction {
   createdAt: string;
 }
 
+export interface DepositRequest {
+  id: string;
+  userId: string;
+  amount: number;
+  paymentMethod: string;
+  status: "pending" | "paid" | "expired" | "cancelled";
+  referenceId?: string;
+  paymentGatewayRef: string;
+  paidAt?: string;
+  expiresAt?: string;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WithdrawalRequest {
+  id: string;
+  userId: string;
+  amount: number;
+  bankAccountId: string;
+  status: "pending" | "approved" | "rejected" | "completed" | "cancelled";
+  referenceId?: string;
+  processedById?: string;
+  processedAt?: string;
+  rejectionReason: string;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Cart {
   id: string;
   items: CartItem[];

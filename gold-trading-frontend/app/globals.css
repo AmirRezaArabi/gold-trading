@@ -4,7 +4,7 @@
 
 @theme {
   --font-sans: "Vazirmatn", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --color-background: #ffffff;
   --color-foreground: #09090b;
   --color-card: #ffffff;

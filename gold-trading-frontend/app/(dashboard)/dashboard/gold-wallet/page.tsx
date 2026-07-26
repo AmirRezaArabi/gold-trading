@@ -5,8 +5,8 @@ import {
   useGoldPrice,
   useGoldWallet,
   useGoldWalletHistory,
-  useBuyGold,
-  useSellGold,
+  useBuyWithCash,
+  useSellForCash,
 } from "@/hooks/use-gold";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,8 +51,8 @@ export default function GoldWalletPage() {
 
   const goldPrice = goldPriceResponse?.data;
   const goldWallet = goldWalletResponse?.data;
-  const buyGold = useBuyGold();
-  const sellGold = useSellGold();
+  const buyGold = useBuyWithCash();
+  const sellGold = useSellForCash();
   const { toast } = useToast();
 
   const [buyGrams, setBuyGrams] = useState("");
@@ -60,6 +60,8 @@ export default function GoldWalletPage() {
 
   const buyTotal = parseFloat(buyGrams || "0") * (goldPrice?.buyPrice ?? 0);
   const sellTotal = parseFloat(sellGrams || "0") * (goldPrice?.sellPrice ?? 0);
+  const sellFee = sellTotal * 0.03;
+  const sellNet = sellTotal - sellFee;
 
   const handleBuy = async () => {
     const grams = parseFloat(buyGrams);
@@ -322,11 +324,11 @@ export default function GoldWalletPage() {
             {goldPrice && (
               <div className="rounded-lg bg-muted p-4 space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">قیمت هر گرم</span>
+                  <span className="text-muted-foreground">قیمت خرید هر گرم</span>
                   <span>{formatPrice(goldPrice.buyPrice)}/g</span>
                 </div>
                 <div className="flex justify-between text-sm font-semibold">
-                  <span>هزینه کل</span>
+                  <span>مبلغ کسر از کیف پول</span>
                   <span>{formatPrice(buyTotal)}</span>
                 </div>
               </div>
@@ -374,9 +376,17 @@ export default function GoldWalletPage() {
                   <span className="text-muted-foreground">قیمت فروش هر گرم</span>
                   <span>{formatPrice(goldPrice.sellPrice)}/g</span>
                 </div>
-                <div className="flex justify-between text-sm font-semibold">
-                  <span>ارزش کل</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">ارزش ناخالص</span>
                   <span>{formatPrice(sellTotal)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-red-600">
+                  <span>کارمزد پلتفرم (۳٪)</span>
+                  <span>-{formatPrice(sellFee)}</span>
+                </div>
+                <div className="border-t pt-2 flex justify-between text-sm font-semibold">
+                  <span>مبلغ واریزی به کیف پول</span>
+                  <span className="text-emerald-600">{formatPrice(sellNet)}</span>
                 </div>
               </div>
             )}
