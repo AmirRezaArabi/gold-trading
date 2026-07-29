@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useUser } from "@/hooks/use-auth";
 import { useOrders } from "@/hooks/use-orders";
 import { useWalletBalance } from "@/hooks/use-wallet";
-import { useGoldPrice, useGoldWallet } from "@/hooks/use-gold";
+import { useGoldPrice, useGoldWallet, useExchangeRate } from "@/hooks/use-gold";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,12 +15,12 @@ import {
   Coins,
   ShoppingCart,
   TrendingUp,
-  TrendingDown,
   ArrowRight,
   ShoppingBag,
   Search,
   CreditCard,
   Package,
+  ArrowLeftRight,
 } from "lucide-react";
 
 const statusColors: Record<string, string> = {
@@ -40,10 +40,12 @@ export default function DashboardPage() {
   const { data: walletResponse, isLoading: walletLoading } = useWalletBalance();
   const { data: goldPriceResponse, isLoading: goldPriceLoading } = useGoldPrice();
   const { data: goldWalletResponse, isLoading: goldWalletLoading } = useGoldWallet();
+  const { data: exchangeRateResponse } = useExchangeRate();
 
   const wallet = walletResponse?.data;
   const goldPrice = goldPriceResponse?.data;
   const goldWallet = goldWalletResponse?.data;
+  const exchangeRate = exchangeRateResponse?.data;
 
   const firstName = user?.firstName || "there";
 
@@ -92,7 +94,7 @@ export default function DashboardPage() {
                   <Skeleton className="mt-2 h-8 w-28" />
                 ) : (
                   <p className="mt-1 text-2xl font-bold text-gold-dark">
-                    {formatGoldWeight(goldWallet?.balance ?? 0)}
+                    {formatGoldWeight(goldWallet?.balance_grams ?? 0)}
                   </p>
                 )}
               </div>
@@ -136,7 +138,7 @@ export default function DashboardPage() {
                   <Skeleton className="mt-2 h-8 w-28" />
                 ) : (
                   <p className="mt-1 text-2xl font-bold">
-                    {formatPrice(goldWallet?.currentValue ?? 0)}
+                    {formatPrice((goldWallet?.balance_grams ?? 0) * (goldPrice?.price_per_gram ?? 0))}
                   </p>
                 )}
               </div>
@@ -240,40 +242,26 @@ export default function DashboardPage() {
                 </div>
               ) : goldPrice ? (
                 <div>
+                  <p className="text-sm text-muted-foreground mb-1">قیمت خرید هر گرم</p>
                   <p className="text-3xl font-bold">
-                    {formatPrice(goldPrice.buyPrice, goldPrice.currency)}
+                    {formatPrice(goldPrice.price_per_gram, goldPrice.currency)}
                   </p>
-                  <div className="mt-1 flex items-center gap-1">
-                    {goldPrice.changePercent24h >= 0 ? (
-                      <TrendingUp className="h-4 w-4 text-emerald-500" />
-                    ) : (
-                      <TrendingDown className="h-4 w-4 text-red-500" />
-                    )}
-                    <span
-                      className={`text-sm font-medium ${
-                        goldPrice.changePercent24h >= 0
-                          ? "text-emerald-500"
-                          : "text-red-500"
-                      }`}
-                    >
-                      {goldPrice.changePercent24h >= 0 ? "+" : ""}
-                      {goldPrice.changePercent24h.toFixed(2)}%
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      (24h)
-                    </span>
-                  </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <p className="text-muted-foreground">بالاترین</p>
+                      <p className="text-muted-foreground">قیمت فروش</p>
                       <p className="font-medium">
-                        {formatPrice(goldPrice.high24h, goldPrice.currency)}
+                        {formatPrice(exchangeRate?.sell_price ?? goldPrice.price_per_gram, goldPrice.currency)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-muted-foreground">پایین‌ترین</p>
-                      <p className="font-medium">
-                        {formatPrice(goldPrice.low24h, goldPrice.currency)}
+                      <p className="text-muted-foreground">تاریخ بروزرسانی</p>
+                      <p className="font-medium text-xs">
+                        {new Date(goldPrice.updated_at).toLocaleDateString("fa-IR", {
+                          month: "short",
+                          day: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
                       </p>
                     </div>
                   </div>
@@ -288,9 +276,27 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="space-y-2">
               <Button asChild variant="outline" className="w-full justify-start">
-                <Link href="/dashboard/gold-wallet">
+                <Link href="/gold/buy">
                   <Coins className="mr-2 h-4 w-4" />
-                  خرید طلا
+                  خرید طلا گرمی
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="w-full justify-start">
+                <Link href="/gold/sell">
+                  <ShoppingCart className="mr-2 h-4 w-4" />
+                  فروش طلا
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="w-full justify-start">
+                <Link href="/exchange">
+                  <ArrowLeftRight className="mr-2 h-4 w-4" />
+                  تبدیل وجه نقد و طلا
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="w-full justify-start">
+                <Link href="/dashboard/gold-wallet">
+                  <Wallet className="mr-2 h-4 w-4" />
+                  کیف پول طلا
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">

@@ -19,7 +19,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ProductCard } from "@/components/common/product-card";
 import { useFeaturedProducts, useCategories } from "@/hooks/use-products";
-import { useGoldPrice } from "@/hooks/use-gold";
+import { useGoldPrice, useExchangeRate } from "@/hooks/use-gold";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -83,6 +83,7 @@ export default function HomePage() {
   const { data: featuredData, isLoading: featuredLoading } = useFeaturedProducts();
   const { data: categoriesData } = useCategories();
   const { data: goldPriceData } = useGoldPrice();
+  const { data: exchangeRateData } = useExchangeRate();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -162,25 +163,25 @@ export default function HomePage() {
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground">قیمت خرید طلا</p>
                   <p className="text-2xl font-bold text-primary">
-                    ${goldPriceData.data.buyPrice.toFixed(2)}
+                    ${goldPriceData.data.buy_price.toFixed(2)}
                   </p>
                 </div>
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground">قیمت فروش طلا</p>
                   <p className="text-2xl font-bold text-primary">
-                    ${goldPriceData.data.sellPrice.toFixed(2)}
+                    ${goldPriceData.data.sell_price.toFixed(2)}
                   </p>
                 </div>
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground">بالاترین ۲۴ ساعته</p>
                   <p className="text-2xl font-bold">
-                    ${goldPriceData.data.high24h.toFixed(2)}
+                    ${goldPriceData.data.high_24h.toFixed(2)}
                   </p>
                 </div>
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground">پایین‌ترین ۲۴ ساعته</p>
                   <p className="text-2xl font-bold">
-                    ${goldPriceData.data.low24h.toFixed(2)}
+                    ${goldPriceData.data.low_24h.toFixed(2)}
                   </p>
                 </div>
               </div>
@@ -315,6 +316,73 @@ export default function HomePage() {
                 <p className="text-sm text-muted-foreground">
                   فروشندگان تایید شده را مرور کنید، طلا بخرید یا محصولات خود را لیست کنید.
                 </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Investment Gold Section */}
+        <section className="py-16 bg-gradient-to-l from-gold/5 to-background">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <Badge variant="gold" className="mb-4">سرمایه‌گذاری طلا</Badge>
+                <h2 className="text-3xl font-bold tracking-tight">طلای آبشده گرمی بخرید</h2>
+                <p className="mt-4 text-muted-foreground leading-relaxed">
+                  طلا را به صورت گرمی و بدون اجرت خرید کنید. سرمایه‌گذاری امن با نقدشوندگی بالا.
+                  هر زمان بخواهید می‌توانید طلای خود را به وجه نقد تبدیل کنید.
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <Button size="lg" asChild>
+                    <Link href="/gold/buy">
+                      خرید طلا
+                      <ArrowRight className="mr-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button size="lg" variant="outline" asChild>
+                    <Link href="/gold/sell">فروش طلا</Link>
+                  </Button>
+                  <Button size="lg" variant="outline" asChild>
+                    <Link href="/exchange">تبدیل</Link>
+                  </Button>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <Card className="bg-card">
+                  <CardContent className="p-5">
+                    <p className="text-xs text-muted-foreground">قیمت خرید هر گرم</p>
+                    <p className="text-2xl font-bold text-gold-dark mt-1">
+                      {goldPriceData ? `${goldPriceData.data.price_per_gram?.toLocaleString() ?? "---"}` : "---"}
+                    </p>
+                    <div className="flex items-center gap-1 mt-1">
+                      {goldPriceData && (
+                        <Badge variant={goldPriceData.data.change_percent_24h >= 0 ? "success" : "destructive"} className="text-[10px]">
+                          {goldPriceData.data.change_percent_24h >= 0 ? "▲" : "▼"} {Math.abs(goldPriceData.data.change_percent_24h || 0).toFixed(2)}%
+                        </Badge>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-card">
+                  <CardContent className="p-5">
+                    <p className="text-xs text-muted-foreground">قیمت فروش هر گرم</p>
+                    <p className="text-2xl font-bold mt-1">{exchangeRateData?.data?.sell_price?.toLocaleString() ?? "---"}</p>
+                    <p className="text-xs text-muted-foreground mt-1">کارمزد {exchangeRateData?.data?.platform_fee_percent ?? 3}%</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-card col-span-2">
+                  <CardContent className="p-5 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-gold-dark" />
+                      <span className="text-sm font-medium">مزایای سرمایه‌گذاری در طلا</span>
+                    </div>
+                    <div className="flex gap-4 text-xs text-muted-foreground">
+                      <span>بدون اجرت</span>
+                      <span>نقدشوندگی بالا</span>
+                      <span>امن و مطمئن</span>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>

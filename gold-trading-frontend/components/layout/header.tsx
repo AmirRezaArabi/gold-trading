@@ -37,6 +37,13 @@ import { getInitials } from "@/lib/utils";
 const navLinks = [
   { href: "/", label: "خانه" },
   { href: "/categories", label: "دسته‌بندی‌ها" },
+  { href: "/gold", label: "سرمایه‌گذاری طلا" },
+  { href: "/exchange", label: "تبدیل" },
+  { href: "/help", label: "راهنما" },
+  { href: "/shipping", label: "ارسال" },
+  { href: "/returns", label: "بازگشت" },
+  { href: "/warranty", label: "گارانتی" },
+  { href: "/faq", label: "سوالات متداول" },
   { href: "/gold-price", label: "قیمت طلا" },
   { href: "/deals", label: "پیشنهادات ویژه" },
   { href: "/sellers", label: "فروشندگان" },
@@ -93,22 +100,22 @@ export function Header() {
               {goldPriceData && (
                 <>
                   <span className="font-medium">
-                    طلا (XAU/USD): ${goldPriceData.data.buyPrice.toFixed(2)}
+                    طلا (XAU/USD): ${goldPriceData.data.buy_price.toFixed(2)}
                     <span
                       className={`ml-1 ${
-                        goldPriceData.data.changePercent24h >= 0
+                        goldPriceData.data.change_percent_24h >= 0
                           ? "text-emerald-300"
                           : "text-red-300"
                       }`}
                     >
-                      {goldPriceData.data.changePercent24h >= 0 ? "▲" : "▼"}{" "}
-                      {Math.abs(goldPriceData.data.changePercent24h).toFixed(2)}%
+                      {goldPriceData.data.change_percent_24h >= 0 ? "▲" : "▼"}{" "}
+                      {Math.abs(goldPriceData.data.change_percent_24h).toFixed(2)}%
                     </span>
                   </span>
                   <span className="text-white/60">|</span>
                   <span>
-                    خرید: ${goldPriceData.data.buyPrice.toFixed(2)} | فروش: $
-                    {goldPriceData.data.sellPrice.toFixed(2)}
+                    خرید: ${goldPriceData.data.buy_price.toFixed(2)} | فروش: $
+                    {goldPriceData.data.sell_price.toFixed(2)}
                   </span>
                 </>
               )}

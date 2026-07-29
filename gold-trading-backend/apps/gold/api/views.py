@@ -1,28 +1,41 @@
+from decimal import Decimal
+
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 
-from core.exceptions import ApplicationError
+from core.exceptions import ApplicationError, NotFoundError, ValidationError as AppValidationError
 from core.pagination import StandardResultsPagination
 from core.permissions import IsAdmin, IsSeller, IsSellerOrAdmin
 
 from apps.gold.api.serializers import (
+    AdjustBalanceSerializer,
+    AdjustmentLogSerializer,
+    BuyGoldCalculateSerializer,
     BuyGoldGramSerializer,
     BuyGoldWithCashSerializer,
+    ExchangeRateSerializer,
+    FreezeWalletSerializer,
+    GoldExchangeSerializer,
     GoldGramOrderSerializer,
     GoldInventorySerializer,
     GoldPriceCreateSerializer,
     GoldPriceSerializer,
+    GoldTradeSerializer,
     GoldWalletSerializer,
     GoldWalletTransactionSerializer,
+    SellGoldCalculateSerializer,
     SellGoldForCashSerializer,
     SellGoldGramSerializer,
 )
 from apps.gold.models import (
+    AdjustmentLog,
+    GoldExchange,
     GoldGramOrder,
     GoldInventory,
     GoldPrice,
+    GoldTrade,
     GoldWallet,
     GoldWalletTransaction,
 )
@@ -300,6 +313,161 @@ class GoldWalletViewSet(viewsets.GenericViewSet):
             {"success": True, "data": result},
             status=status.HTTP_200_OK,
         )
+
+    @action(detail=False, methods=["post"], url_path="buy-preview")
+    def buy_preview(self, request):
+        serializer = BuyGoldCalculateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            result = GoldService.calculate_buy_preview(
+                user=request.user,
+                amount_irr=serializer.validated_data.get("amount_irr"),
+                grams=serializer.validated_data.get("grams"),
+            )
+        except ApplicationError as e:
+            return Response(
+                {"success": False, "error": {"code": e.code, "message": str(e)}},
+                status=getattr(e, "status_code", 400),
+            )
+        return Response({"success": True, "data": result}, status=200)
+
+    @action(detail=False, methods=["post"], url_path="sell-preview")
+    def sell_preview(self, request):
+        serializer = SellGoldCalculateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            result = GoldService.calculate_sell_preview(
+                user=request.user,
+                grams=serializer.validated_data["grams"],
+            )
+        except ApplicationError as e:
+            return Response(
+                {"success": False, "error": {"code": e.code, "message": str(e)}},
+                status=getattr(e, "status_code", 400),
+            )
+        return Response({"success": True, "data": result}, status=200)
+
+
+class GoldExchangeViewSet(viewsets.GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    serializer_class = GoldExchangeSerializer
+
+    @action(detail=False, methods=["get"], url_path="rate")
+    def rate(self, request):
+        try:
+            rate = GoldService.get_exchange_rate()
+            serializer = ExchangeRateSerializer(rate)
+            return Response({"success": True, "data": serializer.data}, status=200)
+        except ApplicationError as e:
+            return Response(
+                {"success": False, "error": {"code": e.code, "message": str(e)}},
+                status=getattr(e, "status_code", 503),
+            )
+
+
+class AdminGoldViewSet(viewsets.GenericViewSet):
+    permission_classes = [IsAuthenticated, IsAdmin]
+    pagination_class = StandardResultsPagination
+
+    def get_serializer_class(self):
+        if self.action == "adjust_balance":
+            return AdjustBalanceSerializer
+        if self.action == "freeze_wallet":
+            return FreezeWalletSerializer
+        if self.action == "unfreeze_wallet":
+            return FreezeWalletSerializer
+        return None
+
+    @action(detail=False, methods=["get"], url_path="dashboard")
+    def dashboard(self, request):
+        data = GoldService.get_admin_dashboard()
+        return Response({"success": True, "data": data}, status=200)
+
+    @action(detail=False, methods=["get"], url_path="wallets")
+    def wallets(self, request):
+        wallets = GoldService.get_all_customer_wallets()
+        page = self.paginate_queryset(wallets)
+        if page is not None:
+            serializer = GoldWalletSerializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = GoldWalletSerializer(wallets, many=True)
+        return Response({"success": True, "data": serializer.data}, status=200)
+
+    @action(detail=False, methods=["get"], url_path="trades")
+    def trades(self, request):
+        trades = GoldTrade.objects.select_related("user").all()
+        page = self.paginate_queryset(trades)
+        if page is not None:
+            serializer = GoldTradeSerializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = GoldTradeSerializer(trades, many=True)
+        return Response({"success": True, "data": serializer.data}, status=200)
+
+    @action(detail=False, methods=["get"], url_path="adjustment-logs")
+    def adjustment_logs(self, request):
+        logs = GoldService.get_adjustment_logs()
+        page = self.paginate_queryset(logs)
+        if page is not None:
+            serializer = AdjustmentLogSerializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = AdjustmentLogSerializer(logs, many=True)
+        return Response({"success": True, "data": serializer.data}, status=200)
+
+    @action(detail=False, methods=["post"], url_path="freeze-wallet")
+    def freeze_wallet(self, request):
+        serializer = FreezeWalletSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            wallet = GoldService.freeze_wallet(
+                user_id=serializer.validated_data["user_id"],
+                admin_user=request.user,
+                reason=serializer.validated_data.get("reason", ""),
+            )
+            output = GoldWalletSerializer(wallet)
+            return Response({"success": True, "data": output.data}, status=200)
+        except ApplicationError as e:
+            return Response(
+                {"success": False, "error": {"code": e.code, "message": str(e)}},
+                status=getattr(e, "status_code", 400),
+            )
+
+    @action(detail=False, methods=["post"], url_path="unfreeze-wallet")
+    def unfreeze_wallet(self, request):
+        serializer = FreezeWalletSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            wallet = GoldService.unfreeze_wallet(
+                user_id=serializer.validated_data["user_id"],
+                admin_user=request.user,
+                reason=serializer.validated_data.get("reason", ""),
+            )
+            output = GoldWalletSerializer(wallet)
+            return Response({"success": True, "data": output.data}, status=200)
+        except ApplicationError as e:
+            return Response(
+                {"success": False, "error": {"code": e.code, "message": str(e)}},
+                status=getattr(e, "status_code", 400),
+            )
+
+    @action(detail=False, methods=["post"], url_path="adjust-balance")
+    def adjust_balance(self, request):
+        serializer = AdjustBalanceSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            result = GoldService.adjust_balance(
+                user_id=serializer.validated_data["user_id"],
+                amount=serializer.validated_data["amount"],
+                adjustment_type=serializer.validated_data["adjustment_type"],
+                reason=serializer.validated_data["reason"],
+                admin_user=request.user,
+            )
+            output = GoldWalletSerializer(result) if hasattr(result, 'balance_grams') else GoldInventorySerializer(result)
+            return Response({"success": True, "data": output.data}, status=200)
+        except ApplicationError as e:
+            return Response(
+                {"success": False, "error": {"code": e.code, "message": str(e)}},
+                status=getattr(e, "status_code", 400),
+            )
 
 
 class GoldGramOrderViewSet(viewsets.ModelViewSet):

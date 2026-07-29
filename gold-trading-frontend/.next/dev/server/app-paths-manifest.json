@@ -1,9 +1,17 @@
 {
-  "/(shop)/categories/[slug]/page": "app/(shop)/categories/[slug]/page.js",
+  "/(admin)/admin/page": "app/(admin)/admin/page.js",
+  "/(auth)/login/page": "app/(auth)/login/page.js",
   "/(shop)/categories/page": "app/(shop)/categories/page.js",
   "/(shop)/deals/page": "app/(shop)/deals/page.js",
+  "/(shop)/exchange/page": "app/(shop)/exchange/page.js",
+  "/(shop)/faq/page": "app/(shop)/faq/page.js",
   "/(shop)/gold-price/page": "app/(shop)/gold-price/page.js",
-  "/(shop)/products/page": "app/(shop)/products/page.js",
+  "/(shop)/gold/page": "app/(shop)/gold/page.js",
+  "/(shop)/gold/sell/page": "app/(shop)/gold/sell/page.js",
+  "/(shop)/help/page": "app/(shop)/help/page.js",
+  "/(shop)/returns/page": "app/(shop)/returns/page.js",
+  "/(shop)/shipping/page": "app/(shop)/shipping/page.js",
+  "/(shop)/warranty/page": "app/(shop)/warranty/page.js",
   "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js"
 }

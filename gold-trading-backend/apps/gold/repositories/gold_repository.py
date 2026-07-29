@@ -3,9 +3,12 @@ from decimal import Decimal
 from django.db.models import F, QuerySet
 
 from apps.gold.models import (
+    AdjustmentLog,
+    GoldExchange,
     GoldGramOrder,
     GoldInventory,
     GoldPrice,
+    GoldTrade,
     GoldWallet,
     GoldWalletTransaction,
 )
@@ -67,7 +70,7 @@ class GoldInventoryRepository:
     @staticmethod
     def get_sellers_with_available_gold() -> QuerySet:
         return GoldInventory.objects.filter(
-            available_grams__gt=Decimal("0.000")
+            available_grams__gt=Decimal("0.000000")
         ).select_related("seller")
 
     @staticmethod

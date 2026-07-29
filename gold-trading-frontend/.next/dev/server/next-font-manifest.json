@@ -1,10 +1,18 @@
 {
   "app": {
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/categories/[slug]/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(admin)/admin/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(auth)/login/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/categories/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/deals/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/exchange/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/faq/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/gold-price/page": [],
-    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/products/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/gold/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/gold/sell/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/help/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/returns/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/shipping/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/warranty/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/_not-found/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/page": []
   },

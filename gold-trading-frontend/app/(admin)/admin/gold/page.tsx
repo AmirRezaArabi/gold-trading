@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
-import { useGoldPrice } from "@/hooks/use-gold";
+import { useGoldPrice, useAdminGoldWallets, useAdminGoldDashboard, useUpdateGoldPrice, useExchangeRate } from "@/hooks/use-gold";
 import { useToast } from "@/hooks/use-toast";
 import { formatPrice, formatGoldWeight } from "@/lib/utils";
 import {

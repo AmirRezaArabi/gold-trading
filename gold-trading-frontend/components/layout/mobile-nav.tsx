@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { X, Home, LayoutGrid, TrendingUp, Tag, Store, User, LogOut } from "lucide-react";
+import { X, Home, LayoutGrid, TrendingUp, Tag, Store, User, LogOut, HelpCircle, Truck, ShieldCheck, MessagesSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -16,6 +16,10 @@ const navLinks = [
   { href: "/categories", label: "دسته‌بندی‌ها", icon: LayoutGrid },
   { href: "/gold-price", label: "قیمت طلا", icon: TrendingUp },
   { href: "/deals", label: "پیشنهادات ویژه", icon: Tag },
+  { href: "/help", label: "راهنما", icon: HelpCircle },
+  { href: "/shipping", label: "ارسال", icon: Truck },
+  { href: "/warranty", label: "گارانتی", icon: ShieldCheck },
+  { href: "/faq", label: "سوالات متداول", icon: MessagesSquare },
   { href: "/sellers", label: "فروشندگان", icon: Store },
 ];
 
