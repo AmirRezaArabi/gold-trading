@@ -1,6 +1,7 @@
 {
   "/(admin)/admin/page": "app/(admin)/admin/page.js",
   "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/(shop)/categories/[slug]/page": "app/(shop)/categories/[slug]/page.js",
   "/(shop)/categories/page": "app/(shop)/categories/page.js",
   "/(shop)/deals/page": "app/(shop)/deals/page.js",
   "/(shop)/exchange/page": "app/(shop)/exchange/page.js",

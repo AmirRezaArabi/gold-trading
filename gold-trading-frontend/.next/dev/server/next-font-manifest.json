@@ -2,6 +2,7 @@
   "app": {
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(admin)/admin/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(auth)/login/page": [],
+    "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/categories/[slug]/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/categories/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/deals/page": [],
     "[project]/IdeaProjects/gold-trading/gold-trading-frontend/app/(shop)/exchange/page": [],
